@@ -1,0 +1,47 @@
+---
+title: Connecting devices
+description: How a subscriber gets the link, connects a device, and what to do when it does not work.
+icon: QrCode
+---
+
+## Connection path
+
+1. The subscriber signs in to the cabinet — by a bot link, by e-mail or through Telegram.
+2. They see the active subscription and the device list.
+3. They get the subscription link or a QR code.
+4. They import the link into a client.
+
+## Link and QR
+
+The subscription link opens a page carrying the configuration. The QR code contains the same link.
+
+<Callout type="info">
+The subscription page caches its settings. After its settings change in the panel, the cache
+is reset by webhook. If settings "did not apply", check whether the cache reset arrived.
+</Callout>
+
+## Device limit
+
+The device count is capped by the plan. Above the cap new connections are not issued while
+existing ones keep working. Resetting devices is available to the operator from the panel.
+
+## When it does not work
+
+| Symptom | What to check |
+|---|---|
+| The link opens but the client does not connect | the plan squad, node availability |
+| "Device limit exceeded" | active device count, plan limit |
+| The subscription is missing in the cabinet | subscription status in the panel, Remnawave sync |
+| The Mini App does not open | HTTPS, cabinet domain, bot settings |
+| Push does not arrive | notification permission, HTTPS, push subscription |
+
+## PWA
+
+The cabinet installs to the home screen. The Service Worker caches the shell; data is
+always fetched from the server, so offline gives you the interface but not fresh
+subscription data.
+
+<Callout type="warn">
+The cache rule matters during releases: after a new version ships, a subscriber may briefly
+see the old shell. That is expected, not a bug.
+</Callout>

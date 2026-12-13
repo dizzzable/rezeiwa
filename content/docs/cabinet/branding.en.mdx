@@ -1,0 +1,297 @@
+---
+title: Cabinet branding
+description: The nine tabs of the «WEB Reiwa» configurator — what each one sets, which fields it owns and which tokens the cabinet receives.
+icon: Palette
+---
+
+The cabinet is repainted entirely from the panel: the **«WEB Reiwa»** section
+(`/web-reiwa`). One form, nine tabs, one «Save» action — switching a tab only
+changes what is visible, the draft stays one.
+
+## Reiwa · Default
+
+A new cabinet with no saved branding uses **Reiwa**. Upgrading does not replace an existing theme. To preview it, open **WEB Reiwa → Brand → Theme presets**, select **Reiwa · Default** and inspect the live preview. Do not save when you only want to compare styles.
+
+![Reiwa: light desktop cabinet with two devices](/showcase/en-cabinet-desktop-light.png)
+
+New installations use dynamic navigation. In an existing cabinet check the navigation mode and menu items separately. Subscribers can choose light or dark mode when user selection is enabled. [Compare screens and check settings](/docs/modules/how-to/branding).
+
+## The nine tabs
+
+The order and identifiers come from `BRANDING_TABS` (`branding-page.tsx`); the
+labels live in `brandingPage.tabs.*`.
+
+| # | `id` | Label | What it sets |
+|---|---|---|---|
+| 1 | `brand` | Brand | ready themes, concept mode, name, tagline, logo, PWA icon, how the logo is drawn |
+| 2 | `colors` | Colors and appearance | accent, text on accent, backgrounds, palette, radii, font, semantic surfaces |
+| 3 | `card` | Subscription card | the card's gradient and pattern, watermark, animated background, background per slot |
+| 4 | `appbg` | App background | built-in pattern, flat colour, gradient, texture, animation; entry-screen background |
+| 5 | `icons` | Menu icons | the home quick-action icons: image, effect, colour; the colour mode for section icons |
+| 6 | `planCards` | Plan cards | the card look for each plan |
+| 7 | `nav` | Navigation | avatars, mobile navigation mode, tab order and labels |
+| 8 | `servers` | Servers | the server map behind a double tap on the subscription card |
+| 9 | `qr` | QR codes | the look of the referral QR and the partner's ad codes |
+
+<Callout type="info">
+A tab is a grouping, not a separate form. Every field lives in one draft
+(`DEFAULT_BRANDING_DRAFT`) and goes out as one `PATCH /admin/settings/branding`.
+</Callout>
+
+## Where a field goes when it fails
+
+When a save is refused by validation, the page switches to the tab that
+**renders** that field and sets the error at the field's full path. So
+`tabForBrandingField()` is not a convenience — it is the condition under which
+errors work at all: react-hook-form can only mark a control that is rendered.
+
+| Field (name prefix) | Tab |
+|---|---|
+| `brandName`, `tagline`, `logoUrl`, `pwaIconUrl`, `brandLogo`, `theme*` | `brand` |
+| `primary`, `primaryFg`, `bgPrimary`, `bgSecondary`, `brandPaletteSource`, `borderRadius`, `cornerRadii`, `fontFamily`, `surfaceTheme` | `colors` |
+| `card*`, `subscriptionCardText`, `subscriptionCardGlass` | `card` |
+| `bgEffect`, `appBackground`, `authBackground` | `appbg` |
+| `icon*` | `icons` |
+| `planCardStyles` | `planCards` |
+| `nav*`, `avatar*` | `nav` |
+| `serversGlobe` | `servers` |
+| `qrStyle` | `qr` |
+| anything else | `brand` (fallback) |
+
+<Callout type="warn">
+The chain ends in a fallback, so a new field nobody thought about does not crash —
+it quietly lands on «Brand». That is exactly what happened to `serversGlobe` when
+the «Servers» tab was added: the operator landed on an unrelated tab with a toast
+and no highlighted control, and reported that Save does nothing. The test
+`branding-tab-routing.test.ts` derives the field list from the draft, so a new
+field fails it until somebody says where it belongs.
+</Callout>
+
+## Tab 1 — Brand
+
+| Block | What it sets |
+|---|---|
+| Ready themes | 9 standard themes including Reiwa and 104 concepts; search by code, name and style |
+| Concept mode | who picks the light or dark rendering: the operator only, or the subscriber too |
+| Identity | brand name, tagline (launch splash and loader), logo |
+| How to show the logo | frame, tile size, fill, radius, glow |
+| App icon (PWA) | the icon and name used when installing to the home screen |
+
+A standard theme changes the palette, the card gradient and the cabinet surfaces,
+and returns the app background to the built-in one. A concept sets a complete
+visual system. Brand, font, radii, card styling and navigation survive any theme
+choice.
+
+Logo upload limits: PNG or WebP up to 2 MB; SVG gets its own, stricter limit
+because the panel parses the markup and inlines it. A non-square file leaves empty
+space in a square frame, and a raster whose short side is below the recommendation
+will look soft on dense screens — the panel warns about both but does not refuse.
+
+### Concept mode
+
+| `themeModePolicy` | Meaning |
+|---|---|
+| `fixed` | the subscriber sees the operator's rendering; there is no switch |
+| `user-selectable` | the subscriber may switch the light or dark rendering of **the same** concept |
+
+Subscribers cannot select a different preset. They can switch between light and dark when both variants exist and the operator allows it. This includes the **Reiwa** default theme.
+
+## Tab 2 — Colors and appearance
+
+| Block | Fields |
+|---|---|
+| Colors | primary accent, text on primary, background, surface |
+| Semantic surfaces | foreground and muted foreground, surface, surface-high, soft and strong borders, their opacities, blur |
+| Effects and typography | background effect, quick corner style, three radii (cards, items, pills), font |
+
+Semantic surfaces are what keeps light and dark themes readable: the colours stay,
+their opacities and blur change.
+
+The three radii are independent: `cardPx` (cards and dialogs, up to 48), `itemPx`
+(buttons and fields, up to 32), `pillPx` (capsules and tabs, up to 9999). The quick
+corner style sets them as one of six ready triples, after which each can be adjusted.
+
+## Tab 3 — Subscription card
+
+| Block | What it sets |
+|---|---|
+| Card gradient | a CSS gradient; «From the primary colour» builds one from the accent, «To the palette» saves a custom one |
+| Concept card presets | 104 card presets applied independently of the cabinet theme |
+| Pattern | a pattern over the gradient |
+| Card text | automatic contrast or a custom colour |
+| Card glass | on/off, tint, opacity, blur, border opacity |
+| Logo on the card | a ready mark or a custom file, size, visibility |
+| Animated card background | 66 effects with parameters and a live preview |
+| Background per card slot | a separate effect for each card, by creation order |
+
+Only CSS gradients are allowed: `linear`, `radial`, `conic`. Any other syntax is
+refused — the value goes into the cabinet's CSS, and arbitrary content is not
+acceptable there.
+
+Card slots are assigned by subscription creation order: slot 1 to the first
+subscription, slot 2 to the second, and so on. Subscriptions beyond the configured
+slots use the shared card background.
+
+<Callout type="info">
+Each card carries its own effect, but an effect is a separately lazy-loaded
+module. Heavy WebGL effects are fetched only when such a card actually mounts, so
+they never delay the first paint.
+</Callout>
+
+## Tab 4 — App background
+
+Five kinds of background, rendered once and easy on the device:
+
+| `kind` | What it is |
+|---|---|
+| `none` | the cabinet's built-in pattern |
+| `plain` | a flat colour |
+| `gradient` | a static gradient (may carry the concept's texture) |
+| `texture` | a texture: pattern and colour |
+| `effect` | an animation (`bgEffect`) |
+
+A **readability veil** is laid over the background automatically: the panel
+computes the text contrast against the lightest and darkest areas of the background
+and picks the opacity of a black or white underlay so contrast is at least 4.5:1.
+The cabinet's pre-paint script writes the same value, which is why there is no flash
+of a foreign palette during load.
+
+**Entry-screen background** is a separate field: a photo or clip behind the
+sign-in, registration and password-recovery forms. PNG, JPEG, WebP up to 8 MB or
+MP4, WebM up to 100 MB; the clip plays muted in a loop, and the type is derived
+from the file itself.
+
+## Tab 5 — Menu icons
+
+| Block | What it sets |
+|---|---|
+| Icons on the home screen | the row of round buttons above the subscription card: image, attention effect, colour |
+| Menu icon colours | mode: default (each keeps its own accent), theme colour, or a custom colour per icon |
+
+An untouched icon stores nothing and looks as before — that property matters: an
+empty value means "as in the cabinet", not "no icon".
+
+Attention effects: none, pulse, shake, glow, glint, iridescent. With the system's
+"reduce motion" enabled the panel shows them still and says so — for subscribers
+without that setting they animate.
+
+## Tab 6 — Plan cards
+
+Each plan can get its own card look in the cabinet: gradient, accent and texture
+(a preset or an uploaded image). An unconfigured plan gets an auto gradient, so a
+list of unstyled plans still looks coherent.
+
+## Tab 7 — Navigation
+
+In **Profile pictures**, choose the photo sources and what to show when no photo is available. [How the four switches affect the subscriber profile](/docs/modules/how-to/branding).
+
+| What | Value |
+|---|---|
+| Destinations | which of the nine sections appear in the bottom navigation, and in what order |
+| Always visible | Subscriptions and Profile cannot be turned off |
+| Mobile navigation | dynamic mode labels only the active tab; hide its label on scroll or choose classic mode |
+| Maximum | 5 visible destinations, essentials included |
+| Gap | the spacing between icons, 0–24 px |
+
+Hiding a destination in the bottom bar does not disable the section itself. For example, FAQ is still available from Profile.
+
+## Tab 8 — Servers
+
+The server map is what the subscriber sees on a double tap on the subscription
+card: a planet and the list of servers available to them, with their state.
+
+| Parameter | Values |
+|---|---|
+| Show on double tap | on / off |
+| Planet | «Dot Earth» (real continents and markers by country), «Mesh sphere» (abstract, no markers), «Pixel sphere» (no WebGL, the lightest) |
+
+Off means a double tap on the card opens nothing, and the server list is not
+available to the subscriber.
+
+<Callout type="info">
+Abstract planets have no real geography, so server markers will not appear on
+them — the panel says so right in the tab, and the list below the planet still
+shows every server.
+</Callout>
+
+## Tab 9 — QR codes
+
+The look applies to the referral link's QR and to the partner's advertising codes.
+**The connection code always stays plain**: VPN apps scan it, and their scanners
+are the strictest.
+
+| Parameter | Values |
+|---|---|
+| Ready variants | plain, rounded, dots, rounded in colour |
+| Module shape | squares, rounded squares, dots |
+| Corner squares | sharp or rounded corners |
+| Code colour | any colour with contrast against white of at least 7:1 |
+| Centre logo | a custom file, size (up to 20% or up to 30% of the code), backing |
+| Readability check | automatic check of the logo across a set of codes |
+
+A QR background is always white. A colour that is too light will not save: the
+camera stops distinguishing it from the background, and the panel shows the
+computed contrast right next to the field.
+
+Dots need a large code: where a code is displayed small (the partner's ad codes in
+the placement card), they are drawn as rounded squares — the camera reads them more
+reliably that way.
+
+### The logo check
+
+A centre logo can make a code unreadable, and that is not hypothetical: marks that
+resemble the corner squares (rings, frames, a square inside a square) break
+recognition. So before saving, the panel runs the logo across a set of codes and
+counts the share it breaks. Above the allowed share the logo will not save, and
+the panel says what is usually to blame and what to try: a filled mark, a smaller
+size, a different backing.
+
+The brand logo is not substituted into the QR automatically: only a file uploaded
+on this tab qualifies — it has a different SVG ceiling (96 KB, the cabinet's limit
+rather than the branding slots').
+
+## What the cabinet receives
+
+Saved branding arrives in the cabinet as a set of CSS custom properties on `<html>`
+(`applyBrandingToDocument()`, `web/src/lib/branding-document.ts`):
+
+| Token | From |
+|---|---|
+| `--brand-primary`, `--brand-primary-fg` | the accent and the text on it |
+| `--brand-bg-primary`, `--brand-bg-secondary` | the backgrounds |
+| `--brand-foreground`, `--brand-muted-foreground` | text |
+| `--brand-surface`, `--brand-surface-high` | surfaces |
+| `--color-surface`, `--color-surface-high` | surfaces with opacity |
+| `--color-border-soft`, `--color-border-strong` | borders with opacity |
+| `--brand-card-gradient`, `--brand-card-pattern` | the card |
+| `--brand-ink`, `--brand-ink-text` | the accent as a mark and as text on the card, moved toward readable |
+| `--radius-card`, `--radius-item`, `--radius-pill` | the three radii |
+| `--glass-blur` | surface blur |
+| `--brand-font` | the font |
+
+Plus attributes on `<html>`: `data-theme-scheme` (`light`/`dark`), the `dark`
+class, `data-theme-preset` and `data-theme-preset-version`.
+
+<Callout type="warn">
+A new interface element must use these tokens. A hardcoded colour is a bug: with
+another theme the element stays foreign. The rule is recorded in the root
+`AGENTS.md` and repeated in [Connecting devices](/docs/cabinet/connect).
+</Callout>
+
+## Delivery and compatibility
+
+Saving is not instantaneous, and the panel shows that rather than hiding it:
+
+| Mechanism | What it does |
+|---|---|
+| `CabinetCompatNotice` | which cabinet version answers, and what does not work while it is older than the panel |
+| `BrandingDeliveryNotice` | a report on the last save: which fields arrived, which did not, and a jump to the tab of the problem field |
+| the `reiwa.branding.invalidate` webhook | drops the cabinet's server cache so the theme shows on the next load instead of after the TTL |
+
+The cabinet keeps the public config in process memory with a 60-second TTL and a
+weak ETag; the webhook reset removes the wait. If an edit "did not apply", first
+check whether the cache reset arrived.
+
+The panel verifies the pair's versions itself: `GET /admin/reiwa-peers` returns the
+state of both cabinet processes (site-and-API and the bot), their versions, when
+each last made itself heard, and what does not work until it is updated.

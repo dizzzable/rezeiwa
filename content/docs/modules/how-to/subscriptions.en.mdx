@@ -1,0 +1,42 @@
+---
+title: "Subscriptions"
+description: "Did the subscription expire or hit a limit?"
+moduleGroup: operations
+---
+
+**Rezeis** `/subscriptions` → filter by status or trial. In **Reiwa** choose a card on `/dashboard` and open `/subscription` for details. A plan describes an offer; a subscription is access already issued.
+
+![Rezeis: Alex has an active Standard plan with 100 GB and three devices. Read the expiry from the row, not the counters.](/modules/en-subscriptions.webp)
+
+*Demo · Rezeis — Alex has an active Standard plan with 100 GB and three devices. Read the expiry from the row, not the counters.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Status** | access state, not the last payment result. |
+| **Trials only** | hides paid subscriptions even for the same owner. |
+
+## Steps
+
+1. Open Operations → Subscriptions, clear filters and locate the owner's record.
+2. Compare status, expiry and traffic used. Check which subscription is selected.
+3. Open the matching Reiwa card. For expired access check renewal; for limited access check usage and reset date.
+
+## Example
+
+Ten days remain but usage is 100 of 100 GB. Check traffic add-ons rather than issuing extra days.
+
+## Verify the result
+
+Compare expiry, limits and the selected subscription. For active access that fails to connect, [check the device and group](/docs/cabinet/connect).
+
+<Callout type="warn" title="Common mistake">
+A plan limit edit does not update every issued limit. Inspect the actual subscription.
+</Callout>
+
+## Related guides
+
+- [Devices and QR code](/docs/modules/how-to/devices)
+- [Purchase, renewal and plan changes](/docs/modules/how-to/purchase)
+- [Operations and support](/docs/modules/operations) · [All modules](/docs/modules)

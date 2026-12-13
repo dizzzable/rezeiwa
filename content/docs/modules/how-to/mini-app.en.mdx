@@ -1,0 +1,42 @@
+---
+title: "Telegram Mini App and linking"
+description: "How do I connect a Telegram button to a cabinet screen?"
+moduleGroup: cabinet
+---
+
+**Rezeis** `/bot-map` → verify the button destination. In **Reiwa** `/bootstrap` selects the entry flow, `/tma` handles Telegram launch and `/claim` links accounts. `/open-in-browser` and `/auth/open` handle switching to a browser.
+
+![Reiwa: For an existing profile start with Link Telegram. This is the cabinet screen, not Telegram itself.](/modules/en-cabinet-link.webp)
+
+*Demo · Reiwa — For an existing profile start with Link Telegram. This is the cabinet screen, not Telegram itself.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Action** | launching a Mini App differs from following an external link. |
+| **Target** | the chosen cabinet screen. Renaming the button does not change it. |
+
+## Steps
+
+1. In the bot map locate the source menu and follow the connection to the Mini App.
+2. Check action, target screen and translated label. Request a fresh menu via `/start` in a private chat.
+3. Launch from that button and compare subscriptions with the browser. Link an existing account when prompted if one already exists.
+
+## Example
+
+A Cabinet button should open inside Telegram. Open in browser deliberately switches away from it.
+
+## Verify the result
+
+Start from the bot menu instead of typing a service path. Compare account and subscription in the browser and [Mini App](/docs/cabinet/mini-app).
+
+<Callout type="warn" title="Common mistake">
+Typing the Mini App path in a browser does not reproduce a Telegram launch. Start with the button.
+</Callout>
+
+## Related guides
+
+- [Bot map and menu](/docs/modules/how-to/bot-map)
+- [Profile and account recovery](/docs/modules/how-to/profile)
+- [Cabinet and connection](/docs/modules/cabinet) · [All modules](/docs/modules)

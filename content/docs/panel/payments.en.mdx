@@ -1,0 +1,87 @@
+---
+title: Payments and gateways
+description: Which gateways are supported, how a payment flows, and where to look when it fails.
+icon: CreditCard
+---
+
+<GatewayPreview lang="en" />
+
+The screenshot shows 15 gateways. In this example, **Platega (RUB)** comes first, so subscribers see it as the default.
+Use the arrows to change the order, the gear to open settings and the switch to enable or disable a gateway.
+
+[All 18 gateways, currencies and setup requirements](/en/docs/panel/gateways)
+
+## Default settings
+
+Telegram Stars and YooKassa are enabled on a fresh installation. The table lists the initial currencies, not the settings in the screenshot.
+
+| Gateway | Currency | Enabled out of the box |
+|---|---|---|
+| Telegram Stars | XTR | yes |
+| YooKassa | USD | yes |
+| Antilopay | RUB | no |
+| Platega | USD | no |
+| Overpay | RUB | no |
+| Paypalych | RUB | no |
+| RioPay | RUB | no |
+| Heleket | USDT | no |
+| Cryptomus | USDT | no |
+| MulenPay | RUB | no |
+| WATA | RUB | no |
+| AuraPay | RUB | no |
+| RollyPay | RUB | no |
+| SeverPay | USD | no |
+| Lava | RUB | no |
+| CryptoPay | USDT | no |
+| Valutix | RUB | no |
+| Cashera | RUB | no |
+
+<Callout type="warn">
+The gateway currency and the plan currency must match the supported currency catalogue.
+A mismatch is rejected on the first save of the gateway settings — but if you work around
+the form, the provider receives an amount in a currency you never agreed on.
+</Callout>
+
+## Payment flow
+
+1. A subscriber picks a plan in the cabinet or the bot.
+2. The panel computes the price with discounts, promo codes and loyalty applied.
+3. An invoice is created on the provider side plus a transaction record.
+4. The provider sends a webhook; the panel verifies the signature and normalises the event.
+5. The subscription is granted only after confirmation.
+
+<Callout type="info">
+A provider invoice lives for a limited time and must not outlive our own pending
+transaction. Otherwise an invoice could be paid that we already consider expired.
+</Callout>
+
+## Recurring payments
+
+Two different mechanisms are easy to confuse:
+
+- **Our autopay** — the panel charges a saved payment method itself.
+- **A provider-managed subscription** — the provider charges on its own schedule
+  (currently Platega), and the panel picks up the result by reconciliation.
+
+Provider-managed subscriptions are reconciled periodically: the sweep re-reads the
+subscription at the provider and turns every new charge into a transaction.
+
+## Refunds
+
+A refund goes through the same gateway. For some providers the refund status is
+asynchronous: dedicated services poll it (Antilopay, Cashera, Platega). A transaction is
+not considered refunded until the provider confirms the status.
+
+## Where to look when it fails
+
+| Symptom | Where to look |
+|---|---|
+| The invoice is not created | gateway settings, currency, minimum amount |
+| Payment went through, no subscription | webhook log, event normalisation, fulfilment |
+| The webhook is rejected | webhook secret, signature, provider IP |
+| A refund is stuck | refund status at the provider |
+
+<Callout type="warn">
+Live gateways can only be verified with real credentials. In a test environment the logic
+is confirmed, but the providers' production responses are not.
+</Callout>

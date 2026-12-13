@@ -1,0 +1,14 @@
+node_modules/
+build/
+.react-router/
+.source/
+.vite/
+*.tsbuildinfo
+*.log
+*.err
+.env*
+_tools/*
+!_tools/check-i18n.mjs
+# Raw screen captures and retired mobile mockups are not site assets.
+public/screens/
+public/showcase/*-phone.png

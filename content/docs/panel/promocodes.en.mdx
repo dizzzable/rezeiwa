@@ -1,0 +1,61 @@
+---
+title: Promo codes
+description: Which rewards a promo code grants, how its scope is limited, and what breaks most often.
+icon: Tag
+---
+
+## What a promo code grants
+
+A promo code (`/promocodes`) grants one of these rewards:
+
+| Reward | Effect |
+|---|---|
+| Days | adds days to the subscription |
+| Traffic | adds gigabytes |
+| Devices | adds device slots |
+| Subscription | grants a separate subscription |
+| Discount | reduces the price |
+
+## Limits
+
+A promo code has applicability conditions:
+
+- an activation cap — overall and per user;
+- an expiry date;
+- a binding to specific users or segments;
+- interaction with other discounts.
+
+## Link activation
+
+A promo code can be activated by a link from an ad or a broadcast. The link opens the bot
+or the cabinet with the code already filled in.
+
+<Callout type="info">
+A discount promo code and a subscriber's personal discount are different things. When both
+apply, a priority rule decides — they do not stack.
+</Callout>
+
+## Common refusal reasons
+
+| Symptom | Cause |
+|---|---|
+| Code not found | expired, activations exhausted, disabled or archived |
+| Code does not apply to the plan | the promo code is limited to a different plan set |
+| Discount smaller than expected | another discount took priority — discounts do not stack |
+| Reward not granted | the subscription did not pass the reward eligibility check |
+
+<Callout type="warn">
+A promo code granting days or traffic applies to an active subscription. If the subscriber
+has none, check whether the reward type allows that: "add days" and "grant a subscription"
+are different code paths.
+</Callout>
+
+## Discounts never stack
+
+Only **one** discount applies — the largest suitable one. If both a personal discount and
+a purchase discount are available, the larger wins and the other is not added on top.
+
+A discount is capped at **90 %**, not 100 %. A 100 % order is a free order that still goes
+through a payment provider, and some gateways refuse a zero-amount invoice outright while
+others accept it and never call back. Anything given away entirely belongs in the
+"free subscription" reward, which grants access without an order at all.

@@ -1,0 +1,146 @@
+---
+title: Telegram Mini App
+description: How the cabinet opens inside Telegram, what the Telegram bridge provides, what happens when telegram.org is blocked, and how «Channel required» works.
+icon: Send
+---
+
+The Mini App is the same SPA inside Telegram. The difference is not the interface
+but the environment: different authentication, different limits, and a mandatory
+channel check.
+
+## Full screen and photos
+
+In full screen, Reiwa leaves room for the system status bar and Telegram controls. On a phone, check the dashboard and Profile before and after scrolling, then return to normal mode. The header and cabinet controls should stay accessible.
+
+Launching from Telegram may supply a photo for the linked account. A missing photo does not mean sign-in failed. [Choose an upload or restore your Telegram photo](/docs/modules/how-to/profile).
+
+## Three entries, one screen
+
+| Address | What it does |
+|---|---|
+| `/tma` | the main entry: `bootstrapTelegram(initData)` → session cookie → `/dashboard` |
+| `/bootstrap` | a thin router for legacy links: inspects `initData` and forwards |
+| any other path | `useTelegramWebApp()` at the app root raises the bridge, so a direct launch on `/dashboard` works too |
+
+## `initData` comes from the address, not from the SDK
+
+This is the key decision, and it is about business rather than technology. The
+person came to buy a VPN — which means they do not have one yet, and telegram.org is
+precisely what their network blocks. So sign-in does not wait for the SDK:
+`initData` *is* `tgWebAppData`, and Telegram put it in the address bar before a
+single script ran.
+
+| What | Source |
+|---|---|
+| Authentication (`initData`) | the document's address, `lib/telegram-launch-params.ts` |
+| The Telegram bridge (haptics, `BackButton`, theme, `openInvoice`) | the SDK, `public/telegram-webapp-loader.js` |
+
+The SDK is fetched by a loader script and **only** if Telegram launched the session:
+a plain browser never requests telegram.org at all. The test is doubled — the launch
+parameters in the address, and `sessionStorage['__telegram__initParams']`, which the
+SDK stores itself.
+
+The second test covers a case that breaks otherwise: a second document in the same
+tab (a reload, the return leg from a payment gateway, an OS-restored webview) has
+already lost the address fragment. Skipping the SDK there leaves a live Mini App
+without a `BackButton`, without the theme and without `openInvoice` — which is a
+payment the person cannot complete.
+
+<Callout type="warn">
+The bridge wait is capped at 20 seconds. If neither `reiwa:telegram-sdk-ready` nor
+`reiwa:telegram-sdk-error` arrives by then (a DPI blackhole: the request neither
+completes nor fails), the session continues as a web session without the bridge. A
+late `ready` event can still upgrade it to the real bridge — that transition is not
+final.
+</Callout>
+
+## The sign-in handshake
+
+The order in `TmaBootstrapPage`:
+
+1. Probe the existing session — through the shared React Query key, so the request
+   joins the one already in flight instead of duplicating it. A session means go on.
+2. No session — exchange `initData` for a cookie via `POST /api/v1/auth/telegram/bootstrap`.
+3. Drop the cached session so the route guards refetch `/session`.
+4. Navigate to `?next=` (a same-origin absolute path only), else `redirectUrl`, else
+   `/dashboard`.
+
+Errors are kept apart: `401` is an invalid or expired `initData`, `429` is the
+launch-rate limit with the wait spelled out. Both are dedicated screens rather than a
+generic "something went wrong".
+
+## What the bridge provides
+
+| Capability | Where it is used |
+|---|---|
+| `HapticFeedback` | payment confirmation and other successful actions |
+| `BackButton` / `MainButton` | navigation and the screen's primary action |
+| the Telegram theme | not used: the cabinet runs on the operator's branding tokens |
+| `openInvoice` | the only call that can raise Telegram's payment sheet (Stars) |
+| `disableVerticalSwipes` (7.7+) | so scrolling the cabinet does not close the Mini App |
+
+The bridge is activated once per object: `ready()` and `expand()` run on the first
+mount, not from every component. The calls are wrapped — an exception from the
+bridge must not surface in React as `Script error.`: a decoration's failure is
+reported but does not crash the screen.
+
+## «Channel required» in the Mini App
+
+The bot refuses to go past `/start` until Telegram confirms the operator's channel
+subscription. The Mini App used to open the whole cabinet anyway. `ChannelGate`
+closes that: inside a Mini App, once there is a session, every cabinet route is
+replaced by the subscribe screen for as long as the server answers `not-subscribed`.
+Everyone is asked, paying subscribers included.
+
+In a plain browser `ChannelGate` does **nothing**: no session read, no request, no
+extra element.
+
+| Server answer | What happens |
+|---|---|
+| `off`, `subscribed`, `unverified` | the cabinet opens |
+| an error, or no answer within 6 s of the session appearing | the cabinet opens |
+| `not-subscribed` | the wall, with «Go to the channel» and «I subscribed» buttons |
+
+<Callout type="info">
+The first opening is final for the account: an answer that lands after the cabinet
+has been shown is dropped. Throwing a wall over a cabinet the person is already
+using is worse than the gate missing one launch. There is one exception — `401`:
+the session is refreshed, and when it returns the account is asked again.
+</Callout>
+
+The verdict belongs to an **account** (the panel's id, else the Telegram id), not to
+the document: signing in to another account inside the same Mini App asks again.
+Every ask carries its own number, and an answer to an earlier ask is dropped — a
+quick A → B → A cannot land A's first answer on A's second ask.
+
+### Routes the wall does not cover
+
+`/`, `/tma`, `/bootstrap`, `/payment-return`, `/legal`, `/recover`,
+`/recover/subscription`, `/reset-password`. Everything else is gated — including a
+route added later: that is the safe default for "the whole cabinet".
+
+### Coming back from Telegram
+
+The person leaves for Telegram to subscribe and comes back; the wall asks again,
+without a press. "Came back" is not one signal on every client: the document
+becoming visible, a restore from the back/forward cache, the window regaining focus
+(Telegram Desktop keeps the Mini App window visible while the channel opens), and
+the bridge's own `activated` (a phone webview that never reports itself hidden). All
+four share one budget: at most one automatic re-check per 20 seconds, and none
+within 10 seconds of a press — the server allows an account ten checks a minute, and
+a focus that spent them would leave a press with a `429`.
+
+## Paying inside the Mini App
+
+When a payment runs in a browser, the buyer has to be sent back to Telegram: that is
+`/payment-return/telegram`, a public screen with a return button. It is public on
+purpose: the browser where the payment ran has none of the Mini App's cookies.
+
+## Limits no setting can lift
+
+| Limit | Consequence |
+|---|---|
+| `initData` expires | an expired launch gets its own error screen, not a silent refusal |
+| Inline mode is enabled only in @BotFather (`/setinline`) | there is no panel switch; the panel can only report the status |
+| Installing a PWA from the Mini App is impossible | the cabinet offers to open itself in a browser |
+| Push on iOS requires an installed PWA | push is not offered inside the Mini App |

@@ -1,0 +1,40 @@
+---
+title: Panel overview
+description: A map of the operator panel — which navigation groups exist and what lives in them.
+icon: LayoutDashboard
+---
+
+The `rezeis` panel is the source of business truth. Everything a subscriber sees in the
+cabinet comes from here. Navigation is grouped; the operator can reorder it and hide some
+items in sidebar edit mode.
+
+[Find a module and verify the result in the cabinet or bot](/docs/modules)
+
+## Navigation groups
+
+| Group | Items |
+|---|---|
+| **Operations** | Dashboard `/`, Users `/users`, Subscriptions `/subscriptions`, Payments `/payments`, Tickets `/support-tickets`, Fraud `/fraud`, Automations `/automations`, Analytics `/analytics` |
+| **Catalog** | Plans `/plans`, Add-ons `/add-ons`, Promo codes `/promocodes`, Broadcasts `/broadcast`, Emoji packs `/emoji-packs` |
+| **Growth** | Referrals `/referrals`, Partners `/partners`, Advertising `/advertising`, Quests `/quests`, Wheel of fortune `/wheel`, Contests `/contests`, Wheel prizes `/wheel/prizes`, Key pools `/wheel/keys` |
+| **Configuration** | Platform `/settings`, WEB Reiwa `/web-reiwa`, Subscription page `/subpage-config`, Gateways `/payments/gateways`, External auth `/external-auth`, Bot map `/bot-map`, Remnawave `/remnawave`, Notifications `/notifications`, Legal documents `/legal-documents`, FAQ `/faq`, AI-Support `/ai-support` |
+| **System** | Panel settings `/settings/panel`, Admins `/admins`, Import `/imports`, Audit `/audit` |
+
+<Callout type="info">
+Some items are deliberately kept out of the sidebar and open by direct link: partner
+withdrawals, points settings, the notification centre, bulk user operations, roles,
+IP allowlist, webhooks, API tokens, backups and 2FA.
+</Callout>
+
+## Where to start
+
+1. **Platform settings** — domain, locales, session, proxy.
+2. **Remnawave** — panel connection and squad synchronisation.
+3. **Gateways** — at least one payment provider, otherwise there is nothing to sell.
+4. **Plans** — what exactly is being sold.
+5. **Bot map** — how the bot presents it to a subscriber.
+
+## Permissions
+
+Sidebar items are filtered by permissions. If an item is missing, the role lacks the
+permission — the navigation is not broken. Roles and permissions are managed in `/admins`.

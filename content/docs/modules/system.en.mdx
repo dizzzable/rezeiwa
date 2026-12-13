@@ -1,0 +1,93 @@
+---
+title: System and access
+description: Distinguish operator controls from subscriber settings. Paths in this chapter belong to Rezeis.
+icon: Settings
+---
+
+## Platform
+
+**Rezeis** `/settings` controls service policies. Registration restrictions affect new users in **Reiwa** and the bot. This is not the subscriber profile.
+
+**Check.** Compare returning user sign-in with new registration. For channel prompts review [access conditions](/docs/cabinet/bot-middleware).
+
+[Walkthrough: Which settings affect the entire service?](/docs/modules/how-to/platform)
+
+## Panel settings
+
+**Rezeis** `/settings/panel` groups maintenance, appearance and security. The Appearance tab (`/settings/panel#appearance`) changes the operator theme and density. Use `/web-reiwa` for **Reiwa** branding.
+
+**Check.** Open the affected area in the correct app. [Settings tabs](/docs/panel/settings).
+
+[Walkthrough: Where can I change the operator theme without affecting customers?](/docs/modules/how-to/appearance)
+
+## Admins and roles
+
+**Rezeis** `/admins` → staff, `/admins#roles` → permissions. These determine visible sections and permitted actions. A **Reiwa** subscription does not grant panel access.
+
+**Check.** If a page opens but saving fails, distinguish read and edit permissions. Compare the role with the intended action, not the owner account. [Permissions](/docs/panel/access).
+
+[Walkthrough: How do I verify staff permission for an action?](/docs/modules/how-to/roles)
+
+## Two-factor and IP access
+
+**Rezeis** `/settings/panel#security` covers security and 2FA. `/admins#ip-allowlist` controls the IP allowlist, `/admins#blocked-ips` lists blocked IPs. These apply to staff, not **Reiwa** sign-in.
+
+**Check.** Confirm owner recovery options before restricting access. Review the address and sign-in log. Never publish recovery codes.
+
+[Walkthrough: How do I prepare a second factor for staff?](/docs/modules/how-to/security)
+
+## Blocklist
+
+**Rezeis** `/users#blocked-identities` restricts customers. **Reiwa** may deny sign-in even if the subscription has not expired.
+
+**Check.** Verify the account and reason. The administrator IP list is not the subscriber blocklist.
+
+[Walkthrough: Does an access restriction apply to this customer?](/docs/modules/how-to/blocklist)
+
+## Bulk operations
+
+**Rezeis** `/users#bulk` applies an action to a user group. Each person sees only changes affecting their own data in **Reiwa**.
+
+**Check.** Verify selection and scope before starting. Afterwards review the outcome and individual records. Do not repeat a whole operation for a partial failure.
+
+[Walkthrough: How do I prepare a change for several customers?](/docs/modules/how-to/bulk)
+
+## API tokens
+
+**Rezeis** `/settings/api-tokens` → review the server integration with **Reiwa**. This is neither a Telegram token nor a Remnawave key. Subscribers never enter it in a browser.
+
+**Check.** For missing data across all accounts check expiry, panel address and [connection settings](/docs/guide/troubleshooting). Never include a token in a ticket.
+
+[Walkthrough: How do I check cabinet connectivity when records are missing?](/docs/modules/how-to/api-tokens)
+
+## Webhooks
+
+**Rezeis** `/admins#webhooks` sends events to external recipients. This is different from incoming payment events at `/payments#webhooks` and **Reiwa** configuration updates.
+
+**Check.** Identify sender, event and recipient. Match delivery time and status with the receiving service log.
+
+[Walkthrough: How do I distinguish outgoing events from payment confirmations?](/docs/modules/how-to/webhooks)
+
+## Imports
+
+**Rezeis** `/imports` → choose a source and its format. Data goes into the panel, not a separate **Reiwa** database. Check account and subscription relationships after migration.
+
+**Check.** Prepare a backup first. Verify the report, sample expiry dates and linked accounts before inviting users.
+
+[Walkthrough: How do I plan and verify a customer migration?](/docs/modules/how-to/imports)
+
+## Backup and config portability
+
+**Rezeis** `/settings/panel#backups` manages backups. `/settings/panel#config` transfers selected settings. A configuration export is not a user and payment backup.
+
+**Check.** Test recovery away from production. Verify cabinet access and panel connectivity after migration. [Updating](/docs/getting-started/updating).
+
+[Walkthrough: Do I need a database backup or selected settings?](/docs/modules/how-to/backups)
+
+## Audit log and system logs
+
+**Rezeis** `/audit` helps identify who changed what and when. `/audit#system-logs` helps locate technical errors. **Reiwa** does not expose staff logs to customers.
+
+**Check.** Match action time, affected record and error. Redact personal data and secrets before sharing excerpts.
+
+[Walkthrough: How do I reconstruct the timeline of an incident?](/docs/modules/how-to/audit)

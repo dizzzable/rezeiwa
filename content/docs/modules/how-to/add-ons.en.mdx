@@ -1,0 +1,50 @@
+---
+title: "Add-ons"
+description: "How do I offer extra data on an existing subscription?"
+moduleGroup: sales
+---
+
+**Rezeis** `/add-ons` → define an option and conditions. In **Reiwa**, `/addons` lists available options and `/settings/add-ons` shows purchases. An extra device slot increases a limit rather than creating a second subscription.
+
+![Rezeis: Extra data with a value of 20 adds GB to this subscription, not a second plan.](/modules/en-add-ons.webp)
+
+*Demo · Rezeis — Extra data with a value of 20 adds GB to this subscription, not a second plan.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Type and value** | type determines units. Data uses GB and devices use slots. |
+| **Eligible plans** | restricts availability. An empty list does not deny everyone. |
+
+## Steps
+
+1. In Catalogue → Add-ons select Create add-on. Name it and describe the customer benefit.
+2. Set type, value, eligible plans and price. Read the validity note under the value and check activation.
+3. Choose an eligible Reiwa subscription and open add-ons. After a test grant check the limit and purchased options.
+
+![Reiwa: Before payment the customer sees 20 GB for RUB 90.](/modules/en-cabinet-options.webp)
+
+*Demo · Reiwa — Before payment the customer sees 20 GB for RUB 90.*
+
+![Reiwa: After purchase My add-ons shows the 20 GB grant, status and expiry.](/modules/en-cabinet-addon.webp)
+
+*Demo · Reiwa — After purchase My add-ons shows the 20 GB grant, status and expiry.*
+
+## Example
+
+For “Extra 20 GB” set additional data to 20. A 100 GB cap with the active grant becomes 120 GB, not a separate subscription.
+
+## Verify the result
+
+Confirm the active subscription, compatible plan and actual limit. [Plan rules](/docs/panel/plans).
+
+<Callout type="warn" title="Common mistake">
+Check validity and reset rules. An order total alone does not prove the grant applied to the intended subscription.
+</Callout>
+
+## Related guides
+
+- [Devices and QR code](/docs/modules/how-to/devices)
+- [Plans and trials](/docs/modules/how-to/plans)
+- [Catalogue and payments](/docs/modules/sales) · [All modules](/docs/modules)

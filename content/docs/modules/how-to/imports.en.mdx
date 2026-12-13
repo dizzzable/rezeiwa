@@ -1,0 +1,42 @@
+---
+title: "Imports"
+description: "How do I plan and verify a customer migration?"
+moduleGroup: system
+---
+
+**Rezeis** `/imports` → choose a source and its format. Data goes into the panel, not a separate **Reiwa** database. Check account and subscription relationships after migration.
+
+![Rezeis: The history shows a simulated completed migration of three Remnawave records.](/modules/en-imports.webp)
+
+*Demo · Rezeis — The history shows a simulated completed migration of three Remnawave records.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Source** | determines input method and format. Remnawave uses an integration, file sources have their own formats. |
+| **Import history** | distinguishes previous runs from the current operation. |
+
+## Steps
+
+1. On an isolated installation select the source tab. Define the expected records, sample accounts and backup.
+2. Read the selected action description. Importing missing users differs from synchronising existing ones.
+3. Compare processed and skipped records. Sample account ownership, expiry, limits and cabinet access.
+
+## Example
+
+Sample an active, expired and trial subscription. Compare states before and after on the test copy.
+
+## Verify the result
+
+Prepare a backup first. Verify the report, sample expiry dates and linked accounts before inviting users.
+
+<Callout type="warn" title="Common mistake">
+Do not rerun an import blindly because totals differ. Identify pre-existing records first.
+</Callout>
+
+## Related guides
+
+- [Backup and config portability](/docs/modules/how-to/backups)
+- [Users](/docs/modules/how-to/users)
+- [System and access](/docs/modules/system) · [All modules](/docs/modules)

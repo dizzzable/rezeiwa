@@ -1,0 +1,42 @@
+---
+title: "API tokens"
+description: "How do I check cabinet connectivity when records are missing?"
+moduleGroup: system
+---
+
+**Rezeis** `/settings/api-tokens` → review the server integration with **Reiwa**. This is neither a Telegram token nor a Remnawave key. Subscribers never enter it in a browser.
+
+![Rezeis: The test integration already has an entry. Check its expiry on the right without issuing another token.](/modules/en-settings-api-tokens.webp)
+
+*Demo · Rezeis — The test integration already has an entry. Check its expiry on the right without issuing another token.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Token name** | an integration label such as “Reiwa test”, not the token value. |
+| **Lifetime** | when the integration will need renewal. Check it before changing other settings. |
+
+## Steps
+
+1. Determine scope: one account or everyone. Compare with records available in the panel.
+2. In API tokens find the corresponding environment and check expiry. Compare the panel address with installation settings.
+3. After an approved integration update open a test cabinet and compare subscriptions. Verify the bot menu too.
+
+## Example
+
+Panel records exist but all cabinet cards disappeared at once. Check the integration expiry early in diagnosis.
+
+## Verify the result
+
+For missing data across all accounts check expiry, panel address and [connection settings](/docs/guide/troubleshooting). Never include a token in a ticket.
+
+<Callout type="warn" title="Common mistake">
+Do not substitute the bot token or shared secret. Keep all values out of tickets, screenshots and public URLs.
+</Callout>
+
+## Related guides
+
+- [Platform](/docs/modules/how-to/platform)
+- [Audit log and system logs](/docs/modules/how-to/audit)
+- [System and access](/docs/modules/system) · [All modules](/docs/modules)

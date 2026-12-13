@@ -1,0 +1,42 @@
+---
+title: "PWA on the home screen"
+description: "How do I install the cabinet and panel as separate apps?"
+moduleGroup: cabinet
+---
+
+Open the correct HTTPS domain: **Rezeis** `/` for operators or **Reiwa** `/` for subscribers. Use Install in Chrome, or Share → Add to Home Screen → Open as Web App in Safari on iPhone.
+
+![Reiwa: The mobile cabinet without browser chrome. This illustrates the interface, not an OS installation prompt.](/modules/en-cabinet-pwa.webp)
+
+*Demo · Reiwa — The mobile cabinet without browser chrome. This illustrates the interface, not an OS installation prompt.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Domain** | selects the application. Staff use the panel; subscribers use the cabinet. |
+| **Icon** | Reiwa uses cabinet branding. The icon does not change the installation address. |
+
+## Steps
+
+1. Open the intended HTTPS address in the device browser, outside Telegram. Verify the app name.
+2. Use Install in Chrome. In Safari on iPhone choose Share → Add to Home Screen, enable Open as Web App and confirm.
+3. Close the tab and open the new icon. Sign in if required and check the expected screen.
+
+## Example
+
+Staff install Rezeis for the dashboard; customers install Reiwa for subscriptions and devices. Installing one does not install the other.
+
+## Verify the result
+
+Launch the icon and check the account and screen. These are two separate apps. Current data needs a server connection. [Cabinet PWA](/docs/cabinet/pwa).
+
+<Callout type="warn" title="Common mistake">
+If a browser tab opens, check whether only a shortcut was created. Offline the shell may open without current records.
+</Callout>
+
+## Related guides
+
+- [WEB Reiwa and branding](/docs/modules/how-to/branding)
+- [Notifications and push](/docs/modules/how-to/notifications)
+- [Cabinet and connection](/docs/modules/cabinet) · [All modules](/docs/modules)

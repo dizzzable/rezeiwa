@@ -1,0 +1,40 @@
+---
+title: Introduction
+description: Install Rezeis and Reiwa, issue your first subscription and test the service as a customer.
+icon: BookOpen
+---
+
+Already running the service? [Find a module by name, task or screen path](/docs/modules).
+
+## First launch
+
+1. [Check requirements](/docs/getting-started/requirements) — prepare Remnawave, domains and one or two hosts.
+2. [Build your installation guide](/docs/getting-started/installation) — choose a layout and reverse proxy.
+3. [Issue your first subscription](/docs/getting-started/first-subscription) — test connectivity without charging anyone.
+4. [Start the bot](/docs/bot/setup) and complete the [launch checklist](/docs/guide/launch).
+
+## What changed in Rezeis 0.9.7.86 and Reiwa 0.9.7.68
+
+Already running the service? [Check the update order](/docs/getting-started/updating) first. This release pair adds a database migration for avatars.
+
+- **Operators:** [configure photos and navigation](/docs/modules/how-to/branding) and decide whether to [enable Renew in the bot](/docs/bot/bot-map).
+- **Subscribers:** [change your profile photo](/docs/modules/how-to/profile) or [find an unread support reply](/docs/modules/how-to/tickets), even on a closed ticket.
+
+## What it consists of
+
+| Component | Repository | What it does |
+|---|---|---|
+| Operator panel | [Rezeis](https://github.com/dizzzable/rezeis) | Stores users, subscriptions, payments, settings and bot menus |
+| Cabinet and bot | [Reiwa](https://github.com/dizzzable/reiwa) | Shows subscriber data in a browser, PWA and Telegram |
+| Remnawave panel | external | Manages nodes and issues client configurations |
+
+<Callout type="info">
+Subscribers do not need panel access. The Reiwa server retrieves data through the internal Rezeis API. The API token stays on the server, not in the subscriber’s browser.
+</Callout>
+
+## Common tasks
+
+- **Operator:** [plans](/docs/panel/plans), [gateways](/docs/panel/gateways), [customer enquiries](/docs/panel/subscribers), [analytics](/docs/panel/analytics).
+- **Subscriber:** [purchase and renewal](/docs/cabinet/subscription), [device connection](/docs/cabinet/connect).
+- **Telegram:** [bot map](/docs/bot/bot-map), [Mini App](/docs/cabinet/mini-app).
+- **Maintenance:** [updates](/docs/getting-started/updating), [troubleshooting](/docs/guide/troubleshooting).

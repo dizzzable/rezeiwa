@@ -1,0 +1,54 @@
+---
+title: Plans and add-ons
+description: How plans are structured, how add-ons differ, and what a subscriber sees.
+icon: Package
+---
+
+## Plan
+
+A plan (`/plans`) describes what a subscriber buys:
+
+- duration;
+- traffic and device limits;
+- the set of Remnawave squads (which nodes are available);
+- price and availability.
+
+The trial period is configured separately: free or paid, with an activation cap.
+
+## Add-ons
+
+Add-ons (`/add-ons`) are bought on top of an active subscription: more devices, more
+traffic, an extra squad. An add-on does not create a new subscription — it extends the
+existing one.
+
+<Callout type="warn">
+An add-on is granted by entitlement rules. If the subscription does not meet the
+conditions, the add-on is not activated even when the payment succeeded. Check the payment
+log, not just the transaction status.
+</Callout>
+
+## Pricing
+
+Prices are set **inside the plan**, per duration and currency. There is no separate
+pricing screen: no `/pricing` page exists in the panel.
+
+Discounts live elsewhere:
+
+- the subscriber's personal discount — on the user card;
+- a one-off purchase discount — on the user card;
+- promo codes — on `/promocodes`.
+
+Discounts do not stack: one applies, the largest suitable one.
+
+## Squads
+
+A squad is a set of Remnawave nodes. A plan references squads by **identifier**, not by
+name. A squad deleted or recreated in Remnawave stays in the plan under its old id — and
+recreating keeps the name while changing the id, so "the same squad" is in fact a
+different one. Until the dead id is replaced, **renewals on that plan fail** with `A039`.
+
+<Callout type="warn">
+Fixing the plan is not enough on its own: subscriptions already carrying the dead id keep
+it. Each one is repaired by "Assign plan" on its card, which rewrites the squads from the
+plan's current values. Fix the plan first, or the problem returns on the next purchase.
+</Callout>

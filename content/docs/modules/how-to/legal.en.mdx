@@ -1,0 +1,46 @@
+---
+title: "Legal documents"
+description: "How do I show registration terms in two languages?"
+moduleGroup: communication
+---
+
+**Rezeis** `/legal-documents` → review content and translations. **Reiwa** `/legal` allows reading before sign-in, including links from the bot.
+
+![Rezeis: Both language versions are filled in. Requiring acceptance is a separate setting.](/modules/en-legal-documents.webp)
+
+*Demo · Rezeis — Both language versions are filled in. Requiring acceptance is a separate setting.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Title and body** | separate plain-text fields for Russian and English. |
+| **Require at registration** | determines whether new accounts must accept the document. |
+
+## Steps
+
+1. Open Configuration → Legal documents. Select the agreement or offer and enter the Russian title and body.
+2. Add the reviewed English version, set the acceptance requirement and save.
+3. While signed out, open the document in both languages. For required terms inspect registration without acceptance.
+
+![Reiwa: Customers see their language version explaining three days of demo access.](/modules/en-cabinet-legal.webp)
+
+*Demo · Reiwa — Customers see their language version explaining three days of demo access.*
+
+## Example
+
+Russian text appears in an English cabinet when the English field is empty. This is a fallback, not a cabinet language change.
+
+## Verify the result
+
+Open the link while signed out and check the document in each language. Legal text is separate from the menu button label.
+
+<Callout type="warn" title="Common mistake">
+Do not leave an English title without translated content. Check line breaks and the bot link.
+</Callout>
+
+## Related guides
+
+- [Sign-in and registration](/docs/modules/how-to/registration)
+- [Platform](/docs/modules/how-to/platform)
+- [Bot and messages](/docs/modules/communication) · [All modules](/docs/modules)

@@ -1,0 +1,42 @@
+---
+title: "Audit log and system logs"
+description: "How do I reconstruct the timeline of an incident?"
+moduleGroup: system
+---
+
+**Rezeis** `/audit` helps identify who changed what and when. `/audit#system-logs` helps locate technical errors. **Reiwa** does not expose staff logs to customers.
+
+![Rezeis: At noon operator demo changed the Standard plan. The row identifies the event and target.](/modules/en-audit.webp)
+
+*Demo · Rezeis — At noon operator demo changed the Standard plan. The row identifies the event and target.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Actor and action** | who made the change and what happened. |
+| **Time range and target** | when and which record. Sign-in history and system logs serve different purposes. |
+
+## Steps
+
+1. Confirm the incident time and time zone. In Audit log narrow the interval and filter by action.
+2. Match target and actor. For technical failures inspect system logs in the same interval.
+3. Compare current panel state with the subscriber's visible result. Record a short timeline without secrets.
+
+## Example
+
+A plan changed at noon; at 12:10 the customer inspected an old subscription. A plan audit entry does not prove that subscription limits changed.
+
+## Verify the result
+
+Match action time, affected record and error. Redact personal data and secrets before sharing excerpts.
+
+<Callout type="warn" title="Common mistake">
+Remove filters one at a time if an entry is missing. Do not publish the entire log for one record.
+</Callout>
+
+## Related guides
+
+- [Bulk operations](/docs/modules/how-to/bulk)
+- [Admins and roles](/docs/modules/how-to/roles)
+- [System and access](/docs/modules/system) · [All modules](/docs/modules)

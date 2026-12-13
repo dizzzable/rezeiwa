@@ -1,0 +1,61 @@
+.installer {
+  container-type:inline-size;
+  font-size:15px;
+  line-height:1.55;
+  color:var(--color-fd-foreground);
+}
+.installer :is(p,code,a) { overflow-wrap:anywhere; }
+.installer p { color:#c6c6ce; margin:12px 0; }
+.installer a { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+.installer fieldset { min-width:0; margin:30px 0; }
+.installer :is(legend,h2,h3) { font-weight:620; letter-spacing:-.025em; font-size:21px; }
+.installer legend { margin-bottom:14px; }
+.installer :is(.install-layouts,.install-options,.install-domains) { display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.installer .install-options { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.install-domains { grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)) !important; }
+.installer :is(.install-layouts,.install-options) label {
+  cursor:pointer; border:1px solid var(--line); border-radius:16px; background:#0d0d0f;
+  padding:20px; display:flex; flex-direction:column; position:relative; gap:12px;
+}
+.installer :is(.install-layouts,.install-options) label:hover { border-color:#88888f; }
+.installer :is(.install-layouts,.install-options) label:has(:checked) { border-color:var(--ink); background:linear-gradient(140deg,#232326,#101012); }
+.installer label:has(:focus-visible) { outline:2px solid var(--ink); outline-offset:3px; }
+.installer input[type=radio] { width:17px; height:17px; accent-color:var(--ink); cursor:pointer; }
+.install-layouts input { position:absolute; right:18px; top:24px; }
+.install-layouts span,.install-summary span,.install-code div,.install-code button,.installer .install-file {
+  display:flex; gap:9px; align-items:center;
+}
+.install-layouts span { align-items:flex-start; color:#c6c6ce; font-size:14px; }
+.installer svg { flex-shrink:0; }
+.install-layouts span svg { margin-top:3px; }
+.install-layouts .install-head { font-size:18px; color:var(--ink); font-weight:640; }
+.install-layouts .install-badge { font-size:12px; background:var(--surface); width:fit-content; padding:4px 10px; border-radius:30px; }
+.install-layouts label:first-child .install-badge { color:#09090b; background:var(--ink); }
+.install-layouts .install-map { white-space:pre-line; min-height:62px; padding:10px 0; border-block:1px solid var(--line); font:13px/1.55 monospace; }
+.installer .install-options label { align-items:center; justify-content:center; flex-direction:row; padding:14px 6px; gap:8px; border-radius:12px; font-weight:550; }
+.install-select { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+.installer select,.install-domains input { padding:10px; border:1px solid var(--line); background:#111114; border-radius:10px; color:var(--ink); }
+.install-domains input { display:block; width:100%; margin-top:6px; font-size:16px; }
+.install-summary { margin-block:14px; padding:14px 18px; border-left:2px solid var(--ink); background:#ffffff08; overflow-wrap:anywhere; }
+.installer ol { margin-top:30px; counter-reset:stage; list-style:none; }
+.installer li { counter-increment:stage; position:relative; padding:0 0 32px 32px; border-left:1px solid var(--line); margin-left:15px; }
+.installer li::before { content:counter(stage); position:absolute; left:-16px; top:0; line-height:32px; width:32px; border-radius:50%; text-align:center; background:var(--ink); color:#09090b; font-weight:650; }
+.installer li:last-child { border-color:transparent; }
+.install-host { color:var(--quiet); font-size:13px; }
+.install-code { margin-block:14px; background:#101012; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.install-code div { padding:0 14px; border-bottom:1px solid var(--line); color:var(--quiet); font-size:13px; }
+.install-code button { margin-left:auto; cursor:pointer; min-height:44px; color:var(--ink); }
+.install-code pre { padding:16px; margin:0; white-space:pre-wrap; font:13px/1.65 ui-monospace,monospace; }
+.installer summary { cursor:pointer; padding-block:8px; }
+.installer .install-file { padding:6px 0; }
+.installer p svg { display:inline; margin-right:6px; }
+.installer [role=alert],.installer .install-warning { border-left:3px solid currentColor; padding-left:12px; }
+.installer h4 { margin-top:24px; font-size:17px; font-weight:600; }
+@container (max-width:550px) {
+  .installer .install-layouts { grid-template-columns:1fr; }
+  .installer .install-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .installer li { padding-left:0; border:none; margin-left:0; }
+  .installer li::before { left:0; }
+  .installer :is(h3,.install-host) { display:block; padding-left:43px; }
+  .installer .install-summary span { flex-wrap:wrap; }
+}

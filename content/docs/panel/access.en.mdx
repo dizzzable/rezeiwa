@@ -1,0 +1,56 @@
+---
+title: Access and security
+description: Access modes, roles, API tokens, 2FA, and what to check when a leak is suspected.
+icon: ShieldCheck
+---
+
+## Access modes
+
+The bot and the cabinet can require conditions before entry:
+
+- a channel subscription;
+- passing a check (captcha);
+- being on a blacklist, or the opposite, an allowlist.
+
+Conditions are configured in platform settings and applied by the bot middleware.
+
+## Roles and permissions
+
+Permissions are checked for menu items and actions. If an operator cannot see a section,
+their role lacks the permission. Roles are edited in `/admins`.
+
+<Callout type="info">
+A hidden menu item is convenience, not protection. The permission must be enforced on the
+server: a direct API request must not pass just because the button is invisible.
+</Callout>
+
+## API tokens
+
+The cabinet talks to the panel with an API token (`/settings/api-tokens`). The token is
+issued by the panel with the required permissions and an expiry. An invented string will
+not work: the cabinet gets a rejection.
+
+## 2FA and sign-in
+
+Supported:
+
+- password;
+- TOTP;
+- passkey;
+- OAuth providers (Telegram, GitHub, Google, Yandex, OIDC).
+
+All OAuth and TOTP secrets are encrypted with the panel master key. That is why changing
+`REZEIS_CRYPT_KEY` breaks sign-in rather than merely logging everyone out.
+
+## On a suspected leak
+
+1. Revoke cabinet API tokens.
+2. Revoke admin sessions.
+3. Change passwords and re-enrol TOTP.
+4. Check `/audit` for suspicious actions.
+5. Check the IP allowlist and the blocked IP list.
+
+<Callout type="warn">
+Do not change `REZEIS_CRYPT_KEY` as a quick way to log everyone out: along with the
+sessions you lose the ability to decrypt gateway keys and OAuth secrets.
+</Callout>

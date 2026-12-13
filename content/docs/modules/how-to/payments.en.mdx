@@ -1,0 +1,46 @@
+---
+title: "Payments and transactions"
+description: "Charged but no access: where did processing stop?"
+moduleGroup: sales
+---
+
+**Reiwa** `/payment-return` handles checkout returns; `/payment-return/telegram` helps reopen the Mini App. **Rezeis** `/payments` processes provider confirmation and fulfilment. Reiwa shows the customer history at `/settings/transactions`.
+
+![Rezeis: Filter by reference and status to separate attempts by the same customer.](/modules/en-payments.webp)
+
+*Demo · Rezeis — Filter by reference and status to separate attempts by the same customer.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Payment ID** | a specific operation. One user can make multiple attempts. |
+| **Status and gateway** | state of this attempt and the provider reporting it. |
+
+## Steps
+
+1. Collect the reference, amount, currency and time. Filter Payments → Transactions and confirm ownership.
+2. Match the record to the Webhooks tab. Distinguish pending confirmation from a successful payment.
+3. On success inspect the linked subscription and check Reiwa. Escalate discrepancies with reference and time, not card details.
+
+![Reiwa: DEMO-101 was cancelled; DEMO-102 was paid. Both show RUB 300, not two successful charges.](/modules/en-cabinet-payments.webp)
+
+*Demo · Reiwa — DEMO-101 was cancelled; DEMO-102 was paid. Both show RUB 300, not two successful charges.*
+
+## Example
+
+Of two attempts the first was cancelled and the second succeeded. Trace fulfilment from the second reference, not the first search result.
+
+## Verify the result
+
+Charged but no access? Match the transaction reference, inspect the Webhooks tab and check the subscription record. Do not ask for a second payment before [reconciliation](/docs/panel/payments).
+
+<Callout type="warn" title="Common mistake">
+Do not manually issue access on top of a pending order. The return page is not provider confirmation.
+</Callout>
+
+## Related guides
+
+- [Subscriptions](/docs/modules/how-to/subscriptions)
+- [Payment gateways](/docs/modules/how-to/gateways)
+- [Catalogue and payments](/docs/modules/sales) · [All modules](/docs/modules)

@@ -1,0 +1,42 @@
+---
+title: "Users"
+description: "Which account received a purchase?"
+moduleGroup: operations
+---
+
+**Rezeis** `/users` → find a person and open their record. One account can own several subscriptions. **Reiwa** `/settings` shows the subscriber their own profile.
+
+![Rezeis: Searching for alex@example.com finds Alex. Display name and login are separate.](/modules/en-users.webp)
+
+*Demo · Rezeis — Searching for alex@example.com finds Alex. Display name and login are separate.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Reiwa ID** | account identifier that stays the same when the name changes. |
+| **Telegram ID or email** | alternative search keys when linked. |
+
+## Steps
+
+1. Open Operations → Users → List. Enter a single known identifier.
+2. Select the row and match contacts and subscriptions to the request. Do not create a new user.
+3. Match payment ownership to this record and ask the customer to check their cabinet profile.
+
+## Example
+
+Two names match. The transaction belongs to one Reiwa ID while the ticket identifies another. Establish how the customer signed in at purchase.
+
+## Verify the result
+
+Match identifiers, not names. If a purchase disappears after Telegram sign-in, verify that Telegram is linked to the same account. [Investigate a ticket](/docs/panel/subscribers).
+
+<Callout type="warn" title="Common mistake">
+Matching names do not justify moving a subscription. Follow the support ownership check first.
+</Callout>
+
+## Related guides
+
+- [Subscriptions](/docs/modules/how-to/subscriptions)
+- [Profile and account recovery](/docs/modules/how-to/profile)
+- [Operations and support](/docs/modules/operations) · [All modules](/docs/modules)

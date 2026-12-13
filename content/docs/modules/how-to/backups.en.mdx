@@ -1,0 +1,42 @@
+---
+title: "Backup and config portability"
+description: "Do I need a database backup or selected settings?"
+moduleGroup: system
+---
+
+**Rezeis** `/settings/panel#backups` manages backups. `/settings/panel#config` transfers selected settings. A configuration export is not a user and payment backup.
+
+![Rezeis: One ready archive confirms a completed job. Schedule and retention are configured below.](/modules/en-settings-panel-backups.webp)
+
+*Demo · Rezeis — One ready archive confirms a completed job. Schedule and retention are configured below.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Interval** | how often automatic copies run. Retention: how many days to keep them. |
+| **Config portability** | selected settings for another installation, not customer or payment history. |
+
+## Steps
+
+1. Open Panel settings → Backup and check the latest successful copy, schedule and retention.
+2. To transfer settings only, open Config portability. Review scope and preserve the destination configuration separately.
+3. Verify recovery only on an isolated installation. Compare sample customers and subscriptions, then verify Reiwa access.
+
+## Example
+
+A 24-hour schedule with seven-day retention gives a week of history if runs succeed. Transferring a theme should not replace a database.
+
+## Verify the result
+
+Test recovery away from production. Verify cabinet access and panel connectivity after migration. [Updating](/docs/getting-started/updating).
+
+<Callout type="warn" title="Common mistake">
+A file alone is not proof of recoverability. Never upload live data to a public demo or ticket.
+</Callout>
+
+## Related guides
+
+- [Imports](/docs/modules/how-to/imports)
+- [Audit log and system logs](/docs/modules/how-to/audit)
+- [System and access](/docs/modules/system) · [All modules](/docs/modules)

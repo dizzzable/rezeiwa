@@ -1,0 +1,46 @@
+---
+title: "Wheel of fortune"
+description: "How do I set sector odds and limits?"
+moduleGroup: growth
+---
+
+**Rezeis** `/wheel` → configure sectors and spin requirements. Subscribers spin the wheel in **Reiwa** `/wheel` and see the outcome in history.
+
+![Rezeis: This sector grants 10 points. Weight 3 sets relative odds, not the payout.](/modules/en-wheel.webp)
+
+*Demo · Rezeis — This sector grants 10 points. Weight 3 sets relative odds, not the payout.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Weight** | a share of total eligible weight, not a fixed percentage. |
+| **Limits** | personal applies to one participant, total to all. Keep an eligible uncapped fallback sector. |
+
+## Steps
+
+1. Open Growth → Wheel of fortune → New sector. Set reward type, label, amount and weight.
+2. Review personal and total limits. Enable the intended sectors and resolve panel warnings before enabling the wheel.
+3. Set the free spin interval or points cost. In Reiwa verify eligibility and history on a test account.
+
+![Reiwa: The wheel shows prize amounts and an available spin. Slice size does not reveal the configured weight.](/modules/en-cabinet-wheel.webp)
+
+*Demo · Reiwa — The wheel shows prize amounts and an available spin. Slice size does not reveal the configured weight.*
+
+## Example
+
+If the four eligible sectors have a combined weight of 12, the 10-point sector with weight 3 has a 3 / 12 = 25% chance. This does not guarantee a win on spin four.
+
+## Verify the result
+
+No change in balance? Verify the reward type: a manual prize enters a queue rather than adding points. Contests are separate.
+
+<Callout type="warn" title="Common mistake">
+If activation fails, check for an active positive-weight sector and an eligible fallback without exhaustible limits.
+</Callout>
+
+## Related guides
+
+- [Wheel prizes](/docs/modules/how-to/prizes)
+- [Key pools](/docs/modules/how-to/keys)
+- [Growth and rewards](/docs/modules/growth) · [All modules](/docs/modules)

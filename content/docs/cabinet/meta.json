@@ -1,0 +1,5 @@
+{
+  "title": "Кабинет подписчика",
+  "icon": "Smartphone",
+  "pages": ["index", "subscription", "connect", "screens", "branding", "pwa", "mini-app", "push", "bot-middleware"]
+}

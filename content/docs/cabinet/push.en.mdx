@@ -1,0 +1,206 @@
+---
+title: Web push
+description: How the cabinet subscribes a browser to push, which notifications arrive, how a rotten subscription heals itself, and what to check when push is «on» but silent.
+icon: BellRing
+---
+
+Web push is the only channel that reaches a subscriber while the app is closed. The
+operator sets the VAPID keys in the panel; the cabinet only carries the browser's
+subscription to the server.
+
+## The subscription path
+
+1. The cabinet asks `GET /api/v1/push/public-key`. An empty string means push is
+   disabled — the interface then offers no opt-in at all rather than subscribing with
+   no key.
+2. `Notification.requestPermission()` — **before** any network wait. A permission
+   request made after an `await` runs outside the user gesture, and browsers refuse
+   it or never show it.
+3. `pushManager.subscribe({ userVisibleOnly: true, applicationServerKey })`.
+   `userVisibleOnly: true` is the only mode browsers accept: silent pushes are
+   forbidden.
+4. `POST /api/v1/push/subscribe` — the subscription goes to the panel.
+
+## Endpoints
+
+| Method and path | What it does |
+|---|---|
+| `GET /api/v1/push/public-key` | the VAPID key; an empty string means push is disabled |
+| `POST /api/v1/push/subscribe` | stores a subscription (endpoint + keys) |
+| `POST /api/v1/push/unsubscribe` | drops a subscription by endpoint |
+| `GET /api/v1/push/subscriptions` | the browsers this account is pushed to |
+| `DELETE /api/v1/push/subscriptions/:id` | removes one subscription from the list |
+
+`POST`, not `DELETE`, for endpoint-based unsubscribe: some proxies strip the body
+from `DELETE`, and the endpoint is exactly what the body is for.
+
+The subscription list is not decoration. The screen used to have one switch meaning
+"this browser", and a push could be going to an old phone that could not be seen, let
+alone removed. The panel answers with the endpoint's **host** only: the endpoint
+itself is a capability URL — access, not an identifier.
+
+## Healing a rotten subscription
+
+Subscriptions rot silently: the browser rotates or drops them, or the operator
+regenerates the VAPID keys — after which the provider answers `410 Gone`, the panel
+prunes the row, and push stops while the cabinet still shows "enabled".
+
+So the cabinet heals on every load, provided permission is already granted:
+
+- it re-subscribes when the browser has no subscription, or when the existing one was
+  minted with a **different** VAPID key;
+- it re-registers the subscription on the BFF even when it is present — that repairs
+  a row the panel pruned.
+
+This is best-effort and idempotent: it never prompts and never throws into the
+cabinet.
+
+`pushsubscriptionchange` in the service worker does the same — the browser itself
+reports that the subscription is rotating. That handler works with the app closed:
+the worker is woken for the event.
+
+<Callout type="warn">
+The old subscription is removed **only when the key differs**. An unconditional
+unsubscribe stood here first, and it cost two things: if the following `subscribe()`
+threw (offline, push service down, permission revoked between the calls), the browser
+was left with no subscription at all; and Chrome arrives at this event with the new
+subscription *already issued*, so the handler unsubscribed a fresh, valid one in
+order to mint another.
+</Callout>
+
+## When the subscription was not saved
+
+The answer to `POST /subscribe` is read. This is not pedantry: `fetch` does not
+reject on an HTTP error, so a `401` from an expired session used to be swallowed by a
+`catch` that could never fire for it. The browser's new endpoint was never
+registered, the old one 410'd on the next send and was pruned — and push was dead
+for that browser until the next sign-in.
+
+`!saved.ok` is **not** "the session expired". It is also a `429` from the shared
+per-address limit (every customer behind one NAT shares that budget), a `503` while
+the BFF has no panel client, a `500` on an upstream blip, and a `403` when a proxy in
+front of the cabinet does not pass `x-forwarded-proto`. Each of those is transient.
+
+So nothing is undone on failure: the page receives `PUSH_RESYNC_FAILED_MESSAGE`, and
+the next healing cycle tries again. Previously the tab marked itself healed *before*
+the answer, and a single `429` cost it every further attempt for the rest of its
+life.
+
+## What arrives
+
+The panel composes the payload; the service worker only draws it:
+
+```json
+{
+  "title": "Subscription expires",
+  "body": "3 days left",
+  "url": "/renew",
+  "badgeCount": 2,
+  "icon": "https://…/uploads/branding/icon.png",
+  "tag": "subscription-deadline",
+  "type": "expires_in_3_days"
+}
+```
+
+| Field | Required | What it does |
+|---|---|---|
+| `title`, `body` | no | headline and text; «Reiwa» and an empty string by default |
+| `url` | no | where a click leads; `/dashboard` by default |
+| `badgeCount` | no | how many are unread **after** this one — as a ready number |
+| `icon` | no | the operator's mark; absent when the panel has nothing the shade can decode |
+| `tag` | no | the collapse key: two banners sharing a `tag` are one banner |
+| `type` | no | the notification's class, coarser than `tag` |
+
+`icon` is absent when the panel has nothing to give: `data:` URIs blow the push
+payload budget (~4 KB) and the send is rejected outright, and SVG renders as nothing
+in the shade. Absent means "use the bundled mark", not "the panel forgot".
+
+`tag` is preferred over everything. A family key is set deliberately:
+`subscription-deadline` carries all five expiry stages, because they are one fact
+retold and the customer needs the current one rather than the history. Everything
+else gets `<type>:<event id>`, unique. An older panel sends nothing, and the key is
+then derived locally: the address plus a fingerprint of the words.
+
+<Callout type="info">
+The key used to be the address alone, and the panel deep-links many types onto six
+pages: `/renew` serves `expires_in_3_days`, `expires_in_1_days`, `expired` and
+`limited`. A weekend's pushes arrived as one banner and the customer read the last of
+them. That cost nothing while the panel sent `TTL: 60`; the TTL is now a day, messages
+really do queue, and the defect became reachable the moment that changed.
+</Callout>
+
+The shade's badge deliberately stays the bundled mark: Android draws it as a
+monochrome silhouette at roughly 24 px, where an arbitrary operator logo becomes a
+grey blob. `icon` is the one a subscriber actually reads as branding.
+
+## Notification switches
+
+The "Notification settings" screen has one switch per notification type. The list of
+types comes from the server (`available`), so a subscriber sees exactly the ones that
+are sent.
+
+| Group | Types |
+|---|---|
+| Before expiry | `expires_in_3_days`, `expires_in_2_days`, `expires_in_1_days`, `expires_in_3_hours`, `expires_in_1_hour`, `expired` |
+| After expiry | `expired_1_day_ago`, `expired_3_days_ago`, `expired_7_days_ago`, `expired_14_days_ago` |
+| Connecting | `connect_help` (one switch for two types: trial and gift) |
+| Add-ons | `addon_ends_in_3_days`, `addon_ended` |
+| Broadcasts | `broadcast` |
+
+`expires_in_3_hours` and `expires_in_1_hour` are shown only when the operator enabled
+them in the panel (Rezeis Admin 0.9.7.76+). `broadcast` is the one message that
+reaches everyone on every surface, so a person must be able to stop it here rather
+than only through the «Unsubscribe» link in a single letter.
+
+The switch moves on the tap rather than on the server's answer, and springs back if
+the request fails: the value it was showing is not the one that was saved.
+
+## The offer on the home screen
+
+Right after a purchase, a paid renewal or a trial the home screen shows a card —
+"We'll remind you about renewal and help if connecting fails" — with «Enable» and
+«Not now».
+
+- It is a card in the page, not a modal: after a purchase the home screen may also be
+  showing the "subscription ready" hint and the onboarding tour, and a modal could
+  stack on neither.
+- It waits while the tour runs or is about to start, and appears once it has closed.
+- It shows once per browser, whatever the answer. The switch in Settings stays for
+  anyone who changes their mind.
+- The VAPID key and the current subscription are read **before** the card appears, so
+  the tap does not wait for the network: the first `await` inside the handler is the
+  permission request itself.
+
+There is a 5-second ceiling on service-worker readiness: a worker that never becomes
+ready would leave `getCurrentSubscription()` waiting forever, and a tap would wait on
+the same thing. Past it, the card does not appear.
+
+## Platform support
+
+| Situation | `detectPushSupport()` | What the subscriber sees |
+|---|---|---|
+| Chromium, Firefox, desktop Safari | `supported` | the switch |
+| iOS 16.4+ and the PWA is **not** installed | `unsupported-ios-not-installed` | installation instructions |
+| Permission already denied | `permission-denied` | an explanation of what to change in the browser |
+| No `serviceWorker` / `PushManager` / `Notification` | `unsupported-browser` | nothing |
+
+The iOS test is not a user-agent regex but `display-mode: standalone` plus
+`navigator.standalone`: an iPad sends a Mac user agent, and an iPad tab used to read
+as "supported", offer the switch, and fail.
+
+## When push does not arrive
+
+| Symptom | What to check |
+|---|---|
+| The switch is on, nothing arrives | notification permission; `GET /push/subscriptions` — is this browser in the list |
+| Nothing after the VAPID keys changed | load the cabinet: healing re-subscribes |
+| Nothing after a long pause | the session: a `401` on registration neither breaks the subscription nor saves it |
+| iOS never offers anything | the app is not installed on the home screen |
+| The push arrives without the operator's mark | the panel could not supply an icon (`data:` or SVG) |
+| A banner replaced the previous one | the `tag` matched — that is intended for family notifications |
+
+<Callout type="warn">
+Live push delivery is verified only by a real browser and a real VAPID key pair. The
+cabinet's own logic is covered in the test environment; the push services' answers are
+not.
+</Callout>

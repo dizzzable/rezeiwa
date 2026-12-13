@@ -1,0 +1,44 @@
+---
+title: Troubleshooting
+description: Narrow a problem down to the proxy, panel, cabinet or bot.
+icon: Wrench
+---
+
+## The site does not open
+
+For certificate errors, check the hostname, expiry and chain. On one VPS the shared certificate must cover **both names**. For a 502, check the application behind the [proxy](/docs/getting-started/proxies) first.
+
+On the Rezeis host:
+
+```bash
+cd /opt/rezeis && docker compose ps
+docker compose logs --tail=80 rezeis rezeis-worker
+```
+
+On the Reiwa host, even if it is the same VPS:
+
+```bash
+cd /opt/reiwa && docker compose ps
+docker compose logs --tail=80 reiwa reiwa-bot
+```
+
+For the proxy itself, run `docker compose ps` and `docker compose logs --tail=80` **in its directory**, for example `/opt/rezeis/nginx`. The proxy and application need the same local `remnawave-network`. Identical network names do not connect separate VPSs.
+
+## The cabinet opens but data is missing
+
+| Symptom | Check first |
+|---|---|
+| No data for anyone | Rezeis reachability from Reiwa, then `REZEIS_HOST` and API token expiry |
+| Signature errors in panel logs | Identical `REZEIS_INTERNAL_SHARED_SECRET` values in both applications |
+| Data loads but changes do not arrive | Panel `REIWA_URL` and the `WEBHOOK_SECRET_HEADER` → `REZEIS_WEBHOOK_SECRET` pair |
+| One person cannot see a subscription | Match their account to the [subscription record](/docs/panel/subscribers) |
+| Trial button missing | Active plan, claim limit, invitation and Telegram requirements |
+
+Compare [environment values](/docs/getting-started/environment) on the server. After editing `.env`, run `docker compose up -d` in the affected application directory. A `restart` alone does not pick up new environment values.
+
+## Bot or payment issues
+
+- **Bot:** try `/start` in a private chat and [check the process](/docs/bot/setup). A channel membership prompt means the bot is already responding.
+- **Payment:** record the time, amount, currency and transaction reference. [Check payment and provisioning](/docs/panel/payments) before asking anyone to pay again.
+
+Remove tokens, subscription URLs, personal data and authorisation headers from logs before contacting support. Never attach `.env`.

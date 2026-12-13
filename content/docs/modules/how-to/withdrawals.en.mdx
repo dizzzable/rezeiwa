@@ -1,0 +1,42 @@
+---
+title: "Withdrawals"
+description: "How do I review a partner request without duplicating payment?"
+moduleGroup: growth
+---
+
+Partners request withdrawals in **Reiwa** `/partner`. Staff review the amount and status in **Rezeis** `/partners#withdrawals`. A request is not proof of payment.
+
+![Rezeis: A RUB 500 request is pending. The other RUB 500 in the summary belongs to a previous payout.](/modules/en-partners-withdrawals.webp)
+
+*Demo · Rezeis — A RUB 500 request is pending. The other RUB 500 in the summary belongs to a previous payout.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Request status** | separates the queue from completed decisions. |
+| **Amount and partner** | match both against the request reference. Different requests can have the same amount. |
+
+## Steps
+
+1. Compare balance, holds and history in the partner cabinet. Do not resubmit an existing request.
+2. In Partners → Withdrawals filter by partner and status. Match reference and time to the original request.
+3. Hand it to an authorised reviewer. After processing, compare Reiwa history with transfer confirmation.
+
+## Example
+
+A pending request for 500 and a paid request for 500 last month are separate. Match date and reference.
+
+## Verify the result
+
+Compare available balance and holds. Resolving a request requires `withdrawals:resolve`; `partners:edit` alone is insufficient.
+
+<Callout type="warn" title="Common mistake">
+If funds moved but the status did not update, reconcile the accounting record before further processing.
+</Callout>
+
+## Related guides
+
+- [Partners](/docs/modules/how-to/partners)
+- [Admins and roles](/docs/modules/how-to/roles)
+- [Growth and rewards](/docs/modules/growth) · [All modules](/docs/modules)

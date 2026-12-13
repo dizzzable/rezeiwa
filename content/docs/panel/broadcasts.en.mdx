@@ -1,0 +1,50 @@
+---
+title: Broadcasts and emoji
+description: How segmented broadcasts, media and buttons work, and what emoji packs are for.
+icon: Megaphone
+---
+
+## Broadcast
+
+A broadcast (`/broadcast`) is a message plus an audience. Configurable:
+
+- **delivery channel**: Telegram, e-mail, web push;
+- **audience**: a segment by subscription status, activity or payments;
+- **content**: text, media, buttons;
+- **locales**: separate text per panel language.
+
+Before sending, the panel shows a preview and the recipient count.
+
+## Media and buttons
+
+- Media is attached to the message and is delivered either as a file or by link, depending
+  on settings and size.
+- Buttons come in two kinds: a link and an action inside the bot. A bot action must exist
+  in the menu, otherwise the button leads nowhere.
+
+<Callout type="warn">
+A change to a bot button or text is not finished until it is visible in the panel's
+"Bot map". Otherwise the next operator cannot tell where the message came from.
+</Callout>
+
+## E-mail
+
+Mail is assembled from a shared layout: header, body, buttons, images. SMTP is configured
+separately. If mail does not go out, check the SMTP settings and the delivery log — not the
+broadcast text.
+
+## Delivery progress
+
+A broadcast has a details screen: delivered count, error count, which recipients did not
+get it. Telegram delivery errors usually mean the subscriber blocked the bot.
+
+## Emoji packs
+
+Custom emoji (`/emoji-packs`) are Telegram premium emoji the bot uses in messages. A pack
+is bound to an account that has the right to use it. If the pack disappears from Telegram,
+messages lose the emoji but the broadcast does not break.
+
+<Callout type="info">
+Emoji in text and an emoji pack are not the same thing. Ordinary emoji always work; custom
+ones require an uploaded pack.
+</Callout>

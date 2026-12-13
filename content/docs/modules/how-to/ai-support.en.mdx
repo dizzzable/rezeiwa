@@ -1,0 +1,42 @@
+---
+title: "AI-Support"
+description: "How do I verify the assistant with a test ticket?"
+moduleGroup: operations
+---
+
+**Rezeis** `/ai-support` controls the assistant inside tickets. Replies appear in **Reiwa** `/support`. The old `/support/ai` address redirects there; there is no separate chat.
+
+![Rezeis: The prompt covers devices and refers disputed payments to staff. The endpoint and model are fictional.](/modules/en-ai-support.webp)
+
+*Demo · Rezeis — The prompt covers devices and refers disputed payments to staff. The endpoint and model are fictional.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Base URL** | the compatible provider's API address, not its web chat. |
+| **Model** | exact name of an available model. The system prompt defines the role and scope. |
+
+## Steps
+
+1. In Configuration → AI-Support verify provider and model. Use a test setup without customer data.
+2. Specify when a human is needed, for example for disputed charges. Enable the assistant after verifying settings.
+3. Ask a harmless question in Reiwa support. Compare the conversation and message author in the operator ticket.
+
+## Example
+
+“Where are my devices?” should yield directions to the subscription card, not a request for a private link.
+
+## Verify the result
+
+Use a test ticket and check the author marker in the panel. If no answer arrives, review assistant settings and hand the ticket to an operator.
+
+<Callout type="warn" title="Common mistake">
+For inaccurate answers refine the instructions and try a fresh question. Never send customer secrets to the provider.
+</Callout>
+
+## Related guides
+
+- [Support tickets](/docs/modules/how-to/tickets)
+- [FAQ](/docs/modules/how-to/faq)
+- [Operations and support](/docs/modules/operations) · [All modules](/docs/modules)

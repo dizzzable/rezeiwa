@@ -1,0 +1,128 @@
+---
+title: "Все шлюзы"
+description: "Полный список 18 платёжных шлюзов: валюта, статус по умолчанию, что нужно для подключения."
+icon: "CreditCard"
+---
+
+Список и порядок взяты из `PAYMENT_GATEWAY_DEFAULTS` — с этой строки начинается
+настройка шлюзов в панели. Логотипы — фирменные, из репозитория панели.
+
+## Включены по умолчанию
+
+<div class="gateway-grid">
+  <div class="gateway on">
+    <img src="/gateways/telegram-stars.png" alt="" />
+    <div>
+      <b>Telegram Stars</b>
+      <span>XTR · только внутри Telegram</span>
+    </div>
+  </div>
+  <div class="gateway on">
+    <img src="/gateways/yookassa.png" alt="" />
+    <div>
+      <b>YooKassa</b>
+      <span>USD · вебхук без подписи, только IP</span>
+    </div>
+  </div>
+</div>
+
+## Добавляются оператором
+
+<div class="gateway-grid">
+  <div class="gateway">
+    <img src="/gateways/platega.png" alt="" />
+    <div><b>Platega</b><span>USD · карта = метод 11, не 1</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/mulenpay.png" alt="" />
+    <div><b>MulenPay</b><span>RUB · нужны apiKey + shopId + secretKey</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/heleket.png" alt="" />
+    <div><b>Heleket</b><span>USDT</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/cryptomus.png" alt="" />
+    <div><b>Cryptomus</b><span>USDT</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/cryptopay.png" alt="" />
+    <div><b>CryptoPay</b><span>USDT</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/antilopay.png" alt="" />
+    <div><b>Antilopay</b><span>RUB · асинхронный возврат</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/overpay.png" alt="" />
+    <div><b>Overpay</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/paypalych.png" alt="" />
+    <div><b>Paypalych</b><span>RUB · подпись не покрывает валюту</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/riopay.png" alt="" />
+    <div><b>RioPay</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/valutix.png" alt="" />
+    <div><b>Valutix</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/cashera.png" alt="" />
+    <div><b>Cashera</b><span>RUB · возврат только заявкой</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/wata.png" alt="" />
+    <div><b>WATA</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/aurapay.png" alt="" />
+    <div><b>AuraPay</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/rollypay.png" alt="" />
+    <div><b>RollyPay</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/severpay.png" alt="" />
+    <div><b>SeverPay</b><span>USD</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/lava.png" alt="" />
+    <div><b>Lava</b><span>RUB · X-Api-Key и IP одновременно</span></div>
+  </div>
+</div>
+
+## Что нужно для подключения
+
+Каждому шлюзу нужны свои ключи от провайдера — их выдаёт сам провайдер при регистрации
+мерчанта. Панель не может получить их за вас.
+
+| Шлюз | Что понадобится |
+|---|---|
+| Telegram Stars | только токен бота: шлюз работает через Bot API |
+| YooKassa | `shopId`, `secretKey` |
+| Platega | ключ мерчанта, `merchantId`, метод оплаты |
+| MulenPay | `apiKey`, `shopId`, `secretKey` — все три |
+| Heleket, Cryptomus, CryptoPay | `merchantId`/UUID и ключ API |
+| Antilopay, Overpay, Paypalych, RioPay, Valutix, WATA, AuraPay, RollyPay, SeverPay, Lava, Cashera | ключ мерчанта и секрет подписи (у каждого свои имена полей) |
+
+<Callout type="info">
+Точные имена полей показываются в форме настройки шлюза в панели. Не угадывайте их:
+включите шлюз, откройте его карточку и посмотрите, что просит форма.
+</Callout>
+
+## Порядок проверки нового шлюза
+
+1. Включить шлюз в панели, заполнить ключи.
+2. Проверить валюту: она должна совпадать с валютой тарифа.
+3. Открыть кабинет и попробовать купить самый дешёвый тариф.
+4. Посмотреть журнал вебхуков: событие должно прийти и быть принятым.
+5. Убедиться, что подписка выдана.
+
+<Callout type="warn">
+Живые шлюзы наживую проверяет только владелец реальными ключами. В тестовом окружении
+подтверждена логика, но не ответы провайдеров.
+</Callout>

@@ -1,0 +1,46 @@
+---
+title: First subscription
+description: Check the path from a Rezeis plan to a connected device in Reiwa without charging anyone.
+icon: TicketCheck
+---
+
+Run this after [installation](/docs/getting-started/installation) and before opening the service. You need operator access and a separate subscriber test account. No payment gateway is required.
+
+## 1. Check Remnawave
+
+In Rezeis, open **Remnawave** (`/remnawave`). Check that the intended groups are visible and a node is available. A group, or squad, determines which servers subscribers can use.
+
+If the list is empty, check the Remnawave host and API token in the [panel environment](/docs/getting-started/environment). Do not pick a random group.
+
+## 2. Create a free trial
+
+![Plan list and create button in Rezeis](/showcase/en-plans.png)
+
+Open **Plans** (`/plans`) and check for an active trial. Only one can be active at a time. Do not change an existing customer plan for a test.
+
+| Field | Example for a private test deployment |
+|---|---|
+| Name | Trial day |
+| Availability | Trial |
+| Payment | Free, no price |
+| Duration | A single one-day option |
+| Claim limit | 1 per user |
+| Remnawave group | The group checked in step 1 |
+
+Save and make sure the plan is active. If invitations or Telegram linking are required, the test account must meet those conditions.
+
+<Callout type="warn">
+A free trial grants real access. On a public service, do not make it available to everyone just to test it.
+</Callout>
+
+## 3. Sign in as a subscriber
+
+Open the **cabinet domain**, not the panel, in a separate browser profile. Sign in with a new account and select **Try for free**. Stop if you see a price: that is a paid flow.
+
+Wait for the subscription card. Compare its plan and expiry with **Subscriptions** (`/subscriptions`) in Rezeis. Use the trial filter to find the record.
+
+## 4. Connect a device
+
+Select **Connect** on the card and follow the [device guide](/docs/cabinet/connect). Check that the client works and review the device list in the cabinet. Never post the subscription URL or QR code in a public chat.
+
+**Done:** the operator sees an active subscription and the subscriber sees the same expiry and has access. This verifies provisioning, not payments. Next, [test the bot](/docs/bot/setup) and complete the [launch checklist](/docs/guide/launch).

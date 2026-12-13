@@ -1,0 +1,69 @@
+---
+title: Environment
+description: Panel and cabinet environment variables — what is mandatory and what is not.
+icon: SlidersHorizontal
+---
+
+Names and meaning only. Values and per-variable comments live in the templates:
+panel `rezeis-admin/.env.example`, cabinet `.env.example`. The source of truth for names is
+the validation schemas: `rezeis-admin/src/common/config/env.schema.ts` and
+`src/core/config/app.config.ts` in the cabinet.
+
+<Callout type="info">
+Operator settings — gateways, bot, texts, plans, appearance — do not live in `.env`.
+The panel stores them and edits them through its interface.
+</Callout>
+
+## Panel: mandatory
+
+| Variable | Meaning |
+|---|---|
+| `REZEIS_CRYPT_KEY` | Master key, at least 32 characters. Encrypts secrets in the database; the admin JWT secret is derived from it. There is no separate `JWT_SECRET` |
+| `DATABASE_HOST` … `DATABASE_PASSWORD` | PostgreSQL. `DATABASE_URL` is a manual override only; the production compose nulls it |
+| `REDIS_HOST` … `REDIS_PASSWORD` | Valkey/Redis, `REDIS_NAME` is the database number |
+| `REZEIS_DOMAIN` | Public panel domain |
+| `ADMIN_CORS_ORIGINS` | Allowed browser origins. Mandatory in `production`; `*` is rejected |
+| `REMNAWAVE_HOST`, `REMNAWAVE_TOKEN` | Remnawave connection |
+| `REMNAWAVE_WEBHOOK_SECRET` | Without it, in `production`, every Remnawave webhook is rejected |
+
+## Panel: cabinet link
+
+| Variable | Meaning |
+|---|---|
+| `REIWA_URL` | Cabinet address for webhooks (default `http://reiwa:5000`) |
+| `WEBHOOK_SECRET_HEADER` | Webhook signing secret panel → cabinet; equals the cabinet's `REZEIS_WEBHOOK_SECRET` |
+| `REZEIS_INTERNAL_SHARED_SECRET` | HMAC secret for `/api/internal/*`; byte-for-byte identical in the cabinet |
+| `REZEIS_INTERNAL_SIGNATURE_MODE` | Verification strictness: `off`, `log` (default), `require` |
+
+## Panel: the rest
+
+| Variable | Meaning |
+|---|---|
+| `PAYMENT_GATEWAY_CRYPT_KEY` | Separate key for gateway credentials; falls back to `REZEIS_CRYPT_KEY` |
+| `NODE_ENV`, `REZEIS_HOST`, `REZEIS_PORT` | Mode and HTTP address (default port `8000`) |
+| `RUID_PROCESS_ROLE` | Process role: `all`, `api`, `worker`. Compose sets it itself |
+| `API_DOCS_ENABLED` | Swagger at `/api/docs`; off by default |
+| `REZEIS_LOCALES`, `REZEIS_DEFAULT_LOCALE` | Panel languages (default `ru,en` and `ru`) |
+| `REZEIS_ADMIN_SESSION_TTL` | Admin session lifetime (`24h` by default) |
+| `ADMIN_TRUST_PROXY` | Which proxy to trust for the client IP: `disabled`, `loopback`, `linklocal`, `uniquelocal` |
+| `EMAIL_*` | SMTP for cabinet mail and broadcasts |
+| `BACKUP_*` | Automatic database backups and their delivery to Telegram |
+
+## Cabinet
+
+| Variable | Meaning |
+|---|---|
+| `REIWA_DOMAIN` | Public cabinet address: bot buttons, referral links, payment return, CORS/CSRF. `REIWA_PUBLIC_WEB_URL` is the legacy name |
+| `REIWA_CORS_ORIGIN` | Explicit CORS origin; in `production` either this or `REIWA_DOMAIN` is required |
+| `REZEIS_HOST`, `REZEIS_PORT`, `REZEIS_TOKEN` | Panel address and an API token issued by the panel (Settings → API tokens). An invented string will not pass |
+| `REZEIS_INTERNAL_SHARED_SECRET` | The same HMAC secret as in the panel |
+| `REZEIS_WEBHOOK_SECRET` | Panel webhook verification; without it the receiver rejects everything |
+| `BOT_TOKEN`, `BOT_USERNAME`, `BOT_SUPPORT_USERNAME` | Telegram bot: token, deep-link name, support contact |
+| `REIWA_COOKIE_SECURE`, `REIWA_ALLOW_INSECURE_COOKIES` | Session cookie `Secure` flag and an emergency escape hatch for TLS-less environments |
+| `REIWA_ALLOW_DEGRADED` | Allow starting without Redis in `production` (by default the API refuses to start) |
+| `BRANDING_CACHE_DIR` | On-disk cache directory for branding |
+
+<Callout type="warn">
+`OPENAI_*` remains in both schemas but is not read by the code: AI chat keys are stored in
+the panel in encrypted form.
+</Callout>

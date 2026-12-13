@@ -1,0 +1,46 @@
+---
+title: "Autopay and payment methods"
+description: "How do I distinguish a scheduled charge from a saved card?"
+moduleGroup: sales
+---
+
+**Rezeis** `/payments#autopay` shows recurring payments. **Reiwa** `/settings/payment-methods` manages supported saved methods. A provider subscription is different from a saved card.
+
+![Rezeis: Before cancellation: a RUB 300 charge for 30 days of Standard is scheduled.](/modules/en-payments-autopay.webp)
+
+*Demo · Rezeis — Before cancellation: a RUB 300 charge for 30 days of Standard is scheduled.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Next charge** | a planned attempt, not a paid term. |
+| **Autopay** | permission to charge a saved method automatically. The method can stay linked. |
+
+## Steps
+
+1. In Rezeis open Payments → Autopay, filter by gateway and status. Check the plan and previous charge.
+2. In Reiwa open Profile → Payment methods. Check the toggle for the intended method.
+3. Reopen the page after a change. Check provider-managed subscriptions separately.
+
+![Reiwa: Separate example without autopay: the Demo card remains saved, but its toggle is off. This does not confirm cancellation of the panel record.](/modules/en-cabinet-methods.webp)
+
+*Demo · Reiwa — Separate example without autopay: the Demo card remains saved, but its toggle is off. This does not confirm cancellation of the panel record.*
+
+## Example
+
+A card remains visible with autopay off. It can be selected manually; visibility does not imply recurring consent.
+
+## Verify the result
+
+Verify gateway, consent and latest charge attempt. No visible card does not prove a provider subscription was cancelled. [Compare recurring payments](/docs/panel/payments).
+
+<Callout type="warn" title="Common mistake">
+Stopping future attempts does not refund a completed charge.
+</Callout>
+
+## Related guides
+
+- [Payments and transactions](/docs/modules/how-to/payments)
+- [Purchase, renewal and plan changes](/docs/modules/how-to/purchase)
+- [Catalogue and payments](/docs/modules/sales) · [All modules](/docs/modules)

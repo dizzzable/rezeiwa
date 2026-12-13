@@ -1,0 +1,61 @@
+---
+title: Catalogue and payments
+description: What buyers see, how pricing works and why payment and provisioning are separate.
+icon: ShoppingBag
+---
+
+## Plans and trials
+
+**Rezeis** `/plans` → set eligibility, group, duration and prices. **Reiwa** `/tariffs` shows a public catalogue, `/plans` shows signed-in offers. The old `/subscribe` redirects to plans.
+
+**Check.** Compare guest and test accounts. If Try for free is missing, check claim limits, invitation and Telegram requirements. [First trial](/docs/getting-started/first-subscription).
+
+[Walkthrough: How do I offer a trial to new customers?](/docs/modules/how-to/plans)
+
+## Purchase, renewal and plan changes
+
+**Reiwa** `/purchase` starts a purchase, `/renew` extends the selected subscription and `/upgrade` changes its plan. **Rezeis** `/plans` defines options; `/subscriptions` shows the result.
+
+**Check.** Compare duration and total before confirmation, then expiry or plan name afterwards. Buy a plan instead of renewing a trial. [Subscriber walkthrough](/docs/cabinet/subscription).
+
+[Walkthrough: Should I buy, renew or switch plans?](/docs/modules/how-to/purchase)
+
+## Add-ons
+
+**Rezeis** `/add-ons` → define an option and conditions. In **Reiwa**, `/addons` lists available options and `/settings/add-ons` shows purchases. An extra device slot increases a limit rather than creating a second subscription.
+
+**Check.** Confirm the active subscription, compatible plan and actual limit. [Plan rules](/docs/panel/plans).
+
+[Walkthrough: How do I offer extra data on an existing subscription?](/docs/modules/how-to/add-ons)
+
+## Promo codes
+
+**Rezeis** `/promocodes` → choose rewards, expiry and restrictions. In **Reiwa** enter the code at `/promo` or `/settings/promocodes` and inspect activation history.
+
+**Check.** Look for extra days in the selected expiry and purchase discounts at checkout. For refusals check audience, limits and plan. [Discount rules](/docs/panel/promocodes).
+
+[Walkthrough: How do I discount a specific purchase?](/docs/modules/how-to/promo)
+
+## Payment gateways
+
+**Rezeis** `/payments/gateways` → set provider credentials, currency and order. **Reiwa** `/purchase` and `/renew` show methods available for that order.
+
+**Check.** If an enabled gateway is missing, compare price currency, minimum amount and provider readiness. Sorting cannot override restrictions. [All gateways](/docs/panel/gateways).
+
+[Walkthrough: How do I check which payment methods a buyer can use?](/docs/modules/how-to/gateways)
+
+## Payments and transactions
+
+**Reiwa** `/payment-return` handles checkout returns; `/payment-return/telegram` helps reopen the Mini App. **Rezeis** `/payments` processes provider confirmation and fulfilment. Reiwa shows the customer history at `/settings/transactions`.
+
+**Check.** Charged but no access? Match the transaction reference, inspect the Webhooks tab and check the subscription record. Do not ask for a second payment before [reconciliation](/docs/panel/payments).
+
+[Walkthrough: Charged but no access: where did processing stop?](/docs/modules/how-to/payments)
+
+## Autopay and payment methods
+
+**Rezeis** `/payments#autopay` shows recurring payments. **Reiwa** `/settings/payment-methods` manages supported saved methods. A provider subscription is different from a saved card.
+
+**Check.** Verify gateway, consent and latest charge attempt. No visible card does not prove a provider subscription was cancelled. [Compare recurring payments](/docs/panel/payments).
+
+[Walkthrough: How do I distinguish a scheduled charge from a saved card?](/docs/modules/how-to/autopay)

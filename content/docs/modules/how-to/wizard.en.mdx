@@ -1,0 +1,46 @@
+---
+title: "Subscription page and connection wizard"
+description: "How do I offer a step-by-step app picker instead of a link?"
+moduleGroup: cabinet
+---
+
+**Rezeis** `/subpage-config` → the cabinet screen tab controls **Reiwa** `/subscription/connect`. Interactive mode with a readable catalogue offers a device and app wizard. `/connect/open` helps open a client from the Mini App.
+
+![Rezeis: The panel offers two built-in layouts: all instructions at once or interactive mode.](/modules/en-subpage-config.webp)
+
+*Demo · Rezeis — The panel offers two built-in layouts: all instructions at once or interactive mode.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Cabinet connection screen** | controls whether to use the built-in flow. |
+| **Mode and catalogue** | show all instructions together or use an interactive sequence. |
+
+## Steps
+
+1. Under Subscription page → Cabinet screen check whether connections open inside the cabinet.
+2. Choose interactive mode. Verify the platform and at least one compatible app with instructions, then save the catalogue.
+3. Open an active subscription in Reiwa, press Connect and choose a device and application to reach instructions.
+
+![Reiwa: After switching to interactive mode, Start leads to device and app selection.](/modules/en-cabinet-wizard.webp)
+
+*Demo · Reiwa — After switching to interactive mode, Start leads to device and app selection.*
+
+## Example
+
+An Android customer needs compatible clients. Choose Android and confirm the instructions match the selected application.
+
+## Verify the result
+
+Seeing a link instead? Check mode, catalogue and `?view=page`. External page settings do not replace the wizard configuration. [Both modes](/docs/cabinet/screens).
+
+<Callout type="warn" title="Common mistake">
+An old URL with `?view=page` opens the plain view. Retry from the card rather than a bookmark.
+</Callout>
+
+## Related guides
+
+- [Devices and QR code](/docs/modules/how-to/devices)
+- [WEB Reiwa and branding](/docs/modules/how-to/branding)
+- [Cabinet and connection](/docs/modules/cabinet) · [All modules](/docs/modules)

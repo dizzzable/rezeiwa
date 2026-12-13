@@ -1,0 +1,69 @@
+---
+title: Operations and support
+description: Trace dashboard figures to individual subscriptions and support replies.
+icon: LayoutDashboard
+---
+
+## Dashboard
+
+**Rezeis** `/` summarises users, subscriptions and payments for operators. It is not the subscriber home screen at **Reiwa** `/dashboard`.
+
+**Check.** Compare the reporting period and snapshot time. Look up individual charges under Payments rather than comparing them with total revenue.
+
+[Walkthrough: How many subscriptions expire this week?](/docs/modules/how-to/dashboard)
+
+## Users
+
+**Rezeis** `/users` → find a person and open their record. One account can own several subscriptions. **Reiwa** `/settings` shows the subscriber their own profile.
+
+**Check.** Match identifiers, not names. If a purchase disappears after Telegram sign-in, verify that Telegram is linked to the same account. [Investigate a ticket](/docs/panel/subscribers).
+
+[Walkthrough: Which account received a purchase?](/docs/modules/how-to/users)
+
+## Subscriptions
+
+**Rezeis** `/subscriptions` → filter by status or trial. In **Reiwa** choose a card on `/dashboard` and open `/subscription` for details. A plan describes an offer; a subscription is access already issued.
+
+**Check.** Compare expiry, limits and the selected subscription. For active access that fails to connect, [check the device and group](/docs/cabinet/connect).
+
+[Walkthrough: Did the subscription expire or hit a limit?](/docs/modules/how-to/subscriptions)
+
+## Support tickets
+
+**Reiwa** `/support` lets customers open tickets. Before sign-in they can use `/support/guest`. An operator replies in **Rezeis** `/support-tickets`.
+
+**Check.** Find the ticket number and check the filter: open, waiting for a reply and closed are different states. Look for the reply in the same thread.
+
+[Walkthrough: How do I reply in the right conversation?](/docs/modules/how-to/tickets)
+
+## AI-Support
+
+**Rezeis** `/ai-support` controls the assistant inside tickets. Replies appear in **Reiwa** `/support`. The old `/support/ai` address redirects there; there is no separate chat.
+
+**Check.** Use a test ticket and check the author marker in the panel. If no answer arrives, review assistant settings and hand the ticket to an operator.
+
+[Walkthrough: How do I verify the assistant with a test ticket?](/docs/modules/how-to/ai-support)
+
+## Fraud signals
+
+**Rezeis** `/fraud` collects detector findings. Review the context before resolving or dismissing a signal. Anti-fraud settings live at `/settings/panel#anti-fraud`.
+
+**Check.** A signal alone does not prove an account was blocked. Check its actual status. **Reiwa** does not show the internal signal list.
+
+[Walkthrough: How do I review a finding without interrupting a customer?](/docs/modules/how-to/fraud)
+
+## Automations and hints
+
+**Rezeis** `/automations` → select a trigger, conditions and action. Configure messages under Hints and review related rules on the map. Only eligible users see the hint in **Reiwa**.
+
+**Check.** Reproduce the event on a test account and inspect the rule execution log. No run: check trigger and conditions. A run without the expected result: check action and recipient.
+
+[Walkthrough: How do I connect an event to an action and verify the run?](/docs/modules/how-to/automations)
+
+## Analytics
+
+**Rezeis** `/analytics` compares revenue, conversion and retention for operators. **Reiwa** `/activity` combines transactions and notifications for a single subscriber.
+
+**Check.** Compare equal periods. Retention and leaderboard have their own time windows. [Read the metrics](/docs/panel/analytics).
+
+[Walkthrough: Why did revenue fall?](/docs/modules/how-to/analytics)

@@ -1,0 +1,100 @@
+---
+title: "Panel settings"
+description: "Seven platform settings tabs: tokens, appearance, security, backups, customisation, config portability, anti-fraud."
+icon: "Settings"
+---
+
+![Appearance tab in panel settings](/modules/en-settings-panel-appearance.webp)
+
+`/settings/panel` holds the panel's own settings, not business logic. This is what concerns
+how the operator works and stays secure, not what is sold.
+
+## Seven tabs
+
+<Callout type="warn">
+The `notifications`, `authProviders` and `icons` labels remain in the dictionaries but are
+not used in the interface. The screen has **seven tabs**, not ten.
+</Callout>
+
+| Tab | What you configure |
+|---|---|
+| **API tokens** | tokens for external services and the cabinet |
+| **Appearance** | theme, density, menu item order |
+| **Security** | sessions, 2FA, passkey, IP allowlist |
+| **Backups** | automatic database backups and Telegram delivery |
+| **Customisation** | panel branding: name, logo, colour |
+| **Config portability** | export and import settings between panels |
+| **Anti-fraud** | detector thresholds and the reaction to them |
+
+## API tokens
+
+A token is issued with a permission set and an expiry. The cabinet authenticates with
+exactly this token — an invented string will not work.
+
+<Callout type="info">
+An expired token is the first cause of "the cabinet opened but is empty". Renew ahead of
+time, not when subscribers stop seeing their subscription.
+</Callout>
+
+## Appearance
+
+Panel theme, interface density and menu item order. The default is the **Rezeis** theme —
+monochrome, where saturated colours are reserved for statuses and charts.
+
+## Security
+
+| What | Why |
+|---|---|
+| Session lifetime | when an operator is signed out |
+| 2FA | a second factor at sign-in |
+| Passkey | passwordless sign-in |
+| IP allowlist | restrict by address |
+| Blocked IPs | the block list |
+
+<Callout type="error">
+Do not change `REZEIS_CRYPT_KEY` as a way to "log everyone out": along with the sessions you
+lose the ability to decrypt gateway keys and OAuth sign-ins.
+</Callout>
+
+## Backups
+
+Automatic database backups: interval, retention, destination. Telegram delivery is configured
+separately.
+
+<Callout type="warn">
+Uploading a `.tar.gz` manually requires the `admins:edit` permission. Restoring is verified
+on two containers, not one.
+</Callout>
+
+## Customisation
+
+Panel branding: name, logo, accent colour. The panel logo is separate from the cabinet
+logo — an old logo is not inherited by the panel, and an empty field falls back to the
+Rezeis mark.
+
+## Config portability
+
+Export and import settings between panels: move a configuration to another installation
+without setting everything up again.
+
+## Anti-fraud
+
+Detector thresholds and the reaction to hits. A value saved here **overrides** the
+`ANTIFRAUD_*` environment variable: an unsaved field falls back to the variable, then to
+the built-in default.
+
+## Where to look
+
+| You need | Go to |
+|---|---|
+| Issue a token for the cabinet | API tokens |
+| Restrict sign-in by IP | Security |
+| Set up automatic backups | Backups |
+| Change the panel logo | Customisation |
+| Move settings to another server | Config portability |
+| Tune anti-fraud thresholds | Anti-fraud |
+
+<Callout type="info">
+Business logic settings — plans, gateways, the bot, texts — do not live here. Look for them
+in their own panel sections.
+</Callout>

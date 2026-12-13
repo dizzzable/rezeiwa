@@ -1,0 +1,25 @@
+---
+title: Analytics
+description: Distinguish lower sales from payment problems and find retention data.
+icon: ChartColumn
+---
+
+![Revenue, payments, subscriptions and churn on a test deployment](/showcase/en-analysis.png)
+
+## What changed over time
+
+Open **Analytics** (`/analytics`) and select a period. Compare equal intervals: this morning and all of yesterday are not comparable.
+
+| Question | Tab |
+|---|---|
+| Did payment and new subscription counts change? | Overview |
+| Did the total drop or were there fewer payments? | Revenue |
+| What proportion of users make it to payment? | Conversion |
+| Do customers return after their first purchase? | Retention |
+| Who ranks highest? | Leaderboard |
+
+The shared period selector applies to overview, revenue and conversion. For retention and the leaderboard, check the time window on the tab itself.
+
+## If revenue drops
+
+Compare payment counts with the amount collected. If counts are stable, check duration prices, discounts and currencies. If fewer payments went through, inspect recent transactions in **Payments** and check the [gateways](/docs/panel/gateways). A chart cannot tell you whether one customer was charged twice: check their [transaction history](/docs/panel/subscribers).

@@ -1,0 +1,77 @@
+---
+title: Cabinet and connection
+description: How subscribers sign in, manage their profile, connect devices and install the app.
+icon: Smartphone
+---
+
+## WEB Reiwa and branding
+
+**Rezeis** `/web-reiwa` → configure branding, the subscription card and navigation. In **Reiwa** `/dashboard` compare the header, card and menu on desktop and mobile. This does not style the operator panel.
+
+**Check.** Save and reopen the cabinet. For missing menu items, check visibility and account eligibility. [Branding sections](/docs/cabinet/branding).
+
+[Walkthrough: How do I change branding without losing a menu item?](/docs/modules/how-to/branding)
+
+## Sign-in and registration
+
+**Rezeis** `/settings` controls access. **Reiwa** `/` chooses between sign-in and dashboard. `/welcome` leads to `/sign-in`, new customers use `/register`. An introduction at `/onboarding` may follow.
+
+**Check.** If existing users can sign in but new users cannot register, check registration mode and invitation requirements. Recover an existing account instead of creating a duplicate.
+
+[Walkthrough: How do I verify invitation-based registration?](/docs/modules/how-to/registration)
+
+## External auth
+
+**Rezeis** `/external-auth` → enable a provider and configure its button. Customers select it in **Reiwa** `/sign-in` and may need to complete registration at `/finish-setup` on return.
+
+**Check.** If the button appears but the return fails, compare the callback address with provider settings. Check registration and email domain restrictions.
+
+[Walkthrough: How do I verify a provider sign-in button?](/docs/modules/how-to/external-auth)
+
+## Profile and account recovery
+
+**Reiwa** `/settings` → `/settings/privacy` manages linked identities and access. Change a password at `/change-password`. Signed-out users start at `/recover`; `/recover/subscription` offers recovery via subscription and `/reset-password` completes a reset.
+
+**Check.** In **Rezeis** `/users` confirm the account and contact channel. Never request reset or subscription links. Confirm the original subscriptions are present after recovery.
+
+[Walkthrough: How do I recover access to existing subscriptions?](/docs/modules/how-to/profile)
+
+## Telegram Mini App and linking
+
+**Rezeis** `/bot-map` → verify the button destination. In **Reiwa** `/bootstrap` selects the entry flow, `/tma` handles Telegram launch and `/claim` links accounts. `/open-in-browser` and `/auth/open` handle switching to a browser.
+
+**Check.** Start from the bot menu instead of typing a service path. Compare account and subscription in the browser and [Mini App](/docs/cabinet/mini-app).
+
+[Walkthrough: How do I connect a Telegram button to a cabinet screen?](/docs/modules/how-to/mini-app)
+
+## Subscription page and connection wizard
+
+**Rezeis** `/subpage-config` → the cabinet screen tab controls **Reiwa** `/subscription/connect`. Interactive mode with a readable catalogue offers a device and app wizard. `/connect/open` helps open a client from the Mini App.
+
+**Check.** Seeing a link instead? Check mode, catalogue and `?view=page`. External page settings do not replace the wizard configuration. [Both modes](/docs/cabinet/screens).
+
+[Walkthrough: How do I offer a step-by-step app picker instead of a link?](/docs/modules/how-to/wizard)
+
+## Devices and QR code
+
+**Rezeis** `/plans` defines limits. **Reiwa** `/subscription/devices` lists devices for the selected subscription. To add one, open connection from that card and use its link or QR code in the client.
+
+**Check.** Compare used slots with the actual subscription limit. For available slots check server availability. [Connecting devices](/docs/cabinet/connect).
+
+[Walkthrough: How do I add a second device and check the limit?](/docs/modules/how-to/devices)
+
+## Remnawave and server groups
+
+**Rezeis** `/remnawave` shows integrated infrastructure. `/plans` sets access groups. **Reiwa** displays connection options without managing nodes.
+
+**Check.** Recreating a group with the same name changes its identifier. For `A039` check the missing group report and references in [plans](/docs/panel/plans).
+
+[Walkthrough: Why did available servers disappear from a plan?](/docs/modules/how-to/remnawave)
+
+## PWA on the home screen
+
+Open the correct HTTPS domain: **Rezeis** `/` for operators or **Reiwa** `/` for subscribers. Use Install in Chrome, or Share → Add to Home Screen → Open as Web App in Safari on iPhone.
+
+**Check.** Launch the icon and check the account and screen. These are two separate apps. Current data needs a server connection. [Cabinet PWA](/docs/cabinet/pwa).
+
+[Walkthrough: How do I install the cabinet and panel as separate apps?](/docs/modules/how-to/pwa)

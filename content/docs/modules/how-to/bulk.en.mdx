@@ -1,0 +1,42 @@
+---
+title: "Bulk operations"
+description: "How do I prepare a change for several customers?"
+moduleGroup: system
+---
+
+**Rezeis** `/users#bulk` applies an action to a user group. Each person sees only changes affecting their own data in **Reiwa**.
+
+![Rezeis: EN is selected for two test addresses. Check the action and recipient count before running.](/modules/en-users-bulk.webp)
+
+*Demo · Rezeis — EN is selected for two test addresses. Check the action and recipient count before running.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Action** | one operation for the entire list. Check the selected action before entering data. |
+| **Identifiers** | Reiwa ID, Telegram ID, login or email. The counter shows unique entries. |
+
+## Steps
+
+1. Open Users → Bulk operations. Prepare test accounts in a single column with no extra data.
+2. Choose the intended operation, such as setting language. Check unique recipients and value. One run accepts up to 1000 rows.
+3. For an approved test run review individual row results and open changed records. Record failures separately.
+
+## Example
+
+Eleven of twelve rows succeeded. Correct the remaining identifier and recheck only that row. Successful changes are not rolled back.
+
+## Verify the result
+
+Verify selection and scope before starting. Afterwards review the outcome and individual records. Do not repeat a whole operation for a partial failure.
+
+<Callout type="warn" title="Common mistake">
+Repeating a batch extension could extend terms twice. Bulk actions are not a preview.
+</Callout>
+
+## Related guides
+
+- [Users](/docs/modules/how-to/users)
+- [Audit log and system logs](/docs/modules/how-to/audit)
+- [System and access](/docs/modules/system) · [All modules](/docs/modules)

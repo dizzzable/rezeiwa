@@ -1,0 +1,42 @@
+---
+title: "Remnawave and server groups"
+description: "Why did available servers disappear from a plan?"
+moduleGroup: cabinet
+---
+
+**Rezeis** `/remnawave` shows integrated infrastructure. `/plans` sets access groups. **Reiwa** displays connection options without managing nodes.
+
+![Rezeis: Infrastructure → Squads: Europe has 24 members. This is not the server count.](/modules/en-remnawave.webp)
+
+*Demo · Rezeis — Infrastructure → Squads: Europe has 24 members. This is not the server count.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Remnawave group** | available resources. The stored group reference matters, not just the name. |
+| **Group report** | highlights references that no longer match current infrastructure. |
+
+## Steps
+
+1. Review Configuration → Remnawave. In the plan catalogue run the group check.
+2. Match the unavailable group to a current one. Estimate affected subscriptions before changing the plan.
+3. After an approved correction monitor background progress. Check one new and one previously issued subscription.
+
+## Example
+
+A group named Europe was recreated. The plan still references its old identifier. Selecting the current group corrects future grants.
+
+## Verify the result
+
+Recreating a group with the same name changes its identifier. For `A039` check the missing group report and references in [plans](/docs/panel/plans).
+
+<Callout type="warn" title="Common mistake">
+Subscriptions with custom groups may be excluded from bulk propagation. Review them separately.
+</Callout>
+
+## Related guides
+
+- [Plans and trials](/docs/modules/how-to/plans)
+- [Subscriptions](/docs/modules/how-to/subscriptions)
+- [Cabinet and connection](/docs/modules/cabinet) · [All modules](/docs/modules)

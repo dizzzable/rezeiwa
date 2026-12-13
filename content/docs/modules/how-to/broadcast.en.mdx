@@ -1,0 +1,46 @@
+---
+title: "Broadcast"
+description: "How do I preview an audience without sending to everyone?"
+moduleGroup: communication
+---
+
+**Rezeis** `/broadcast` → choose audience, text, locale and channels. In **Reiwa** `/settings/notifications/feed` shows a feed entry. Telegram, email and browser delivery are separate.
+
+![Rezeis: The audience contains 25 recipients. A draft has not been sent.](/modules/en-broadcast.webp)
+
+*Demo · Rezeis — The audience contains 25 recipients. A draft has not been sent.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Audience** | selects recipients. Channels determine where each can receive the message. |
+| **Draft** | the saved text and filters used for dispatch. |
+
+## Steps
+
+1. Create a draft under Catalogue → Broadcast. Choose a segment and channels and prepare text and links per language.
+2. Choose Check audience. Compare the count to your expectation. Repeat after editing filters.
+3. Preview without starting a bulk send. For an existing send compare the Reiwa feed with channel reports.
+
+![Reiwa: This is an opened feed message, illustrating the result rather than an actual send of the draft.](/modules/en-cabinet-notice.webp)
+
+*Demo · Reiwa — This is an opened feed message, illustrating the result rather than an actual send of the draft.*
+
+## Example
+
+One recipient has Telegram and web push. Two successful deliveries may represent just one person.
+
+## Verify the result
+
+Review the preview and audience size first. Do not add channel counts: one person can receive multiple deliveries. [Broadcast metrics](/docs/panel/broadcasts).
+
+<Callout type="warn" title="Common mistake">
+Recalculate stale counts. Unsaved text does not replace the draft used for dispatch.
+</Callout>
+
+## Related guides
+
+- [Notifications and push](/docs/modules/how-to/notifications)
+- [Emoji packs](/docs/modules/how-to/emoji)
+- [Bot and messages](/docs/modules/communication) · [All modules](/docs/modules)

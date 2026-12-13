@@ -1,0 +1,143 @@
+---
+title: PWA and offline
+description: Installing the cabinet to the home screen, the manifest with the operator's icon, the service worker's cache rules and what works without a network.
+icon: Download
+---
+
+The cabinet installs to the home screen and runs as an app. The build uses
+`vite-plugin-pwa` in `injectManifest` mode: the service worker is our own
+(`web/src/sw.ts`), not a generated one.
+
+## The manifest is built on the server
+
+`public/manifest.webmanifest` is the build's default file, but the cabinet
+intercepts it: `GET /manifest.webmanifest` (`src/api/app.ts`) answers with a
+dynamic manifest built from the operator's branding (`buildWebManifest()`,
+`src/api/branding-pwa.ts`).
+
+| Manifest field | From |
+|---|---|
+| `name`, `short_name` | «Brand name» |
+| `description` | «Tagline», otherwise the name |
+| `theme_color`, `background_color` | `bgPrimary` |
+| `icons` | `pwaIconUrl`, else `logoUrl`, else the bundled Reiwa icons |
+
+The `pwaIconUrl → logoUrl` chain keeps installation working: without it, an
+operator who uploaded only a logo would get the Reiwa icon. SVG and `data:` icons
+are declared `sizes: "any"` — vectors scale; rasters get 192 and 512 plus
+`maskable`.
+
+<Callout type="info">
+Server-side icon substitution into `index.html` is capped at 2 KB per icon URL.
+`pwaIconUrl` may legitimately be a base64 string of up to 512 KB — the manifest
+carries such one (it is fetched once, by the install machinery), the document does
+not: it would pay for it on every load. Above the cap the stock link is left alone,
+and `branding-provider.tsx` swaps it from React after boot.
+</Callout>
+
+## What is cached
+
+The shell only. The policy lives in `injectManifest.globPatterns`:
+
+| Precached at install | Not precached |
+|---|---|
+| `index.html`, `manifest.webmanifest` | every other JS/CSS chunk — cache-first on the first request that needs it |
+| `theme-bootstrap.js`, `telegram-webapp-loader.js` | 271 country flags — fetched on demand |
+| icons | files uploaded by the operator (`/uploads/**`) |
+| the entry JS and CSS (`assets/index-*`) | |
+
+The reason: the previous version precached 283 files, roughly 5 MB, right after the
+first load — on the same connection the page was still using. On a phone that is
+seconds of contended bandwidth for screens the visitor may never open.
+
+## Cache rules
+
+The `workbox-*` routes are registered in a deliberate order, and the order is
+load-bearing:
+
+| What | Strategy | Why |
+|---|---|---|
+| Navigations (HTML) | `NetworkFirst`, 5 s timeout | an SPA references hashed bundles: cache-first HTML would pin the stale bundles forever after a release |
+| The precache route | registered **after** navigations | otherwise `/` would be answered cache-first from the precache and keep serving the build-time `index.html` with the stock Reiwa icon instead of the operator's |
+| `/assets/**`, scripts, styles, fonts, same-origin images | `CacheFirst`, 30 days | Vite fingerprints the filename, so the bytes behind a URL never change |
+| `/api/v1/branding`, `/api/v1/gateways` | `StaleWhileRevalidate`, 24 h | public config and the gateway catalogue — the same for everyone |
+| everything else | no service-worker cache | account data |
+
+Three exclusions from cache-first matter more than the rest:
+
+- **Another origin is never cached.** The route used to match every `script`,
+  including `telegram.org/js/telegram-web-app.js`: the answer was stored for 30
+  days, and `CacheableResponsePlugin({ statuses: [0, 200] })` accepts a provider's
+  interception page returned as 200 just as happily as the real SDK. One network
+  failure was promoted to a permanent one.
+- **`/uploads/**` is never cached.** These are files the operator replaces from a
+  form, and during a panel outage the branding proxy answers with a redirect to the
+  stock Reiwa icon. Cache-first would pin either answer for 30 days.
+- **`/api/v1/plans` is never cached.** The plan catalogue is resolved for the
+  signed-in subscriber — plans offered only to them, their personal prices — and was
+  stored under one address: on a slow network one account saw another's catalogue.
+
+Cache names are versioned (`static-assets-v4`, `api-responses-v5`,
+`navigations-v2`). Renaming a cache *is* the deletion: the `activate` handler drops
+any generation that is no longer current, so poisoned entries leave installed
+clients on their next load with no separate migration step to forget.
+
+## Updates
+
+`registerType: 'autoUpdate'` in the Vite config plus `skipWaiting()` on `install`:
+a new version takes effect on the next load. Without `skipWaiting`, an updated
+worker waits until every tab is closed, and subscribers keep running the previous
+build for days.
+
+`modulePreload` is deliberately off. The reason is technical: `skipWaiting()` and
+`clients.claim()` let a new worker take over a page that is already loading, the
+preload goes out before the claim and the module request after it, and a preload
+fetched in one "world" cannot be matched to a request made in the other. Chrome
+logged a warning per chunk for it.
+
+## Offline
+
+Without a network the shell and the last HTML are served. Subscription data is not:
+the cabinet always asks the server.
+
+The last resort is the fallback page from `setCatchHandler`, reached when the
+network is down, the navigation cache is empty and the precache has no shell. It is
+written in **both languages at once**, each paragraph with its own `lang`: a service
+worker cannot know which language the person chose, and must not load the
+dictionaries to ask.
+
+<Callout type="warn">
+The cache rule matters during upgrades: after a new version ships, a subscriber may
+see the old shell for a while. That is expected, not a bug.
+</Callout>
+
+## Installation
+
+The manifest and the service worker are half of it. The other half is how the
+install is offered:
+
+| Platform | How the cabinet behaves |
+|---|---|
+| Android, Chromium | its own `beforeinstallprompt` handling: an «Install» button and the native prompt on demand |
+| iOS Safari | there is no native prompt: it shows «Share → Add to Home Screen» instructions |
+| Telegram Mini App | installing is impossible: it offers to open the cabinet in a browser |
+| Already installed (`display-mode: standalone`) | everything is hidden |
+
+`beforeinstallprompt` fires once per load, long before its only consumer — the
+Settings page — ever mounts. So the listener lives at module scope
+(`lib/install-prompt-capture.ts`), and the `useInstallPrompt` hook only reads what
+was stashed.
+
+## The number on the icon
+
+The unread count is drawn through the Badging API — a red circle on the app icon,
+not a banner. It exists only for an installed app: in a browser tab there is no icon
+to draw on, and the calls silently do nothing.
+
+The value arrives **as a ready number** from the server rather than being counted
+locally: two devices, a push arriving while the app is open, a notification read
+somewhere else — anything counted locally drifts within a day, and a wrong number
+on the icon is one the subscriber can see and cannot correct.
+
+On iOS the badge is tied to notification permission: without permission the promise
+rejects, so every call is wrapped — a decoration's failure must not be a crash.

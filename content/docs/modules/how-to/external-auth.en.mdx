@@ -1,0 +1,46 @@
+---
+title: "External auth"
+description: "How do I verify a provider sign-in button?"
+moduleGroup: cabinet
+---
+
+**Rezeis** `/external-auth` → enable a provider and configure its button. Customers select it in **Reiwa** `/sign-in` and may need to complete registration at `/finish-setup` on return.
+
+![Rezeis: Each provider has a separate card. The example identifier contains no secrets.](/modules/en-external-auth.webp)
+
+*Demo · Rezeis — Each provider has a separate card. The example identifier contains no secrets.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Button name** | visible form text, distinct from the provider application identifier. |
+| **Redirect URI** | where the provider returns the browser. It must match the selected environment. |
+
+## Steps
+
+1. Open the provider under External auth. Match cabinet domain and callback to the provider application.
+2. Review required fields for that provider, choose a clear label and save in the test environment.
+3. Sign out of the test cabinet, locate the button and check that it returns to the intended profile. Complete setup if prompted.
+
+![Reiwa: Enabled providers appear below password sign-in. This is the subscriber form.](/modules/en-cabinet-login.webp)
+
+*Demo · Reiwa — Enabled providers appear below password sign-in. This is the subscriber form.*
+
+## Example
+
+If Google returns to the setup screen, check which information is missing before creating another record.
+
+## Verify the result
+
+If the button appears but the return fails, compare the callback address with provider settings. Check registration and email domain restrictions.
+
+<Callout type="warn" title="Common mistake">
+Do not confuse subscriber access with administrator OAuth. Panel security settings apply to staff.
+</Callout>
+
+## Related guides
+
+- [Sign-in and registration](/docs/modules/how-to/registration)
+- [Profile and account recovery](/docs/modules/how-to/profile)
+- [Cabinet and connection](/docs/modules/cabinet) · [All modules](/docs/modules)

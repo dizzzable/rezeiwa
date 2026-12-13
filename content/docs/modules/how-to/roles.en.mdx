@@ -1,0 +1,42 @@
+---
+title: "Admins and roles"
+description: "How do I verify staff permission for an action?"
+moduleGroup: system
+---
+
+**Rezeis** `/admins` → staff, `/admins#roles` → permissions. These determine visible sections and permitted actions. A **Reiwa** subscription does not grant panel access.
+
+![Rezeis: The permissions tab shows system roles and their actions. Finance is selected.](/modules/en-admins-roles.webp)
+
+*Demo · Rezeis — The permissions tab shows system roles and their actions. Finance is selected.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Admin** | a staff account. Role: permissions shared by assigned staff. |
+| **Resource and action** | viewing a list does not grant editing or decision rights. |
+
+## Steps
+
+1. Open System → Admins and identify the assigned role. Find the required resource in the roles tab.
+2. Compare permissions with the task. Use a custom role for a distinct permission set rather than editing a system role.
+3. Have the employee check their own view. Confirm required reads are available and unnecessary operations are not.
+
+## Example
+
+Support needs to read tickets but not approve withdrawals. Verify both conditions, not just menu visibility.
+
+## Verify the result
+
+If a page opens but saving fails, distinguish read and edit permissions. Compare the role with the intended action, not the owner account. [Permissions](/docs/panel/access).
+
+<Callout type="warn" title="Common mistake">
+A shared role affects multiple staff members. Review assignments rather than broadening access for everyone.
+</Callout>
+
+## Related guides
+
+- [Withdrawals](/docs/modules/how-to/withdrawals)
+- [Two-factor and IP access](/docs/modules/how-to/security)
+- [System and access](/docs/modules/system) · [All modules](/docs/modules)

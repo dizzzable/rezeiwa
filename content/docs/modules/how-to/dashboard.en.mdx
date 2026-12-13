@@ -1,0 +1,42 @@
+---
+title: "Dashboard"
+description: "How many subscriptions expire this week?"
+moduleGroup: operations
+---
+
+**Rezeis** `/` summarises users, subscriptions and payments for operators. It is not the subscriber home screen at **Reiwa** `/dashboard`.
+
+![Rezeis: This overview shows the service as a whole. Open subscriptions to check one customer.](/showcase/en-dashboard.png)
+
+*Demo · Rezeis — This overview shows the service as a whole. Open subscriptions to check one customer.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Period** | filters interval metrics, not the expiry forecast window. |
+| **Expiring in 7 days** | counts subscriptions, not unique owners. |
+
+## Steps
+
+1. Open Operations → Dashboard. Note the snapshot time and selected period.
+2. Compare active subscriptions with the user count. Open Subscriptions for individual expiry dates.
+3. Compare the selected card's expiry in Reiwa. The customer never receives the full summary.
+
+## Example
+
+Of 148 active subscriptions, 24 expire in the next seven days. This estimates reminder volume, not a mailing list of 24 people.
+
+## Verify the result
+
+Compare the reporting period and snapshot time. Look up individual charges under Payments rather than comparing them with total revenue.
+
+<Callout type="warn" title="Common mistake">
+One person may own two subscriptions. Do not subtract subscriptions from users to count non-paying customers.
+</Callout>
+
+## Related guides
+
+- [Analytics](/docs/modules/how-to/analytics)
+- [Subscriptions](/docs/modules/how-to/subscriptions)
+- [Operations and support](/docs/modules/operations) · [All modules](/docs/modules)

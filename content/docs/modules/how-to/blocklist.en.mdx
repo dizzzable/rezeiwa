@@ -1,0 +1,42 @@
+---
+title: "Blocklist"
+description: "Does an access restriction apply to this customer?"
+moduleGroup: system
+---
+
+**Rezeis** `/users#blocked-identities` restricts customers. **Reiwa** may deny sign-in even if the subscription has not expired.
+
+![Rezeis: The restriction concerns demo@example.com. Compare the entire address, not just the name.](/modules/en-users-blocked-identities.webp)
+
+*Demo · Rezeis — The restriction concerns demo@example.com. Compare the entire address, not just the name.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Identifier** | a specific account or linked identity, not a display name. |
+| **Subscription status** | a separate condition. A valid expiry does not override sign-in restrictions. |
+
+## Steps
+
+1. In Users → List determine which account the request concerns.
+2. Open Blocklist and match identifier type and value to the record. Review change history in the audit log.
+3. If nothing matches, check platform access mode and prerequisites. Refer a match to the authorised operator.
+
+## Example
+
+A paid-up customer cannot sign in. Check entry restrictions before changing their expiry date.
+
+## Verify the result
+
+Verify the account and reason. The administrator IP list is not the subscriber blocklist.
+
+<Callout type="warn" title="Common mistake">
+Do not remove a restriction on a name match or delete a profile for testing. Staff IP lists are unrelated.
+</Callout>
+
+## Related guides
+
+- [Users](/docs/modules/how-to/users)
+- [Fraud signals](/docs/modules/how-to/fraud)
+- [System and access](/docs/modules/system) · [All modules](/docs/modules)

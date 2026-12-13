@@ -1,0 +1,44 @@
+---
+title: Requirements
+description: What to prepare before installing the panel and the cabinet.
+icon: ListChecks
+---
+
+## Server
+
+| Resource | Minimum | Recommended |
+|---|---|---|
+| CPU | 2 cores | 4 cores |
+| RAM | 2 GB | 4 GB |
+| Disk | 20 GB SSD | 40 GB SSD |
+| OS | Linux x86_64 | Ubuntu 24.04 LTS |
+
+Exact numbers depend on the subscriber count and on whether the panel and the cabinet
+run on separate machines.
+
+## Software
+
+- Docker Engine 24+ and Docker Compose v2 (`docker compose`, not `docker-compose`).
+- PostgreSQL — containerised or external.
+- Valkey or Redis — queues and cache.
+- A reverse proxy with TLS: Nginx, Caddy, Angie or Traefik. [Choose a layout and start installation](/en/docs/getting-started/installation).
+
+## Domain and TLS
+
+HTTPS is mandatory: without it the PWA Service Worker, web push and the
+Telegram Mini App do not work. For local checks `localhost` is acceptable.
+
+## Remnawave panel
+
+You need:
+
+- the Remnawave panel address, reachable from the REZEIS server;
+- a Remnawave API token;
+- the webhook secret — Remnawave → REZEIS events are signed with it.
+
+<Callout type="warn">
+`REZEIS_CRYPT_KEY` (at least 32 characters) is generated once and never changes after that.
+The admin JWT signing secret is derived from it through SHA-256, and it also encrypts
+secrets in the database. Lose the key and the encrypted values become unreadable.
+Store it in a secret manager before the first start.
+</Callout>

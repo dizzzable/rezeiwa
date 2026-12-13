@@ -1,0 +1,145 @@
+---
+title: "What Rezeis does"
+description: "Every setting in plain language: what you can configure, why, and what it affects."
+---
+
+This page answers "what can actually be configured here". Technical detail lives in
+[Panel](/en/docs/panel), [Cabinet](/en/docs/cabinet) and [Bot](/en/docs/bot).
+
+## How the logic works
+
+Rezeis stores data and checks business rules. The Reiwa cabinet and bot use its server API. Some settings are cached: webhooks help refresh the cache but do not replace data requests.
+
+The [module directory](/docs/modules) shows where to change a setting and how to verify the result as a customer.
+
+## Five groups of settings
+
+| Where | What you configure | Why |
+|---|---|---|
+| **Plans** | plans, prices, add-ons, trial | what is sold and for how much |
+| **Payments** | gateways, currencies, minimums, receipts | how money is accepted |
+| **Broadcasts and promo codes** | discounts, promo codes, segmented messages | how people are attracted and retained |
+| **Cabinet and bot** | appearance, menu, texts, buttons | how it looks to a subscriber |
+| **Security** | access, roles, 2FA, tokens, IPs | who can sign in and from where |
+
+## Plans
+
+A plan answers four questions: **how much it costs**, **for how long**, **how much traffic**
+and **how many devices**. A plan also references squads — a set of Remnawave nodes the plan
+grants access to.
+
+<Callout type="info">
+A squad is a Remnawave access group. The number of hosts running Rezeis and Reiwa does not determine the number of squads.
+</Callout>
+
+The trial period is configured separately: it can be free or paid, and it can be limited by
+how many times one person may take it.
+
+## Payments
+
+18 gateways are supported. Only **Telegram Stars** and **YooKassa** are enabled by default;
+the rest are added as needed, and each requires its own provider credentials.
+
+Every gateway has a currency, and it must match the plan currency. There is a minimum amount
+and a markup — the markup lets you bake the provider's fee into the price.
+
+## Promo codes and discounts
+
+A code may combine multiple rewards: days, traffic, devices, a subscription or a discount. Codes have expiry, activation limits and audience restrictions.
+
+Besides codes there are discounts that need no code: a person's personal discount, a one-off
+purchase discount and loyalty tiers.
+
+<Callout type="tip">
+A promo code discount and a personal discount **do not stack**. When both apply, a priority
+rule decides.
+</Callout>
+
+## Broadcasts
+
+A broadcast is a message plus an audience. The audience can be chosen by subscription status,
+activity or payments. A message may contain text, an image or video, buttons, and a separate
+variant per language.
+
+Before sending, the panel shows a preview and the recipient count — send it to yourself first,
+then to everyone.
+
+## Cabinet: nine appearance sections
+
+The cabinet is configured entirely from the panel, without editing files. The sections:
+
+| Section | What you configure |
+|---|---|
+| **Brand** | name, logo, favicon, font |
+| **Colours and appearance** | accent colour, background, theme, transparency |
+| **Subscription card** | how the subscription card looks |
+| **App background** | work-area background, pattern, texture |
+| **Menu icons** | which icons the cabinet items use |
+| **Plan cards** | how plan cards look |
+| **Navigation** | which menu items exist and in what order |
+| **Servers** | whether the server list is shown |
+| **QR codes** | the look of the QR code used to connect devices |
+
+Every section has a live preview: change a value, see the result immediately, and only then
+save.
+
+<Callout type="warn">
+A hard-coded colour in the cabinet interface is a bug: the element will not recolour under an
+operator's theme. All colours come from appearance tokens.
+</Callout>
+
+## Bot: the map and system buttons
+
+The bot is configured in the same panel. Its main screen is the **Bot map** (`/bot-map`),
+and it has **two tabs**:
+
+| Tab | What it shows |
+|---|---|
+| **List** | nodes as rows, with search and grouping |
+| **Diagram** | the same nodes on a canvas, with links |
+
+<Callout type="warn">
+The labels "Buttons", "Emoji", "Texts" and "Navigation graph" remain in the dictionaries
+but are not used in the interface. If you are looking for four tabs — there are two.
+</Callout>
+
+What you configure through the map:
+
+| What | Where |
+|---|---|
+| **Screen texts** | node inspector, per language |
+| **Buttons and their targets** | same place: label, action, destination |
+| **Screen media** | photo, video, GIF |
+| **System buttons** | "Renew", "Support" and the like: label, icon, colour, visibility |
+| **Notification templates** | category, locales, buttons |
+
+<Callout type="info">
+A bot change is not finished until it is visible on the map. Otherwise the next operator
+cannot tell where a message came from.
+</Callout>
+
+## Security
+
+| What | Why |
+|---|---|
+| **Roles and permissions** | different operators see different sections |
+| **2FA** | a second factor for panel sign-in |
+| **Passkey** | passwordless sign-in |
+| **OAuth** | sign-in via Telegram, GitHub, Google, Yandex, OIDC |
+| **API tokens** | cabinet access to the panel |
+| **IP allowlist** | restrict by address |
+| **Audit** | a log of who did what |
+
+<Callout type="error">
+Changing `REZEIS_CRYPT_KEY` is not a way to "log everyone out". Along with the sessions you
+lose the ability to decrypt gateway keys and OAuth sign-ins.
+</Callout>
+
+## What is configured outside the interface
+
+Some things live only in the environment file and are not changed in the interface:
+addresses, database passwords, secrets, ports. Their list with explanations is in
+[Environment](/en/docs/getting-started/environment).
+
+Everything about selling and appearance — plans, texts, colours, gateways, the bot — is
+configured in the panel and is not stored in files.

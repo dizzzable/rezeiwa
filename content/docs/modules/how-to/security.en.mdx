@@ -1,0 +1,42 @@
+---
+title: "Two-factor and IP access"
+description: "How do I prepare a second factor for staff?"
+moduleGroup: system
+---
+
+**Rezeis** `/settings/panel#security` covers security and 2FA. `/admins#ip-allowlist` controls the IP allowlist, `/admins#blocked-ips` lists blocked IPs. These apply to staff, not **Reiwa** sign-in.
+
+![Rezeis: The left block shows second-factor status; the right one changes the password. These are separate operations.](/modules/en-settings-panel-security.webp)
+
+*Demo · Rezeis — The left block shows second-factor status; the right one changes the password. These are separate operations.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **2FA** | an extra check at panel sign-in. It does not change the password or apply to customers. |
+| **IP lists** | panel access restrictions, separate from a personal second factor. |
+
+## Steps
+
+1. In your staff account open Panel settings → Security. Review current status and recovery arrangements.
+2. If 2FA is off, follow setup instructions using your own authenticator. Do not forward the setup code.
+3. After confirmation check status and normal sign-in in a separate window while retaining a recovery option.
+
+## Example
+
+Verify a new operator's second factor before the shift. Cabinet customers do not need to change anything.
+
+## Verify the result
+
+Confirm owner recovery options before restricting access. Review the address and sign-in log. Never publish recovery codes.
+
+<Callout type="warn" title="Common mistake">
+Do not change IP rules while validating 2FA. It obscures the cause of a sign-in failure.
+</Callout>
+
+## Related guides
+
+- [Admins and roles](/docs/modules/how-to/roles)
+- [Audit log and system logs](/docs/modules/how-to/audit)
+- [System and access](/docs/modules/system) · [All modules](/docs/modules)

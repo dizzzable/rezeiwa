@@ -1,0 +1,42 @@
+---
+title: "Analytics"
+description: "Why did revenue fall?"
+moduleGroup: operations
+---
+
+**Rezeis** `/analytics` compares revenue, conversion and retention for operators. **Reiwa** `/activity` combines transactions and notifications for a single subscriber.
+
+![Rezeis: Match the reporting period before comparing revenue and payment count.](/showcase/en-analysis.png)
+
+*Demo · Rezeis — Match the reporting period before comparing revenue and payment count.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Period** | shared window for overview, revenue and conversion. |
+| **Retention** | whether buyers return. This tab has its own time window. |
+
+## Steps
+
+1. Choose comparable complete periods. Note the total and successful payment count in one currency.
+2. Divide the total by payment count if nonzero. Compare average order value and conversion.
+3. Investigate the falling metric in Payments over the same dates, comparing gateways and plans.
+
+## Example
+
+Ten orders at 500 became ten at 400. Volume stayed flat but revenue fell from 5000 to 4000. Check term pricing and discounts.
+
+## Verify the result
+
+Compare equal periods. Retention and leaderboard have their own time windows. [Read the metrics](/docs/panel/analytics).
+
+<Callout type="warn" title="Common mistake">
+Do not compare today so far to all of yesterday. A refund can also change the total.
+</Callout>
+
+## Related guides
+
+- [Payments and transactions](/docs/modules/how-to/payments)
+- [Advertising](/docs/modules/how-to/advertising)
+- [Operations and support](/docs/modules/operations) · [All modules](/docs/modules)

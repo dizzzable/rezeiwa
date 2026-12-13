@@ -1,0 +1,42 @@
+---
+title: "Webhooks"
+description: "How do I distinguish outgoing events from payment confirmations?"
+moduleGroup: system
+---
+
+**Rezeis** `/admins#webhooks` sends events to external recipients. This is different from incoming payment events at `/payments#webhooks` and **Reiwa** configuration updates.
+
+![Rezeis: The provisioning report subscribes to subscription creation events. The destination is illustrative.](/modules/en-admins-webhooks.webp)
+
+*Demo · Rezeis — The provisioning report subscribes to subscription creation events. The destination is illustrative.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Name and URL** | purpose of the subscription and the receiving service address. |
+| **Event types** | events selected for this recipient. Use the description to identify the integration owner. |
+
+## Steps
+
+1. Determine direction. For outgoing events open Admins → Webhooks; for a provider callback open Payments → Webhooks.
+2. Compare the recipient and selected types with the expected event in the test setup.
+3. Locate an existing test event. Compare its time to the recipient log without transmitting live customer data.
+
+## Example
+
+A report subscribed only to subscription creation should not expect every payment update.
+
+## Verify the result
+
+Identify sender, event and recipient. Match delivery time and status with the receiving service log.
+
+<Callout type="warn" title="Common mistake">
+Do not put the reporting destination into gateway settings. A report delivery failure alone does not indicate payment failure.
+</Callout>
+
+## Related guides
+
+- [Payments and transactions](/docs/modules/how-to/payments)
+- [Automations and hints](/docs/modules/how-to/automations)
+- [System and access](/docs/modules/system) · [All modules](/docs/modules)

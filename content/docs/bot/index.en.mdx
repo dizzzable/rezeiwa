@@ -1,0 +1,41 @@
+---
+title: Bot overview
+description: How the bot connects to the panel, what lives in the config, and why the menu cannot be edited in two places.
+icon: Bot
+---
+
+The bot runs in the separate `reiwa-bot` container and gets menus and messages from Rezeis.
+Start by [testing `/start`](/docs/bot/setup), then open the [bot map](/docs/bot/bot-map).
+
+## What the panel stores
+
+- the menu and its structure;
+- message texts and buttons;
+- access conditions;
+- the link to the cabinet and the Mini App;
+- emoji packs.
+
+<Callout type="info">
+The bot has no configuration store of its own. If an edit is not visible in the bot, it was
+either not saved in the panel or the configuration cache has not picked it up.
+</Callout>
+
+## Menu and buttons
+
+The menu is a tree: sections, items, actions. An action is either a link or a scenario
+executed inside the bot by the same panel data.
+
+## Commands
+
+Commands are registered with the Bot API from the panel. If a command disappears from the
+Telegram list, command synchronisation failed — the command itself may still work.
+
+## Access
+
+Before handling a message, middleware runs: user check, blacklist, channel subscription
+requirement, captcha check. A user who fails a check gets a requirement, not an error.
+
+<Callout type="warn">
+A bot change is not finished until it is visible in the panel's "Bot map" and in the
+builder. Otherwise the next operator cannot tell where a message came from.
+</Callout>

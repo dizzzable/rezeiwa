@@ -1,0 +1,115 @@
+---
+title: Overview of the cabinet
+description: What the subscriber cabinet is, what it consists of, how sign-in works and where the boundary with the panel runs.
+icon: Smartphone
+---
+
+The `reiwa` cabinet is what the subscriber sees: an SPA in the browser, an
+installed PWA, and a Telegram Mini App. The cabinet has no database of its own —
+it asks the panel.
+
+## Composition
+
+If you are a subscriber, start with [purchase and renewal](/docs/cabinet/subscription) or [connecting a device](/docs/cabinet/connect).
+
+| Part | Entry point | What it does |
+|---|---|---|
+| SPA | `web/src/App.tsx` | the subscriber interface in a browser |
+| PWA | `web/src/sw.ts`, `GET /manifest.webmanifest` | install to the home screen, offline shell, web push, number on the icon |
+| Mini App | `/tma`, `public/telegram-webapp-loader.js` | the same interface inside Telegram, with Telegram's bridge |
+| Express BFF | `src/api/app.ts` | sessions, panel proxy, webhooks, SSE, push |
+| Telegram bot | `src/bot/main.ts` | a separate process: cabinet sign-in and notification delivery |
+
+The bot is a separate process with its own token and its own HTTP listener; it is
+described in the [Bot](/docs/bot) section. The SPA and the BFF are one image, one
+build.
+
+## Boundary with the panel
+
+The cabinet stores no business data. Users, subscriptions, payments, plans and
+settings live in `rezeis-admin`; the cabinet reads them through `/api/internal/*`,
+signing requests with the shared `REZEIS_INTERNAL_SHARED_SECRET` (HMAC). The
+cabinet's public API is `/api/v1/*`, and its consumers are the SPA and the Mini App.
+
+<Callout type="info">
+When the cabinet lacks data, the right fix is to add an internal endpoint to the
+panel — not to start a second table in the cabinet.
+</Callout>
+
+## Sign-in
+
+The cabinet has three entry points, and they differ by design:
+
+- **`/`** — the web entry. Reads the session cookie and sends the visitor to
+  `/dashboard` or `/sign-in`.
+- **`/tma`** — the Mini App entry. Performs the `bootstrapTelegram(initData)`
+  handshake with the BFF, receives the session cookie, and lands on `/dashboard`.
+- **`/bootstrap`** — a thin context router for legacy deep links: it inspects
+  `Telegram.WebApp.initData` and forwards to one of the two entries above.
+
+Separate addresses are kept for links that have already spread through chats and
+ads; they are not pages:
+
+| Address | Leads to | Why it is kept |
+|---|---|---|
+| `/ref/<token>` | `/register?ref=<token>` | the bot's «Invite» link when no bot username is configured |
+| `/subscribe` | `/plans` | «Bot map» pointed buttons here until 23.09.2026 |
+| `/welcome` | `/sign-in` | the operator's former landing page (before 0.9.7.54) |
+| anything else | `/` | an unknown path shows the home screen instead of a blank one |
+
+## The chain of checks before a screen
+
+Routes are wrapped in four checks, in this order:
+
+1. **`LaunchAccountGate`** — the account that launched the Mini App wins: another
+   account's cookie session is switched for the launch's before anything draws.
+2. **`ChannelGate`** — «Channel required», Telegram Mini App only. In a plain
+   browser it does nothing: no session read, no request.
+3. **`MagicLinkHandoff`** — a bot sign-in link (`?signin=`) on any path but `/` is
+   handed to `/`, the one place that spends the token.
+4. **`StealthLayout`** — the protected shell: the operator's background, the page
+   transition, the bottom navigation. Every page inside it requires a session.
+
+<Callout type="warn">
+The order of these checks is not decoration. `LaunchAccountGate` sits outside
+`ChannelGate` deliberately: the channel is checked for the account that launched
+the Mini App, otherwise subscriber "B" would be shown the channel screen of
+subscriber "A".
+</Callout>
+
+## Session
+
+The cabinet session lives in the `reiwa_web_session` cookie: `httpOnly`,
+`SameSite=Lax`, `Secure` in production. It lasts 30 days for both a browser tab
+and an installed app. Redis holds the session itself; the cookie holds its id.
+
+| Variable | What it does |
+|---|---|
+| `REIWA_COOKIE_SECURE` | turns on the `Secure` flag on the session cookie |
+| `REIWA_ALLOW_INSECURE_COOKIES` | explicit permission to issue a cookie without `Secure` in production |
+| `REIWA_ALLOW_DEGRADED` | allows booting without a working Redis: in production the process otherwise refuses to start |
+
+`REIWA_ALLOW_INSECURE_COOKIES` is an escape hatch for deployments that deliberately
+run without TLS in front of the cabinet (a trusted internal network, or a sidecar that
+adds TLS out of band). Without it and without `REIWA_COOKIE_SECURE=true`, the session
+middleware refuses to start in production rather than silently issuing a non-secure
+cookie: one misconfigured TLS terminator must not quietly downgrade session security.
+
+`REIWA_ALLOW_DEGRADED` is about Redis, not about the panel. Redis holds sessions, rate
+limits and brute-force detection; in production an unreachable Redis means refusing to
+start, because those protections would otherwise stop working silently. The flag allows
+the boot at exactly that price: sessions, rate limits and brute-force detection do not
+work in that mode. Non-production environments always permit a degraded boot.
+
+TLS is still unavoidable: without HTTPS neither the PWA, nor web push, nor the Mini App
+works — these flags do not make them work, they only let the process start.
+
+## What holds for every screen
+
+- **Appearance comes from branding tokens.** No interface element may carry a
+  hardcoded colour: the operator's theme then will not repaint it. The token list
+  is in [Cabinet branding](/docs/cabinet/branding).
+- **Two locales.** Every visible string exists in Russian and English; the
+  subscriber's choice is stored in the profile and overrides the device language.
+- **Data always comes from the server.** The shell is available offline; fresh
+  subscription data is not.

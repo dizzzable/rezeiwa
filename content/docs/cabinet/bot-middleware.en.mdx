@@ -1,0 +1,286 @@
+---
+title: Bot update handling
+description: The middleware order in the subscriber's bot, what each layer decides, how updates get fresh settings, and what happens to a button the bot no longer knows.
+icon: Workflow
+---
+
+The bot is a separate `reiwa` process (`src/bot/main.ts`). It receives updates by long
+polling (one consumer per token, which is why the Mini App and the panel do not use the
+token) and handles them **one at a time**: whatever one handler waits on, every update
+queued behind it waits on too. That constraint shapes almost every decision below.
+
+## Layer order
+
+| # | Layer | What it does |
+|---|---|---|
+| 1 | `session({ initial })` | grammY session for conversational state |
+| 2 | `createLocaleDetectMiddleware` | detects the language from the device's `language_code`, caches it |
+| 3 | `createConfigFreshnessMiddleware` | brings fresh settings before anything renders |
+| 4 | `createChannelGateMiddleware` | «Channel required» |
+| 5 | pages (`register*Page`) | commands, callbacks, screens |
+| 6 | `bot.catch` | unified error handling |
+
+The order is not arbitrary. Language comes before everything that renders words —
+the channel join prompt included. Config freshness comes before the channel gate
+because the prompt is built from the config. The channel gate comes before every
+page.
+
+## Language detection
+
+Telegram sends the device's **system** `language_code` with every update.
+
+| Situation | What the bot does |
+|---|---|
+| First contact (not cached) | adopts the detected language locally and sends it to the panel (fire-and-forget) |
+| Language already cached | trusts the cache |
+| `/lang` | the only override path: an explicit choice always beats the device language |
+
+The upstream write is skipped for an inline query: `@bot` can be typed in any chat by
+anyone, including people with no account here, and it would be a write to `rezeis` for
+a `telegramId` it has never seen, triggered by a stranger's keystroke.
+
+Supported locales are `ru` and `en`; the default is `ru`. Neither `be`, nor `uk`, nor
+`kk`, nor any other gets its own locale — such a person meets a Russian interface.
+
+## Config freshness
+
+The operator's save reaches the bot two ways: the relay (`/invalidate`, about a
+second) and the bot's own version poll (about twenty seconds). In between, answers were
+built from the copy the bot held.
+
+Now, before any page that renders something, the layer asks whether that copy is
+behind what the cabinet already knows — and if it is, reads the panel once and waits
+for it **within the update's budget**.
+
+| Budget | Value | For what |
+|---|---|---|
+| `TOAST_CONFIG_BUDGET_MS` | 250 ms | words a button's spinner waits on: a toast, an alert, an edit made before the callback is answered |
+| `MESSAGE_CONFIG_BUDGET_MS` | 1000 ms | a message's words: the reply to a command, a notice, a receipt |
+
+What this layer **never** does:
+
+- ask the panel whether something changed: that would make every press as slow as the
+  panel, and a hung panel would hang the bot;
+- wait longer than the budget: updates are handled one at a time, so every millisecond
+  here is one for everyone in the queue;
+- throw into the update;
+- touch updates a page renders no words for: service messages, payments, chat members
+  go on at once.
+
+The platform policy (access mode, channel, rules) is brought up to date the same way,
+without the invalidation's one-second wait. Legal documents only for a press that
+opens the rules screen: that is the one screen that reads them.
+
+The panel is not asked on every press either: the key of latest versions lives in the
+cabinet's Redis, and one reader of it serves a burst of presses.
+
+## «Channel required»
+
+The gate stands in two places, and that is not duplication:
+
+| Where | What it does |
+|---|---|
+| `/start` | runs the check itself, **after** what must come first: link consume, access mode, bootstrap, ad attribution |
+| `createChannelGateMiddleware` | runs the check before any other update in a private chat |
+
+Before the middleware existed, the gate lived in exactly two places — `/start` and the
+«✅ I subscribed» button. Every other handler assumed whoever pressed its button had
+come through `/start`, and nothing made that true: a menu message from before the gate
+was switched on, a quest deep link, a typed `/help` — each reached its page without
+asking Telegram anything.
+
+The owner's decision (14.09.2026): the gate covers every private-chat interaction,
+paying subscribers included.
+
+### What the gate stops
+
+Everything the **user did** in their own private chat:
+
+- a message or an edit the user authored — text, media, sticker, contact, dice, game,
+  poll, venue, location, checklist, story, and `web_app_data` (typed a service message,
+  but produced by pressing a keyboard Web App button);
+- a button pressed on a message in that chat.
+
+Everything else passes **by construction** rather than by a list of exemptions, so what
+Telegram adds later is not gated by accident:
+
+- service messages: `connected_website` (signing in to the browser cabinet through the
+  Telegram widget), `write_access_allowed`, Stars `successful_payment` and
+  `refunded_payment` (money has already moved: stopping one would leave a paid order
+  undelivered or a refund unrecorded), gifts, pins;
+- groups, supergroups, channels, operator topics, business and guest chats;
+- updates with no chat: inline queries and their results, `pre_checkout_query` (ten
+  seconds to answer), shipping queries, poll answers, a button on an inline message;
+- `my_chat_member`, `chat_member`, `chat_join_request`.
+
+Inside the private chat these pass unchecked:
+
+| What | Why |
+|---|---|
+| `/start` | the page runs the gate itself, after the work that has to come first |
+| `check_channel` (and `check_channel:q:<id>`) | it *is* the check, a fresh one |
+| `/lang` and `lang:*` | the language picker opens nothing protected |
+| `/paysupport` | Telegram's Stars terms oblige a bot that takes payments to answer it |
+| `close` | the dismiss button on the operator's own cards |
+
+The quest verify button (`quest_channel:<id>`) is gated, but with a **fresh** check: it
+is pressed right after joining, and a remembered "not subscribed" must not refuse the
+person who just joined.
+
+### What the gate counts as an answer
+
+| Verdict | Consequence |
+|---|---|
+| `off`, `subscribed`, `unverified` | the update goes on |
+| the check cannot run (bot not a channel admin, Telegram unreachable) | let in, and the gate module has already told the operator why |
+| the policy cannot be read, or no panel client | let everything through, with one log line an hour rather than one per update |
+| `not-subscribed` | `next()` is never called |
+
+A stopped button is answered with the `channel.not_subscribed` toast — its spinner has
+to stop either way — and the chat receives the join prompt, unless another door sent it
+within the interval. A refused quest button carries its quest through the prompt.
+
+The prompt is one message built in one place (`channel-join-prompt.ts`), so what a
+person sees cannot depend on which door they came through: the `channel.required` text,
+a «Go to the channel» button (only when the policy resolves a join URL) and
+«✅ I subscribed». One prompt per user per 30 seconds.
+
+## Pages and registration order
+
+The registration order is pinned by `test/bot/callback-routing.test.ts`, and it means
+something:
+
+1. `lang` — the language picker.
+2. `invite` — the invite hub (partner or referral).
+3. `inline-share` — inline mode, the only handler with no chat behind it.
+4. `rules` — the rules screen: callback and command.
+5. `help-callback` and `help` — help by button and by command.
+6. `paysupport` — payment questions.
+7. `payments` — Telegram Stars: `pre_checkout_query` and `successful_payment`.
+8. `menu` — `back_to_menu` and `check_channel`.
+9. `start` — `/start` and `menu:main` / `menu:new`.
+10. `quest-channel` — the channel quest check.
+11. `close` — dismissing the card.
+12. `support` — `/support` opens tickets.
+13. `dynamic-screen` — the operator's screens. Deliberately next-to-last: besides
+    `screen:<shortId>` it answers a callback whose whole data is a screen's shortId, and
+    must see only what the pages above have not claimed. A screen whose shortId is
+    `help` must not take `help` over.
+14. `stale-button` — a button the bot no longer knows. The last callback handler, with
+    none after it.
+15. `unknown-input` — the last text handler.
+
+<Callout type="warn">
+Between 13 and 14 there is a subtlety that has already caused a defect: an operator
+screen whose shortId matches a built-in name (`help`, `rules`, `invite`) is handed to
+the built-in handler. The order and this rule are held by the routing test, not by
+memory.
+</Callout>
+
+## A button the bot no longer knows
+
+An old message keeps the buttons it was sent with. When the operator removes a button,
+deletes a screen or changes what a button sends, the old message still carries the old
+callback data — and a press used to reach no handler at all: nothing answered the
+callback query, the button spun until Telegram gave up, and the person saw silence.
+
+The owner's decision (24.09.2026): such a press shows the **current menu**, not an
+error — the «Menu updated» toast (`menu.updated`, editable in the panel) and the main
+menu in place of that message (or sent anew when Telegram refuses to edit).
+
+What it does not do:
+
+- retarget an old button to where the operator moved it — the data is gone, and so is
+  what it meant;
+- rewrite other messages: only the one pressed — a bot may send about thirty messages a
+  second, and old menus in thousands of chats are not worth them;
+- open a way past a gate: the middleware stands before every page, so a press it
+  stopped never gets here.
+
+## Unrecognised input
+
+Anything typed that no handler above claimed — a question, a forwarded message,
+`/menu` — used to reach nothing: the bot was silent, which reads as a broken bot. A
+dedicated page answers once with the operator's text (`menu.unknown_action`, editable in
+«Texts») and one button back to the menu.
+
+It is registered last and answers only in a private chat: a group's chatter is not the
+bot's business.
+
+## Errors
+
+The single `bot.catch` branches on the error's nature rather than treating everything
+as a crash:
+
+| Error | What the bot does |
+|---|---|
+| `GrammyError` 403 | the user blocked the bot or the chat is gone — swallowed quietly, this is not a bug |
+| `DomainError` with `userFacing` | an expected business outcome: a friendly message and a support button, without paging the on-call |
+| everything else | log, report to the on-call, apologise to the person in generic words with a support button |
+
+Delivery to the person is best-effort: a failure to notify never re-enters the handler.
+
+## Staying in step with Telegram
+
+What Telegram holds of the operator — the name, the descriptions, the `/` command list,
+the menu button — is kept in step with the config. Five parts
+(`SETTINGS_PARTS = ['commands', 'name', 'description', 'shortDescription', 'menuButton']`)
+are compared by fingerprint, and only a changed one is pushed.
+
+| Rule | Why |
+|---|---|
+| one push at a time | updates go one at a time, and the Bot API answers `429` |
+| a held part does not hold the others | a rename Telegram put off holds the name and nothing else |
+| `force` on save and on boot | re-reads the profile and the menu button: the operator may put back a name changed by hand in @BotFather |
+| read first, write second | no extra calls |
+
+Command descriptions come from the dictionaries (`commands.<command>.description`) and
+are edited in the panel under «Bot texts». `setMyCommands` takes plain text, no
+entities, so every `:slug:` and `{{KEY}}` becomes its glyph at this step; sent raw, the
+list would read `:fire:`.
+
+## Process timers
+
+| Timer | Interval | Why |
+|---|---|---|
+| config warm-up | 4 minutes | keeps the cache hot so the next press does not pay for a panel round trip |
+| channel quest recheck | 10 minutes | `rezeis` owns quest state but has no Telegram token |
+| settings version poll | about 20 seconds | the fallback when the invalidation relay is lost |
+
+The quest recheck exists because the panel cannot ask Telegram: it serves state, and
+membership is checked only by the process holding the token. A person who left the
+channel loses the ability to claim until they subscribe again.
+
+## The internal HTTP listener
+
+The bot listens on a narrow set of endpoints on `BOT_INVALIDATE_PORT` (5100 by
+default). The panel does **not** call it: it delivers signed webhooks to the cabinet's
+public `/api/v1/webhooks/rezeis`, and `reiwa-api` relays each action over the compose
+network.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /invalidate` | force-refreshes the bot config cache |
+| `POST /invalidate-policy` | drops the platform-policy and legal-documents caches |
+| `POST /notify` | delivers a per-user Telegram message |
+| `POST /notify-broadcast` | delivers a message to a chat or topic |
+| `POST /notify-broadcast-document` | the same with a document and a caption |
+| `POST /notify-dev`, `/notify-dev-document`, `/notify-backup-document` | service deliveries to the operator |
+
+Authentication is HMAC (`x-request-timestamp` + `x-request-signature` over
+`METHOD\nPATH\nTIMESTAMP\nsha256(body)`, keyed with `REZEIS_INTERNAL_SHARED_SECRET`).
+The secret never travels on the wire, and a stale timestamp is rejected.
+
+<Callout type="warn">
+The legacy `X-Auth-Token` path is still accepted, but nothing sends it any more, and its
+comparison is not constant-time. The port is not published in any topology and should
+not be: it is a listener that reads a request body before checking authorisation. With
+`REZEIS_INTERNAL_SHARED_SECRET` unset (dev, smoke) the listener does not start at all.
+</Callout>
+
+## Shutdown
+
+Docker sends `SIGTERM` and `SIGKILL` ten seconds later, so the bot service sets
+`stop_grace_period: 60s`. The shutdown handler is registered once and guarded against
+re-entry: Docker may send `SIGTERM` to a restart as well. Sends that did not make it are
+reported and abandoned rather than awaited into the `SIGKILL`.

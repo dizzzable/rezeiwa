@@ -1,0 +1,42 @@
+---
+title: "Bot map and menu"
+description: "Why does a bot button open the wrong destination?"
+moduleGroup: communication
+---
+
+**Rezeis** `/bot-map` → find a screen in the list and trace its button on the diagram. The **Reiwa** bot receives configuration from the panel. A label alone does not determine the action.
+
+![Rezeis: Trace the menu connection to the button action. Labels and service details are illustrative.](/showcase/en-flow.png)
+
+*Demo · Rezeis — Trace the menu connection to the button action. Labels and service details are illustrative.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Node type** | screen, reply keyboard, notification or Mini App destination. |
+| **State** | a draft is not published and a disabled node is not active. |
+
+## Steps
+
+1. Locate the source screen by name in the list. Switch to the diagram and trace the connection from the main menu.
+2. In the inspector compare language, label, action and target. Save and verify the screen state.
+3. Request a new menu via `/start`. Press the button and test the return path if present.
+
+## Example
+
+A Plans button renamed Support still opens plans until its target changes. Fix the action, not the translation.
+
+## Verify the result
+
+Save the correct language and start from `/start` in a new message. For a wrong destination check the target and node status. [Bot map](/docs/bot/bot-map).
+
+<Callout type="warn" title="Common mistake">
+Do not rely on old chat messages: their keyboards may predate the change.
+</Callout>
+
+## Related guides
+
+- [Telegram Mini App and linking](/docs/modules/how-to/mini-app)
+- [Notifications and push](/docs/modules/how-to/notifications)
+- [Bot and messages](/docs/modules/communication) · [All modules](/docs/modules)

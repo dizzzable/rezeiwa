@@ -1,0 +1,57 @@
+---
+title: Updating
+description: How to update the panel and the cabinet, and what to do when the version does not come up.
+icon: RefreshCw
+---
+
+## Order
+
+Read the [Rezeis](https://github.com/dizzzable/rezeis/releases) and [Reiwa](https://github.com/dizzzable/reiwa/releases) release notes. Check for new variables and pinned image tags: `pull` fetches the configured tag. Create a full panel backup and store it off the VPS.
+
+## Update Rezeis first
+
+For [Rezeis v0.9.7.86](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.86) and [Reiwa v0.9.7.68](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.68), update **the panel and worker** before the cabinet. Back up PostgreSQL: migration `20261213010000_user_avatars` adds profile photo storage. The panel stores 512 and 96 pixel WebP versions, which count towards database and backup size.
+
+On the panel host use the application directory, not the proxy directory. The container applies migrations on startup.
+
+```bash
+cd /opt/rezeis && docker compose pull && docker compose up -d
+docker compose ps
+docker compose logs --tail=100 rezeis rezeis-worker
+```
+
+Confirm that the migration applied, the panel opens and both `rezeis` and `rezeis-worker` are running without restarts. Only then proceed to Reiwa.
+
+<Callout type="warn">
+Stop if you see `P3009`. Do not edit migrations or blindly switch to an older image: it may be incompatible with the new schema. Consult the recovery instructions in the [Rezeis README](https://github.com/dizzzable/rezeis#readme).
+</Callout>
+
+## Then update Reiwa
+
+Wait for the panel to be ready and check sign-in. On the cabinet host:
+
+```bash
+cd /opt/reiwa && docker compose pull && docker compose up -d
+docker compose ps
+docker compose logs --tail=60 reiwa reiwa-bot
+```
+
+Even on one VPS these are separate directories. These commands do not update the reverse proxy.
+
+## When the version does not come up
+
+| Symptom | What to check |
+|---|---|
+| The container dies on start | migrations, mandatory environment variables |
+| The panel is up, the cabinet is empty | cabinet API token, HMAC secret |
+| No connection to Remnawave | address and token, Remnawave panel reachability |
+| The bot is silent | bot token, menu configuration, cache |
+
+## Verification after an update
+
+Check photo permissions in **WEB Reiwa → Navigation**, then open [Profile](/docs/modules/how-to/profile) in the cabinet. On a phone, open the [Mini App](/docs/cabinet/mini-app) in full screen: Telegram controls should not cover the header. You do not need to reset existing branding.
+
+- panel and cabinet login;
+- nodes and squads are visible;
+- a test purchase through a test gateway;
+- sending a test notification.

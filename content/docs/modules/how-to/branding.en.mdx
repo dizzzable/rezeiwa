@@ -1,0 +1,67 @@
+---
+title: "WEB Reiwa and branding"
+description: "How do I change branding without losing a menu item?"
+moduleGroup: cabinet
+---
+
+**Rezeis** `/web-reiwa` → configure branding, the subscription card and navigation. In **Reiwa** `/dashboard` compare the header, card and menu on desktop and mobile. This does not style the operator panel.
+
+![Rezeis: Reiwa is selected in the standard group. The tick marks the editor selection, not a saved change.](/modules/en-branding.webp)
+
+*Demo · Rezeis — Reiwa is selected in the standard group. The tick marks the editor selection, not a saved change.*
+
+A new cabinet with no saved branding starts with **Reiwa · Default** and dynamic navigation. Upgrading does not replace existing branding. Choose Reiwa in **WEB Reiwa → Brand → Theme presets**, review the preview and only save after comparing. Check navigation mode and whether users can change the colour mode separately.
+
+## Profile pictures
+
+In **WEB Reiwa → Navigation → Profile pictures**, choose where profile images can come from. Save the settings and check the [subscriber profile](/docs/modules/how-to/profile).
+
+![Rezeis: four profile picture switches with photos, Telegram and uploads enabled](/modules/en-avatars.webp)
+
+*Demo · Rezeis — both sources are allowed. Alex’s upload takes priority over Telegram. With neither photo present, initials appear.*
+
+| Switch | Result |
+|---|---|
+| Show profile photos | The main switch. Turning it off disables both sources. Photos are hidden, not deleted. |
+| Use photos from the Telegram Mini App | Uses the linked account’s available photo after a Mini App launch. Telegram may not provide one. |
+| Allow photo uploads | Shows a camera in Profile. Turning uploads off does not delete a previously saved photo. |
+| Show the logo instead of initials | When no photo is available, use the project logo. Without a logo, initials remain. |
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Brand** | service name and mark. The installed app can have its own icon. |
+| **Navigation** | menu order and visibility. It does not replace permission or eligibility rules. |
+
+## Steps
+
+1. Open Configuration → WEB Reiwa → Brand. Compare the current name, logo and live preview.
+2. Move the desired item up under navigation. Check visibility at a narrow width and save.
+3. Reopen Reiwa on desktop and phone. Check the sidebar and bottom navigation, especially long translations.
+
+![Reiwa: Light mode: navigation on the left, a Standard subscription and two devices on the right.](/showcase/en-cabinet-desktop-light.png)
+
+*Demo · Reiwa — Light mode: navigation on the left, a Standard subscription and two devices on the right.*
+
+![Reiwa: The same account on a phone in dark mode. Dynamic navigation appears at the bottom.](/showcase/en-cabinet-mobile.png)
+
+*Demo · Reiwa — The same account on a phone in dark mode. Dynamic navigation appears at the bottom.*
+
+## Example
+
+Surface Support in the bottom menu. Verify that it opens tickets, not the FAQ.
+
+## Verify the result
+
+Save and reopen the cabinet. For missing menu items, check visibility and account eligibility. [Branding sections](/docs/cabinet/branding).
+
+<Callout type="warn" title="Common mistake">
+Hiding a button does not revoke access. Use the feature's eligibility controls instead.
+</Callout>
+
+## Related guides
+
+- [Panel settings](/docs/modules/how-to/appearance)
+- [PWA on the home screen](/docs/modules/how-to/pwa)
+- [Cabinet and connection](/docs/modules/cabinet) · [All modules](/docs/modules)

@@ -1,0 +1,128 @@
+---
+title: "All gateways"
+description: "The full list of 18 payment gateways: currency, default status, and what each needs to connect."
+icon: "CreditCard"
+---
+
+The list and its order come from `PAYMENT_GATEWAY_DEFAULTS` — that is the row a panel
+starts from when it seeds gateways. Logos are the vendor marks shipped in the panel repository.
+
+## Enabled by default
+
+<div class="gateway-grid">
+  <div class="gateway on">
+    <img src="/gateways/telegram-stars.png" alt="" />
+    <div>
+      <b>Telegram Stars</b>
+      <span>XTR · inside Telegram only</span>
+    </div>
+  </div>
+  <div class="gateway on">
+    <img src="/gateways/yookassa.png" alt="" />
+    <div>
+      <b>YooKassa</b>
+      <span>USD · webhook has no signature, IP only</span>
+    </div>
+  </div>
+</div>
+
+## Added by the operator
+
+<div class="gateway-grid">
+  <div class="gateway">
+    <img src="/gateways/platega.png" alt="" />
+    <div><b>Platega</b><span>USD · card is method 11, not 1</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/mulenpay.png" alt="" />
+    <div><b>MulenPay</b><span>RUB · needs apiKey + shopId + secretKey</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/heleket.png" alt="" />
+    <div><b>Heleket</b><span>USDT</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/cryptomus.png" alt="" />
+    <div><b>Cryptomus</b><span>USDT</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/cryptopay.png" alt="" />
+    <div><b>CryptoPay</b><span>USDT</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/antilopay.png" alt="" />
+    <div><b>Antilopay</b><span>RUB · asynchronous refund</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/overpay.png" alt="" />
+    <div><b>Overpay</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/paypalych.png" alt="" />
+    <div><b>Paypalych</b><span>RUB · signature does not cover the amount</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/riopay.png" alt="" />
+    <div><b>RioPay</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/valutix.png" alt="" />
+    <div><b>Valutix</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/cashera.png" alt="" />
+    <div><b>Cashera</b><span>RUB · refund by request only</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/wata.png" alt="" />
+    <div><b>WATA</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/aurapay.png" alt="" />
+    <div><b>AuraPay</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/rollypay.png" alt="" />
+    <div><b>RollyPay</b><span>RUB</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/severpay.png" alt="" />
+    <div><b>SeverPay</b><span>USD</span></div>
+  </div>
+  <div class="gateway">
+    <img src="/gateways/lava.png" alt="" />
+    <div><b>Lava</b><span>RUB · X-Api-Key and IP at once</span></div>
+  </div>
+</div>
+
+## What connecting requires
+
+Every gateway needs its own credentials from the provider — the provider issues them when
+you register a merchant account. The panel cannot obtain them for you.
+
+| Gateway | What you need |
+|---|---|
+| Telegram Stars | the bot token only: the gateway works through the Bot API |
+| YooKassa | `shopId`, `secretKey` |
+| Platega | merchant key, `merchantId`, payment method |
+| MulenPay | `apiKey`, `shopId`, `secretKey` — all three |
+| Heleket, Cryptomus, CryptoPay | `merchantId`/UUID and the API key |
+| Antilopay, Overpay, Paypalych, RioPay, Valutix, WATA, AuraPay, RollyPay, SeverPay, Lava, Cashera | merchant key and signing secret (field names differ per provider) |
+
+<Callout type="info">
+The exact field names appear in the gateway card in the panel. Do not guess them: enable the
+gateway, open its card, and read what the form asks for.
+</Callout>
+
+## How to verify a new gateway
+
+1. Enable the gateway in the panel and fill in the credentials.
+2. Check the currency: it must match the plan currency.
+3. Open the cabinet and try to buy the cheapest plan.
+4. Look at the webhook log: the event must arrive and be accepted.
+5. Confirm the subscription was granted.
+
+<Callout type="warn">
+Live gateways are verified by the owner with real credentials only. In a test environment the
+logic is confirmed, but the providers' responses are not.
+</Callout>

@@ -1,0 +1,42 @@
+---
+title: "Platform"
+description: "Which settings affect the entire service?"
+moduleGroup: system
+---
+
+**Rezeis** `/settings` controls service policies. Registration restrictions affect new users in **Reiwa** and the bot. This is not the subscriber profile.
+
+![Rezeis: Access is open and the currency is RUB. These are service settings, not staff preferences.](/modules/en-settings.webp)
+
+*Demo · Rezeis — Access is open and the currency is RUB. These are service settings, not staff preferences.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Access mode** | entry and registration conditions. It does not set plan prices or duration. |
+| **Currency and time zone** | defaults for monetary calculations and displayed times. Some rules use UTC. |
+
+## Steps
+
+1. Open Configuration → Platform. Record the current mode, currency and mandatory conditions.
+2. Change one condition at a time in a test environment. Save the platform settings block.
+3. Compare a fresh Reiwa visit with launching the bot. Test a returning customer separately from a new visitor.
+
+## Example
+
+For a required channel, compare entry before and after joining. Passing the check allows progress; it does not issue VPN access.
+
+## Verify the result
+
+Compare returning user sign-in with new registration. For channel prompts review [access conditions](/docs/cabinet/bot-middleware).
+
+<Callout type="warn" title="Common mistake">
+Changing default currency does not create missing prices. Check plan terms and available gateways separately.
+</Callout>
+
+## Related guides
+
+- [Sign-in and registration](/docs/modules/how-to/registration)
+- [Legal documents](/docs/modules/how-to/legal)
+- [System and access](/docs/modules/system) · [All modules](/docs/modules)

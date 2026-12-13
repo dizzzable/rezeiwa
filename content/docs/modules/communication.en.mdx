@@ -1,0 +1,61 @@
+---
+title: Bot and messages
+description: Find the controls for buttons, templates, delivery channels and common questions.
+icon: MessagesSquare
+---
+
+## Bot map and menu
+
+**Rezeis** `/bot-map` → find a screen in the list and trace its button on the diagram. The **Reiwa** bot receives configuration from the panel. A label alone does not determine the action.
+
+**Check.** Save the correct language and start from `/start` in a new message. For a wrong destination check the target and node status. [Bot map](/docs/bot/bot-map).
+
+[Walkthrough: Why does a bot button open the wrong destination?](/docs/modules/how-to/bot-map)
+
+## Broadcast
+
+**Rezeis** `/broadcast` → choose audience, text, locale and channels. In **Reiwa** `/settings/notifications/feed` shows a feed entry. Telegram, email and browser delivery are separate.
+
+**Check.** Review the preview and audience size first. Do not add channel counts: one person can receive multiple deliveries. [Broadcast metrics](/docs/panel/broadcasts).
+
+[Walkthrough: How do I preview an audience without sending to everyone?](/docs/modules/how-to/broadcast)
+
+## Emoji packs
+
+**Rezeis** `/emoji-packs` → select a set for Telegram messages. Check the message itself in the **Reiwa** bot. Packs do not change cabinet navigation icons.
+
+**Check.** For text without the expected emoji, check pack availability and custom emoji support in the selected channel.
+
+[Walkthrough: How do I add an emoji set to bot messages?](/docs/modules/how-to/emoji)
+
+## Notifications and push
+
+**Rezeis** `/notifications` → choose the event, template and channel. In **Reiwa** `/settings/notifications` offers the feed at `/settings/notifications/feed` and preferences at `/settings/notifications/settings`.
+
+**Check.** Feed entry but no push? Check the category, browser permission and subscription on this device. [Web push](/docs/cabinet/push).
+
+[Walkthrough: Why is a message in the feed but missing from the phone?](/docs/modules/how-to/notifications)
+
+## Notification centre
+
+**Rezeis** `/notifications/inbox` is the operator inbox for received alerts. Delivery settings live at `/notifications`. **Reiwa** has a separate customer feed.
+
+**Check.** If staff cannot find an alert, verify recipient and system event preferences. An operator alert does not prove customer delivery.
+
+[Walkthrough: Where can staff find previously received alerts?](/docs/modules/how-to/inbox)
+
+## Legal documents
+
+**Rezeis** `/legal-documents` → review content and translations. **Reiwa** `/legal` allows reading before sign-in, including links from the bot.
+
+**Check.** Open the link while signed out and check the document in each language. Legal text is separate from the menu button label.
+
+[Walkthrough: How do I show registration terms in two languages?](/docs/modules/how-to/legal)
+
+## FAQ
+
+**Rezeis** `/faq` → prepare a question and answer. In **Reiwa** `/settings/faq` users read help without creating a ticket.
+
+**Check.** Find the question in the customer language and test links. If the answer does not solve it, use [support](/docs/modules/operations).
+
+[Walkthrough: How do I publish an answer to a recurring question?](/docs/modules/how-to/faq)

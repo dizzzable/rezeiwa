@@ -1,0 +1,42 @@
+---
+title: "Sign-in and registration"
+description: "How do I verify invitation-based registration?"
+moduleGroup: cabinet
+---
+
+**Rezeis** `/settings` controls access. **Reiwa** `/` chooses between sign-in and dashboard. `/welcome` leads to `/sign-in`, new customers use `/register`. An introduction at `/onboarding` may follow.
+
+![Reiwa: New account form with username alex_demo, password field and required demo terms.](/modules/en-cabinet-register.webp)
+
+*Demo · Reiwa — New account form with username alex_demo, password field and required demo terms.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Access mode** | controls who can register. |
+| **Required rules and channel** | additional conditions that can prevent further progress. |
+
+## Steps
+
+1. Open Configuration → Platform. Note the current mode and requirements before changes.
+2. In a test installation compare direct entry with invitation entry. Use a separate clean browser profile for each.
+3. Complete an eligible registration in Reiwa. Check the panel record and sign back in.
+
+## Example
+
+In invite-only mode, a direct visitor does not follow the same path as an invitee. Test returning customer sign-in separately.
+
+## Verify the result
+
+If existing users can sign in but new users cannot register, check registration mode and invitation requirements. Recover an existing account instead of creating a duplicate.
+
+<Callout type="warn" title="Common mistake">
+An existing signed-in session skips new registration and cannot verify this flow.
+</Callout>
+
+## Related guides
+
+- [Platform](/docs/modules/how-to/platform)
+- [External auth](/docs/modules/how-to/external-auth)
+- [Cabinet and connection](/docs/modules/cabinet) · [All modules](/docs/modules)

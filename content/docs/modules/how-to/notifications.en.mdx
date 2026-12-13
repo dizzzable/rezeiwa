@@ -1,0 +1,46 @@
+---
+title: "Notifications and push"
+description: "Why is a message in the feed but missing from the phone?"
+moduleGroup: communication
+---
+
+**Rezeis** `/notifications` → choose the event, template and channel. In **Reiwa** `/settings/notifications` offers the feed at `/settings/notifications/feed` and preferences at `/settings/notifications/settings`.
+
+![Rezeis: Automatic connection help has its own toggle and delay in hours.](/modules/en-notifications.webp)
+
+*Demo · Rezeis — Automatic connection help has its own toggle and delay in hours.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Event and template** | when the panel creates a message and what it says. |
+| **Channel and permission** | service settings, account preferences and browser permission all matter. |
+
+## Steps
+
+1. In Configuration → Notifications find the event and check activation, template language and delivery.
+2. In Reiwa open Profile → Notifications. First locate the feed item, then check category preferences.
+3. Check push permission and subscription on that phone. Use a test event rather than a bulk message.
+
+![Reiwa: Another event: Standard expires in three days. A feed item is not proof of push delivery.](/modules/en-cabinet-inbox.webp)
+
+*Demo · Reiwa — Another event: Standard expires in three days. A feed item is not proof of push delivery.*
+
+## Example
+
+A desktop alert arrives while the phone remains silent. Browser subscriptions differ even for the same account.
+
+## Verify the result
+
+Feed entry but no push? Check the category, browser permission and subscription on this device. [Web push](/docs/cabinet/push).
+
+<Callout type="warn" title="Common mistake">
+Do not rewrite the template to fix delivery. If the feed item itself is absent, check event and recipient first.
+</Callout>
+
+## Related guides
+
+- [Notification centre](/docs/modules/how-to/inbox)
+- [Broadcast](/docs/modules/how-to/broadcast)
+- [Bot and messages](/docs/modules/communication) · [All modules](/docs/modules)

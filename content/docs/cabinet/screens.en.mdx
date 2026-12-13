@@ -1,0 +1,150 @@
+---
+title: Cabinet screens
+description: Every route of the subscriber cabinet — what each screen shows, which states it has and where it leads.
+icon: LayoutGrid
+---
+
+The cabinet's routes are declared in one place — `web/src/App.tsx`. Below they are
+grouped by purpose rather than by declaration order: the order in the file follows
+which shell wraps the screen.
+
+To locate a setting in Rezeis, search for the screen path in the [module directory](/docs/modules).
+
+## Public screens
+
+These open without a session — from a link, an e-mail, or the bot.
+
+| Route | Screen | What it does |
+|---|---|---|
+| `/` | `WebHomePage` | decides where to go: `/sign-in` or `/dashboard` |
+| `/tma` | `TmaBootstrapPage` | exchanges `initData` for a session cookie |
+| `/bootstrap` | `ContextRouter` | picks an entry by the presence of `initData` |
+| `/sign-in` | `SignInPage` | login with a password, external providers, bot sign-in |
+| `/register` | `RegisterPage` | registration; reads `ref` and UTM tags from the address |
+| `/recover` | `RecoverPage` | access recovery |
+| `/recover/subscription` | `RecoverSubscriptionPage` | recovery by subscription link |
+| `/reset-password` | `ResetPasswordPage` | single-use password reset link: the link itself is the credential |
+| `/change-password` | `ChangePasswordPage` | password change |
+| `/claim` | `ClaimPage` | binding the account to Telegram |
+| `/finish-setup` | `FinishSetupPage` | finishing setup after external sign-in |
+| `/payment-return` | `PaymentReturn` | return from a gateway after payment |
+| `/payment-return/telegram` | `PaymentReturnTelegram` | return from the browser into the Mini App |
+| `/onboarding` | `OnboardingPage` | introducing the cabinet |
+| `/legal` | `LegalPage` | the operator's legal documents |
+| `/support/guest` | `GuestSupportPage` | anonymous support without signing in |
+| `/tariffs` | `PublicTariffsPage` | the plan catalogue for a guest |
+| `/connect/open` | `ConnectOpenPage` | "add to app" from a Mini App link |
+| `/auth/open` | `AuthOpenPage` | "open in browser" with a one-time key |
+
+<Callout type="info">
+`/payment-return/telegram` is public on purpose: it opens in whatever browser the
+payment ran in, and that browser has none of the Mini App's cookies. Its job is to
+send the person back to Telegram.
+</Callout>
+
+## Subscription screens
+
+| Route | Screen | What it shows |
+|---|---|---|
+| `/dashboard` | `DashboardPage` | home: the subscription card, quick actions, devices |
+| `/subscription` | `SubscriptionPage` | subscription details |
+| `/subscription/devices` | `DevicesPage` | connected devices and their limit |
+| `/subscription/connect` | `ConnectRoute` | connecting: the guided walk or the instructions page |
+| `/plans` | `PlansPage` | plans available to buy |
+| `/purchase` | `PurchasePage` | buying: plan → term → gateway → review → payment |
+| `/renew` | `RenewalPage` | renewal |
+| `/upgrade` | `UpgradePage` | plan change |
+| `/addons` | `AddOnsPage` | subscription add-ons |
+
+### The two shapes of the connect screen
+
+`/subscription/connect` is one route for two screens, because every door into
+connecting (the card's button, the "Could not connect?" banner, the pop-up, a deep
+link) already leads here, and a second route would be a fifth copy of that decision.
+
+| Which opens | When | Why |
+|---|---|---|
+| The walk (`ConnectWizard`) | the panel says `interactive` **and** the catalogue is readable | the walk is built from the operator's device and app catalogue |
+| The page (`ConnectPage`) | otherwise, or with `?view=page` | the page hands over the link with no catalogue at all |
+
+## Growth screens
+
+| Route | Screen | What it shows |
+|---|---|---|
+| `/referrals` | `ReferralsPage` | invites, points, invited users |
+| `/referrals/exchange` | `PointsExchangePage` | points exchange |
+| `/partner` | `PartnerPage` | the partner program: balance, earnings, withdrawal |
+| `/promo` | `PromoPage` | promocode activation and history |
+| `/wheel` | `WheelPage` | the wheel of fortune |
+| `/events` | `EventsPage` | contests and draws |
+| `/activity` | `ActivityPage` | operations and notifications history |
+
+## Settings
+
+The menu now calls this section **Profile**. The URL is unchanged. It contains Account, Finances, App and Help. Select the avatar above your name to [change your photo](/docs/modules/how-to/profile).
+
+`/settings` is a hub rather than a single screen: its rows lead to nested pages or
+open a sheet.
+
+| Route | Screen |
+|---|---|
+| `/settings` | `SettingsPage` — profile, language, sign-out |
+| `/settings/privacy` | `PrivacyPage` |
+| `/settings/notifications` | `NotificationsSettingsPage` — push and switches |
+| `/settings/notifications/feed` | `NotificationsFeedPage` — the notification feed |
+| `/settings/notifications/settings` | `NotificationsPrefsPage` — which notifications arrive |
+| `/settings/transactions` | `TransactionsPage` |
+| `/settings/payment-methods` | `PaymentMethodsPage` — saved payment methods |
+| `/settings/add-ons` | `MyAddOnsPage` |
+| `/settings/faq` | `FaqPage` |
+| `/settings/promocodes` | `PromocodesSettingsPage` |
+
+## Support
+
+| Route | Screen | Note |
+|---|---|---|
+| `/support` | `SupportPage` | tickets; the AI assistant answers inside tickets |
+| `/support/ai` | → `/support` | no separate AI chat since 16.10.2026; the old link lands on tickets |
+
+## Service routes
+
+| Route | Leads to | Why |
+|---|---|---|
+| `/open-in-browser` | `OpenInBrowserPage` | the bot's «Cabinet» button: move out of the Mini App into the phone's browser |
+| `/welcome` | → `/sign-in` | the former landing page address |
+| `/subscribe` | → `/plans` | the address «Bot map» used to point buttons at |
+| `*` | `WebHomePage` | an unknown path shows the home screen |
+
+<Callout type="warn">
+The catch-all route deliberately carries `key="catch-all"`. Without the key React
+keeps the `/` route's instance across a navigation, and the page — which decides
+once per mount — sat on its splash: a bot sign-in link to a path with no route went
+`/` → sign-in → here and never moved again.
+</Callout>
+
+## Navigation
+
+The bottom navigation is not a constant. The operator sets its destinations and
+order in «WEB Reiwa» → the «Navigation» tab; the subscriber sees at most five.
+
+| Destination | Address | State |
+|---|---|---|
+| `subscriptions` | `/dashboard` | always visible |
+| `settings` | `/settings` | always visible |
+| `plans` | `/plans` | per the operator's setting |
+| `referrals` | `/referrals` or `/partner` | one slot; the address depends on partner status |
+| `devices` | `/subscription/devices` | per the operator's setting |
+| `activity` | `/activity` | per the operator's setting |
+| `promo` | `/promo` | per the operator's setting |
+| `support` | `/support` | per the operator's setting; carries the unread-replies count |
+| `faq` | `/settings/faq` | per the operator's setting |
+
+Hidden destinations do not disappear: their routes stay reachable but light up a
+different tab — the buy funnel folds into «Subscriptions», everything else into
+«Profile». Otherwise two tabs would glow on one screen at once.
+
+<Callout type="info">
+The «Referrals» slot is polymorphic: an active partner gets `/partner`, everyone
+else gets `/referrals`. The other address is then always orphaned, so it folds into
+«Profile» rather than vanishing from the active-tab logic.
+</Callout>

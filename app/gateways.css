@@ -1,0 +1,49 @@
+/* Сетка логотипов платёжных шлюзов на странице «Все шлюзы». */
+
+.gateway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.gateway {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+}
+
+/* Включённый по умолчанию шлюз подсвечивается рамкой, а не цветом текста. */
+.gateway.on {
+  border-color: var(--vp-c-brand-1);
+}
+
+.gateway img {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  object-fit: contain;
+}
+
+.gateway div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gateway b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.gateway span {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--vp-c-text-2);
+}

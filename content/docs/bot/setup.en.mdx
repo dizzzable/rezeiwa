@@ -1,0 +1,29 @@
+---
+title: First bot launch
+description: From BotFather registration to testing the menu and opening the cabinet on a phone.
+icon: Send
+---
+
+## Prepare the bot
+
+1. Open **@BotFather** in Telegram. For a new bot send `/newbot` and choose a name and username. For an existing bot use its current details.
+2. On the Reiwa host edit `/opt/reiwa/.env`. Set `BOT_TOKEN` and put the username without `@` in `BOT_USERNAME`. The bot token does not replace the panel-issued `REZEIS_TOKEN`.
+3. Check `REIWA_DOMAIN` and confirm the cabinet opens over HTTPS. If you edited the file, apply the changes:
+
+```bash
+cd /opt/reiwa && docker compose up -d
+docker compose ps
+docker compose logs --tail=60 reiwa-bot
+```
+
+The bot and web cabinet run in separate containers. An accessible website alone does not confirm the bot works.
+
+## Test as a subscriber
+
+Send `/start` in a private chat with the bot. Complete any access checks. Then try `/help` and `/lang`. If the menu includes a cabinet button, open it on a phone and verify the account in the [Mini App](/docs/cabinet/mini-app).
+
+## If a button fails
+
+- No response even to `/start`: check `reiwa-bot`, the token and whether another instance is running with that token.
+- The menu opens but a button leads to the wrong screen: find it in the Rezeis [bot map](/docs/bot/bot-map) and check its action and target.
+- Only the cabinet fails to open: verify the Reiwa domain and certificate. If the cabinet opens without data, [check the panel connection](/docs/guide/troubleshooting).

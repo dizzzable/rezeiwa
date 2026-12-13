@@ -1,0 +1,69 @@
+---
+title: Bot map
+description: Four node kinds, the links between them, and why the map is the single source of truth about the bot.
+icon: Map
+---
+
+<BotMapPreview lang="en" />
+
+This diagram shows a sample scenario. Select **Zoom in** and find the main menu
+marked `/start`. Notifications and Mini App screens are on the right. Follow the
+coloured lines to see where the buttons lead.
+
+## List and diagram
+
+Use **List** to search for a screen or **Diagram** to trace its connections.
+Both views use the same data from `GET /admin/bot-map`. Switching views keeps
+your search and selected node.
+
+## Node kinds
+
+| Kind | What it is | Typical fields |
+|---|---|---|
+| `graph-screen` | A bot scenario screen | `shortId`, `isRoot`, `textRu`, `textEn`, `buttonCount`, media and its kind |
+| `reply-keyboard` | A reply keyboard | buttons: label, visibility, action type, target |
+| `notification` | A notification template | category, locales, buttons |
+| `mini-app-terminal` | A Mini App terminal screen | route and landing page |
+
+Every node carries a `status`: `DRAFT`, `PUBLISHED`, `ACTIVE` or `DISABLED`.
+
+## Media on a screen
+
+`mediaKind` tells how the bot sends the screen:
+
+- `photo` — `sendPhoto`;
+- `video` — `sendVideo`;
+- `animation` — `sendAnimation` (GIF);
+- `document` — rendered as text.
+
+`bannerUrl` is filled for photos and GIFs only: only those can go into the inspector's
+banner field. For video it is `null` — that is not an error.
+
+<Callout type="info">
+The map is a denormalised admin-only view. The payload the cabinet receives (`bot-config`)
+does not change because something appears on the map.
+</Callout>
+
+## Links
+
+Map edges are transitions: a screen button leads to another screen, a keyboard shows its
+buttons, a notification targets the Mini App. Mini App terminals come from a separate
+catalogue and are attached as nodes so that a route is visible end to end.
+
+## How to read the map
+
+1. Find the root screen (`isRoot`).
+2. Walk the buttons: each leads to a screen or an external link.
+3. Check nodes in `DRAFT` — they are not published yet.
+4. Check `DISABLED` — they exist but are switched off.
+
+<Callout type="warn">
+A button whose action does not exist in the menu leads nowhere. Verify the button's target
+on the map, not just its label.
+</Callout>
+
+## System buttons
+
+**Renew is off by default in the bot.** To offer it, select the system button on the map, enable visibility, check its label, colour and icon, then save. Reopen the bot menu with a subscribed account. Confirm that the button opens term selection without completing payment. This switch does not disable renewal in the cabinet.
+
+Choosing `DEFAULT` for colour keeps the original style. Without a visibility override, the button uses its own default.

@@ -1,0 +1,13 @@
+---
+title: Module directory
+description: Search by name, screen path or task. Find where to configure a feature in Rezeis and how to verify the result in Reiwa.
+icon: Blocks
+---
+
+<ModuleFinder />
+
+## How the apps work together
+
+**Rezeis** stores settings and processes operations. **Reiwa** reads panel data through a server API for the cabinet and Telegram bot. For example, Reiwa shows renewal terms, Rezeis processes payment and extension, and the cabinet displays the new expiry. A checkout success page alone does not prove the expiry changed.
+
+Paths refer to the named application's domain. **Rezeis** `/settings` opens platform settings; **Reiwa** `/settings` opens the subscriber profile. A `#` identifies a panel tab. If an item is missing, check operator permissions or subscriber eligibility.

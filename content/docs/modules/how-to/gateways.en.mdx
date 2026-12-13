@@ -1,0 +1,42 @@
+---
+title: "Payment gateways"
+description: "How do I check which payment methods a buyer can use?"
+moduleGroup: sales
+---
+
+**Rezeis** `/payments/gateways` → set provider credentials, currency and order. **Reiwa** `/purchase` and `/renew` show methods available for that order.
+
+![Rezeis: Platega is first in this example. Review order and currency beside each gateway.](/showcase/en-checkout.png)
+
+*Demo · Rezeis — Platega is first in this example. Review order and currency beside each gateway.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Currency** | the selected term needs a matching price. |
+| **Minimum and markup** | transaction threshold and possible adjustment to the total. |
+
+## Steps
+
+1. Open Configuration → Payment gateways. Select a provider and open its settings using the gear icon.
+2. Review required provider fields, currency, minimum and method against the gateway catalogue. Leave incomplete methods disabled.
+3. In Reiwa inspect a term and payment methods without paying. Check available options and total.
+
+## Example
+
+A plan has only a RUB price. Moving a USD gateway to the top cannot create a USD price. Align currencies first.
+
+## Verify the result
+
+If an enabled gateway is missing, compare price currency, minimum amount and provider readiness. Sorting cannot override restrictions. [All gateways](/docs/panel/gateways).
+
+<Callout type="warn" title="Common mistake">
+Enabled does not mean correctly configured. A visible button is not proof of a live payment.
+</Callout>
+
+## Related guides
+
+- [Payments and transactions](/docs/modules/how-to/payments)
+- [Autopay and payment methods](/docs/modules/how-to/autopay)
+- [Catalogue and payments](/docs/modules/sales) · [All modules](/docs/modules)

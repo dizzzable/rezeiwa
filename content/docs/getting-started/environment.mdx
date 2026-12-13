@@ -1,0 +1,69 @@
+---
+title: Окружение
+description: Переменные окружения панели и кабинета — что обязательно, а что нет.
+icon: SlidersHorizontal
+---
+
+Здесь только имена и смысл. Значения и комментарии к каждой переменной — в шаблонах:
+панель `rezeis-admin/.env.example`, кабинет `.env.example`. Источник истины по именам —
+схемы валидации: `rezeis-admin/src/common/config/env.schema.ts` и
+`src/core/config/app.config.ts` у кабинета.
+
+<Callout type="info">
+Операторские настройки — шлюзы, бот, тексты, тарифы, оформление — в `.env` не живут.
+Их хранит панель, и правятся они через её интерфейс.
+</Callout>
+
+## Панель: обязательное
+
+| Переменная | Смысл |
+|---|---|
+| `REZEIS_CRYPT_KEY` | Мастер-ключ, не короче 32 символов. Шифрует секреты в базе; из него выводится JWT-секрет администратора. Отдельного `JWT_SECRET` нет |
+| `DATABASE_HOST` … `DATABASE_PASSWORD` | PostgreSQL. `DATABASE_URL` — только ручной override, production compose его обнуляет |
+| `REDIS_HOST` … `REDIS_PASSWORD` | Valkey/Redis, `REDIS_NAME` — номер базы |
+| `REZEIS_DOMAIN` | Публичный домен панели |
+| `ADMIN_CORS_ORIGINS` | Разрешённые origin браузера. В `production` обязателен, `*` отклоняется |
+| `REMNAWAVE_HOST`, `REMNAWAVE_TOKEN` | Подключение к Remnawave |
+| `REMNAWAVE_WEBHOOK_SECRET` | Без него в `production` все вебхуки Remnawave отклоняются |
+
+## Панель: связка с кабинетом
+
+| Переменная | Смысл |
+|---|---|
+| `REIWA_URL` | Адрес кабинета для вебхуков (по умолчанию `http://reiwa:5000`) |
+| `WEBHOOK_SECRET_HEADER` | Секрет подписи вебхуков панель → кабинет; равен `REZEIS_WEBHOOK_SECRET` кабинета |
+| `REZEIS_INTERNAL_SHARED_SECRET` | HMAC-секрет запросов к `/api/internal/*`; байт в байт тот же у кабинета |
+| `REZEIS_INTERNAL_SIGNATURE_MODE` | Строгость проверки: `off`, `log` (по умолчанию), `require` |
+
+## Панель: остальное
+
+| Переменная | Смысл |
+|---|---|
+| `PAYMENT_GATEWAY_CRYPT_KEY` | Отдельный ключ для учётных данных шлюзов; без него используется `REZEIS_CRYPT_KEY` |
+| `NODE_ENV`, `REZEIS_HOST`, `REZEIS_PORT` | Режим и адрес HTTP (по умолчанию порт `8000`) |
+| `RUID_PROCESS_ROLE` | Роль процесса: `all`, `api`, `worker`. Compose задаёт её сам |
+| `API_DOCS_ENABLED` | Swagger на `/api/docs`; по умолчанию выключен |
+| `REZEIS_LOCALES`, `REZEIS_DEFAULT_LOCALE` | Языки панели (по умолчанию `ru,en` и `ru`) |
+| `REZEIS_ADMIN_SESSION_TTL` | Срок сессии администратора (`24h` по умолчанию) |
+| `ADMIN_TRUST_PROXY` | Какому прокси верить при определении IP: `disabled`, `loopback`, `linklocal`, `uniquelocal` |
+| `EMAIL_*` | SMTP для писем кабинета и рассылок |
+| `BACKUP_*` | Автобэкапы базы и их отправка в Telegram |
+
+## Кабинет
+
+| Переменная | Смысл |
+|---|---|
+| `REIWA_DOMAIN` | Публичный адрес кабинета: кнопки бота, реферальные ссылки, возврат из оплаты, CORS/CSRF. `REIWA_PUBLIC_WEB_URL` — устаревшее имя |
+| `REIWA_CORS_ORIGIN` | Явный origin для CORS; в `production` нужен он или `REIWA_DOMAIN` |
+| `REZEIS_HOST`, `REZEIS_PORT`, `REZEIS_TOKEN` | Адрес панели и API-токен, выпущенный панелью (Settings → API tokens). Придуманная строка не пройдёт |
+| `REZEIS_INTERNAL_SHARED_SECRET` | Тот же HMAC-секрет, что у панели |
+| `REZEIS_WEBHOOK_SECRET` | Проверка вебхуков от панели; без него приёмник отклоняет всё |
+| `BOT_TOKEN`, `BOT_USERNAME`, `BOT_SUPPORT_USERNAME` | Telegram-бот: токен, имя для deep link, контакт поддержки |
+| `REIWA_COOKIE_SECURE`, `REIWA_ALLOW_INSECURE_COOKIES` | Флаг `Secure` у cookie сессии и аварийный выход для сред без TLS |
+| `REIWA_ALLOW_DEGRADED` | Разрешить старт без Redis в `production` (по умолчанию API отказывается стартовать) |
+| `BRANDING_CACHE_DIR` | Каталог дискового кэша оформления |
+
+<Callout type="warn">
+`OPENAI_*` в обеих схемах остались, но кодом не читаются: ключи AI-чата хранятся
+в панели в зашифрованном виде.
+</Callout>

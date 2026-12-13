@@ -1,0 +1,29 @@
+---
+title: Launch checklist
+description: What to verify as both the owner and a subscriber before inviting customers.
+icon: ListChecks
+---
+
+## Access and backups
+
+- Open the panel and cabinet over HTTPS from an external network. They should open different applications without certificate warnings.
+- Verify owner sign-in and [staff permissions](/docs/panel/access). Do not share the owner password with operators.
+- In Rezeis open **Panel settings → Backups** (`/settings/panel#backups`), create a full backup and confirm you can retrieve it. Store a copy off the VPS and keep the panel encryption key separately.
+- Schedule a restore test on an isolated host. A file alone does not prove recovery works.
+
+## Provisioning
+
+1. Follow the [first subscription guide](/docs/getting-started/first-subscription) or use an existing test account.
+2. Open the [bot](/docs/bot/setup) on a phone and the cabinet in a browser. Check expiry, limits and [device connection](/docs/cabinet/connect) for the same account.
+3. Make sure the test plan is not visible to a wider audience than intended.
+
+## Payments
+
+1. Choose a [gateway](/docs/panel/gateways). Compare its currency with the price for the selected [plan duration](/docs/panel/plans).
+2. Check the provider settings and the webhook address on the gateway card. Never copy example addresses from screenshots.
+3. If both the provider and the integration support test mode, run an authorised test purchase. Otherwise the owner must verify real charges separately.
+4. Compare the transaction in **Payments**, the expiry in **Subscriptions** and the cabinet card. Returning from a checkout page does not prove provisioning succeeded.
+
+## Support
+
+Open a ticket from the test account and verify that an operator can see it and reply. Check the help and rules buttons. If anything differs, [find the symptom](/docs/guide/troubleshooting) before inviting customers.

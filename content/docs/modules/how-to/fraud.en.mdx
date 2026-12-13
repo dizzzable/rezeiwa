@@ -1,0 +1,42 @@
+---
+title: "Fraud signals"
+description: "How do I review a finding without interrupting a customer?"
+moduleGroup: operations
+---
+
+**Rezeis** `/fraud` collects detector findings. Review the context before resolving or dismissing a signal. Anti-fraud settings live at `/settings/panel#anti-fraud`.
+
+![Rezeis: Three findings are open and two acknowledged. The 14-day chart counts signals, not blocked accounts.](/modules/en-fraud.webp)
+
+*Demo · Rezeis — Three findings are open and two acknowledged. The 14-day chart counts signals, not blocked accounts.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Detector** | why the finding was raised. |
+| **Status** | review progress, not subscription state. |
+
+## Steps
+
+1. In Operations → Fraud signals open the findings. Note the type, time and linked account.
+2. Compare with the customer record and history. Verify that your Remnawave version provides the required data.
+3. Resolve a handled case or dismiss a false positive. Leave a reason for the next shift.
+
+## Example
+
+A customer replaced a phone. Compare the time of device changes before drawing a conclusion from one event.
+
+## Verify the result
+
+A signal alone does not prove an account was blocked. Check its actual status. **Reiwa** does not show the internal signal list.
+
+<Callout type="warn" title="Common mistake">
+An empty chart is not proof of no issues. Check the last run and data availability.
+</Callout>
+
+## Related guides
+
+- [Audit log and system logs](/docs/modules/how-to/audit)
+- [Blocklist](/docs/modules/how-to/blocklist)
+- [Operations and support](/docs/modules/operations) · [All modules](/docs/modules)

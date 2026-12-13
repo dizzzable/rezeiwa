@@ -1,0 +1,138 @@
+---
+title: "Pitfalls"
+description: "Where the panel behaves differently from what an operator expects: silent unlimited values, limits that never reach existing subscriptions, and gateways that enable but fail on payment."
+icon: "ShieldCheck"
+---
+
+Collected from the code, not from documentation. Each item is real behaviour that produces a
+mistake you notice late.
+
+## Plan limits
+
+### `0` in the form means unlimited, not zero
+
+A zero does not mean "forbid", it means "do not restrict":
+
+| What the operator enters | What the subscriber gets |
+|---|---|
+| Devices: `0` | **unlimited** devices |
+| Traffic: empty | **unlimited** traffic |
+
+Internally that is `deviceLimit <= 0` and `trafficLimit = null`. An operator who meant to
+forbid devices gets the opposite.
+
+<Callout type="error">
+Want a limit — type an actual number. `0` and an empty field both mean unlimited.
+</Callout>
+
+### Limit changes never reach existing subscriptions
+
+Changed a traffic or device limit in a plan? Existing subscriptions **stay as they are**.
+Squads do propagate (a background job rolls them out), numeric limits do not.
+
+That is deliberate: otherwise an operator would silently cut what subscribers already paid
+for. But you have to know it.
+
+## Promo codes
+
+### One promo code, two different "plan lists"
+
+A promo code has two independent restrictions, easy to confuse:
+
+1. **Activation condition** — which plans the code applies to at all.
+2. **Future discount scope** — which plans the discount it grants covers.
+
+A code can apply to a plan yet grant no discount on it.
+
+### The discount is capped at 90 %
+
+A promo code cannot make a plan free: the ceiling is 90 %. Free access is not a discount —
+it is a trial or a granted subscription.
+
+## Partners and referrals
+
+<Callout type="warn">
+The partner programme and the referral programme are **different chains**. The referral
+programme does not pay an active partner. Do not enable both for one person and expect
+double credit.
+</Callout>
+
+Also: partner withdrawals are gated by `withdrawals:resolve`, not `partners:edit`. An
+operator allowed to edit partners cannot approve a payout.
+
+## Payments
+
+### The gateway enabled, but payment fails
+
+| Gateway | What is wrong |
+|---|---|
+| **MulenPay** | the "is configured" check looks only at `apiKey`; checkout needs `apiKey` + `shopId` + `secretKey`. The form has one field → `503 setting shopId is missing` |
+| **Platega** | payment method `1` does not exist, card is `11`. An old stored value shows as empty and payment fails |
+| **Telegram Stars** | XTR and whole stars only; the `WEB` channel is rejected with `PAYMENT_GATEWAY_CHANNEL_UNSUPPORTED` |
+
+### YooKassa has no webhook signature
+
+<Callout type="error">
+There is no YooKassa webhook secret. Protection relies on an IP allowlist and on re-reading
+the payment through the provider API. If you are looking for a secret to paste — there is
+none.
+</Callout>
+
+Lava checks `X-Api-Key` and the IP at the same time. PayPalych has a signature, but it
+**does not cover the amount**.
+
+### Only three gateways can actually refund
+
+The panel refunds money itself through YooKassa, Platega and Cashera. For the rest, the
+"Mark refunded" button only rolls back the consequences inside the panel — it does not
+return money at the provider.
+
+Cashera additionally refunds the full amount only, and only by request: its own
+administrator decides.
+
+## Broadcasts
+
+### Progress counters cannot be added up
+
+`N errors` **excludes** people who blocked the bot and those skipped for having no Telegram,
+while `N still delivering` is counted separately. The sum of all numbers is not the recipient
+count.
+
+### `0 of 0` emails is not success
+
+If the e-mail channel is on and the counter shows `0 of 0`, SMTP did not work. All emails
+sent looks like `N of N`.
+
+### A recipient without Telegram still gets the text
+
+With several channels enabled, a person's lack of Telegram does not cancel delivery through
+the other channels.
+
+## Cabinet
+
+### A hard-coded colour is a bug
+
+Every cabinet element must sit on appearance tokens. Otherwise the operator's theme cannot
+recolour it.
+
+<Callout type="info">
+`--brand-primary` in the cabinet is a ready colour value (hex), not HSL components.
+Use `var(--brand-primary)`, not `hsl(var(--brand-primary))`.
+</Callout>
+
+## Deployment
+
+### Split scheme: the secret can look right and still not match
+
+While `REZEIS_INTERNAL_SIGNATURE_MODE=log`, a mismatched
+`REZEIS_INTERNAL_SHARED_SECRET` **breaks nothing**. One day you set `require` and the whole
+cabinet dies at once: sign-in, subscriptions, payments, support and the bot together.
+
+Verify it right after installation, do not postpone.
+
+### A self-signed panel certificate in the split scheme
+
+The cabinet verifies the panel certificate with Node's default trust store. A self-signed one
+fails **every** cabinet request to the panel at the TLS handshake, while the cabinet keeps
+serving pages from its cache and merely looks "empty". The conclusion you will reach is
+"the panel is down". It is not.

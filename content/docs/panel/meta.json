@@ -1,0 +1,17 @@
+{
+  "title": "Панель оператора",
+  "icon": "LayoutDashboard",
+  "pages": [
+    "index",
+    "subscribers",
+    "analytics",
+    "plans",
+    "payments",
+    "gateways",
+    "promocodes",
+    "broadcasts",
+    "settings",
+    "access",
+    "pitfalls"
+  ]
+}

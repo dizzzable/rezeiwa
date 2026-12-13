@@ -1,0 +1,85 @@
+---
+title: Growth and rewards
+description: Invitations, points, withdrawals, quests and draws. Trace who qualifies for a reward and why.
+icon: Gift
+---
+
+## Referrals
+
+**Rezeis** `/referrals` → review rules, invitations, relationships and rewards. Subscribers share a link from **Reiwa** `/referrals`. `/ref/:token` leads to registration with an invitation.
+
+**Check.** A friend registered but no bonus arrived? Find the relationship, then verify the qualifying event. Active partners follow a different programme.
+
+[Walkthrough: A friend signed up. Why is there no reward?](/docs/modules/how-to/referrals)
+
+## Points & cashback
+
+**Rezeis** `/settings/points` → set purchase rewards and redemption options. **Reiwa** `/referrals/exchange` shows redemption choices. Select an eligible subscription for rewards that apply to one.
+
+**Check.** Compare balances before and after redemption, then check the expiry or limit on the selected subscription. Points are not a cash withdrawal balance.
+
+[Walkthrough: How do I configure cashback and verify redemption?](/docs/modules/how-to/points)
+
+## Partners
+
+**Rezeis** `/partners` → open a partner record and check status and terms. Active partners see links, earnings and balance in **Reiwa** `/partner`.
+
+**Check.** If the screen is missing, verify active partner status. Do not expect a regular referral reward for the same invitation. [Compare programmes](/docs/panel/pitfalls).
+
+[Walkthrough: How do I verify partner commission?](/docs/modules/how-to/partners)
+
+## Withdrawals
+
+Partners request withdrawals in **Reiwa** `/partner`. Staff review the amount and status in **Rezeis** `/partners#withdrawals`. A request is not proof of payment.
+
+**Check.** Compare available balance and holds. Resolving a request requires `withdrawals:resolve`; `partners:edit` alone is insufficient.
+
+[Walkthrough: How do I review a partner request without duplicating payment?](/docs/modules/how-to/withdrawals)
+
+## Advertising
+
+**Rezeis** `/advertising` → create a placement and use its link or QR code. Visitors reach **Reiwa** or the bot. Operators compare opens, registrations, first purchases and spend.
+
+**Check.** For opens without sales, verify the placement link and registration. For missing revenue, check whether the exchange rate is known.
+
+[Walkthrough: How do I compare two advertising placements?](/docs/modules/how-to/advertising)
+
+## Quests
+
+**Rezeis** `/quests` → choose a task and reward, for example linking Telegram. In **Reiwa** `/dashboard` select the quests icon in the header, complete the task and press Claim.
+
+**Check.** Where to claim a reward if the icon is missing? It hides when there are no relevant quests. Check eligibility and claim status. This is not the Contests screen.
+
+[Walkthrough: How do I award points for linking Telegram?](/docs/modules/how-to/quests)
+
+## Wheel of fortune
+
+**Rezeis** `/wheel` → configure sectors and spin requirements. Subscribers spin the wheel in **Reiwa** `/wheel` and see the outcome in history.
+
+**Check.** No change in balance? Verify the reward type: a manual prize enters a queue rather than adding points. Contests are separate.
+
+[Walkthrough: How do I set sector odds and limits?](/docs/modules/how-to/wheel)
+
+## Wheel prizes
+
+**Rezeis** `/wheel/prizes` → find a pending prize, verify the winner, deliver it and record completion. Winning history in **Reiwa** `/wheel` does not prove delivery.
+
+**Check.** Look for previous deliveries in settled prizes. Do not issue another prize based on a screenshot alone.
+
+[Walkthrough: How do I handle a prize that needs manual delivery?](/docs/modules/how-to/prizes)
+
+## Key pools
+
+**Rezeis** `/wheel/keys` → prepare a pool of single-use keys and associate it with the relevant prize. **Reiwa** `/wheel` shows winners their own result, not the pool.
+
+**Check.** For stalled delivery, check the selected pool and remaining stock. Use the win reference for support, not the key.
+
+[Walkthrough: How do I prepare stock for single-use prizes?](/docs/modules/how-to/keys)
+
+## Contests
+
+**Rezeis** `/contests` → set the entry window, rules and prizes. Participants join an event in **Reiwa** `/events`. Winners appear after the draw, not when joining.
+
+**Check.** Verify dates, channel membership if required and entry status. If the panel item is missing, check `wheel:edit`.
+
+[Walkthrough: How do I run a time-limited draw?](/docs/modules/how-to/contests)

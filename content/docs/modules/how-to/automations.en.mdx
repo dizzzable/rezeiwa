@@ -1,0 +1,42 @@
+---
+title: "Automations and hints"
+description: "How do I connect an event to an action and verify the run?"
+moduleGroup: operations
+---
+
+**Rezeis** `/automations` → select a trigger, conditions and action. Configure messages under Hints and review related rules on the map. Only eligible users see the hint in **Reiwa**.
+
+![Rezeis: Connection help listens for subscription creation. It has run three times.](/modules/en-automations.webp)
+
+*Demo · Rezeis — Connection help listens for subscription creation. It has run three times.*
+
+## Fields and controls
+
+| Field | What it changes |
+|---|---|
+| **Trigger** | when to start. Events require an event type; schedules use UTC. |
+| **Conditions and actions** | who qualifies and what happens on a match. |
+
+## Steps
+
+1. Open Automations → Rules → New rule. Name it and leave it off while editing.
+2. Select an event, restrict the audience and configure the action. Check the map for a second hint on that event.
+3. Enable it in a test setup and reproduce the event. Match time, recipient and execution log with the cabinet result.
+
+## Example
+
+A connection hint belongs after a subscription is issued, not when payment starts. It should not appear before access exists.
+
+## Verify the result
+
+Reproduce the event on a test account and inspect the rule execution log. No run: check trigger and conditions. A run without the expected result: check action and recipient.
+
+<Callout type="warn" title="Common mistake">
+A saved but disabled rule does not run. For duplicate hints check overlapping rules.
+</Callout>
+
+## Related guides
+
+- [Notifications and push](/docs/modules/how-to/notifications)
+- [Audit log and system logs](/docs/modules/how-to/audit)
+- [Operations and support](/docs/modules/operations) · [All modules](/docs/modules)

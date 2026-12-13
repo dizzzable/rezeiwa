@@ -1,0 +1,35 @@
+---
+title: Users and subscriptions
+description: Investigate “I paid but have no access” without issuing a second subscription by mistake.
+icon: Users
+---
+
+## Find the account
+
+1. In **Support tickets** (`/support-tickets`) ask for the transaction time, amount, currency and payment reference. Never request a password, QR code or full card details.
+2. Open **Users** (`/users`), find the account and open its details. Check the identifier: two people can have the same display name.
+3. Check that the subscriber signed in to Reiwa with that account. Using Telegram and a web login does not prove the two identities are linked.
+
+## Check the subscription
+
+In **Subscriptions** (`/subscriptions`), check the plan, expiry and status. You can filter for trials and open payments for a specific subscription.
+
+| Status | What to check |
+|---|---|
+| `ACTIVE` | Selected subscription, devices and Remnawave group availability |
+| `LIMITED` | Traffic usage and plan limits |
+| `EXPIRED` | Expiry and most recent renewal |
+| `DISABLED` | Reason and change history |
+| `DELETED` | Whether a new subscription replaced it |
+
+A lifetime subscription has no expiry date. A missing date alone is not an error.
+
+## Match payment to provisioning
+
+In **Payments** (`/payments`), compare the reference, amount and purpose. A renewal changes an existing expiry; an add-on should not create a second subscription.
+
+- If the payment is unconfirmed, check the [provider notification](/docs/panel/payments).
+- If confirmed but access is missing, check order processing and Remnawave connectivity. Do not issue access twice.
+- If panel data is correct, ask the subscriber to check the [Reiwa card](/docs/cabinet/subscription) and [device](/docs/cabinet/connect).
+
+Record the result in the ticket. If you changed settings manually, check the **Audit** log (`/audit`).

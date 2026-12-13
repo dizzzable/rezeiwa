@@ -1,0 +1,12 @@
+{
+  "title": "Документация",
+  "pages": [
+    "index",
+    "modules",
+    "getting-started",
+    "guide",
+    "panel",
+    "cabinet",
+    "bot"
+  ]
+}

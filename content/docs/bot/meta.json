@@ -1,0 +1,5 @@
+{
+  "title": "Telegram-бот",
+  "icon": "Bot",
+  "pages": ["index", "setup", "bot-map"]
+}
