@@ -10,7 +10,7 @@ Read the [Rezeis](https://github.com/dizzzable/rezeis/releases) and [Reiwa](http
 
 ## Update Rezeis first
 
-For [Rezeis v0.9.7.86](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.86) and [Reiwa v0.9.7.68](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.68), update **the panel and worker** before the cabinet. Back up PostgreSQL: migration `20261213010000_user_avatars` adds profile photo storage. The panel stores 512 and 96 pixel WebP versions, which count towards database and backup size.
+For [Rezeis v0.9.7.87](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.87) and [Reiwa v0.9.7.69](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.69), update **the panel and worker** before the cabinet. Migration `20261214010000_extension_registry` adds the package registry. Backups include installed versions and settings.
 
 On the panel host use the application directory, not the proxy directory. The container applies migrations on startup.
 
@@ -49,7 +49,7 @@ Even on one VPS these are separate directories. These commands do not update the
 
 ## Verification after an update
 
-Check photo permissions in **WEB Reiwa → Navigation**, then open [Profile](/docs/modules/how-to/profile) in the cabinet. On a phone, open the [Mini App](/docs/cabinet/mini-app) in full screen: Telegram controls should not cover the header. You do not need to reset existing branding.
+[Extensions](/docs/modules/how-to/extensions) are disabled by default. For profile tabs, upgrade all Reiwa API instances and enable the preview on the panel. A dashboard-only package requires no cabinet changes.
 
 - panel and cabinet login;
 - nodes and squads are visible;
