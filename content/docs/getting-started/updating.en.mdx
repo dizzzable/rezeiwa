@@ -10,9 +10,9 @@ Read the [Rezeis](https://github.com/dizzzable/rezeis/releases) and [Reiwa](http
 
 ## Update Rezeis first
 
-For [Rezeis v0.9.7.88](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.88) and [Reiwa v0.9.7.70](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.70), update **the panel and worker** together, then the cabinet and bot. You can also upgrade either side separately from the previous pair. No new PostgreSQL migrations since Rezeis v0.9.7.87.
+For [Rezeis v0.9.7.89](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.89) and [Reiwa v0.9.7.71](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.71), update **the panel and worker** together. Verify the three new PostgreSQL migrations for ticket rules, the draw and replays. Then update the cabinet and bot. Enable the [new contest features](/docs/modules/how-to/contests) only after both sides have been updated.
 
-If you use [temporary fixes](/docs/modules/how-to/extensions), disable the previous packages before upgrading. Check whether each fix is still needed. The four examples for v0.9.7.88 are at version 1.0.2.
+If you use [temporary fixes](/docs/modules/how-to/extensions), disable the previous packages before upgrading. Check whether each fix is still needed. The four examples for v0.9.7.89 are at version 1.0.3.
 
 On the panel host use the application directory, not the proxy directory. The container applies migrations on startup.
 
@@ -38,7 +38,7 @@ docker compose ps
 docker compose logs --tail=60 reiwa reiwa-bot
 ```
 
-Reopen the dashboard with an existing subscription. Its card should appear without the creation sequence. In the panel, open **Subscriptions** and try the next page if there are more than 50 entries.
+In the panel, open a draw draft and check the ticket and replay options. In Reiwa, open **Contests** and verify the configured rules with a test account.
 
 Even on one VPS these are separate directories. These commands do not update the reverse proxy.
 

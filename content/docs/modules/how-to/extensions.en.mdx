@@ -12,16 +12,16 @@ This is a preview. Start on a test instance and choose a trusted source. SHA-256
 
 ## Enable on a test instance
 
-1. Save a PostgreSQL backup off the host. [Upgrade](/docs/getting-started/updating) Rezeis and its worker to **v0.9.7.88**. Confirm that migration `20261214010000_extension_registry` applied. For profile features update every Reiwa instance to **v0.9.7.70**.
+1. Save a PostgreSQL backup off the host. [Upgrade](/docs/getting-started/updating) Rezeis and its worker to **v0.9.7.89**. Confirm that migration `20261214010000_extension_registry` applied. For profile features update every Reiwa instance to **v0.9.7.71**.
 2. Set `REZEIS_EXTENSIONS_PREVIEW=true` in the Rezeis API environment. The standard deployment uses the panel's `.env` file. In the panel directory run `docker compose up -d --force-recreate rezeis`. Apply this setting to every panel API instance.
 3. Sign in as an active **DEV** with `settings:edit`, complete any required password change and reload. If the section is missing, verify that the container was recreated with the new variable.
 
 ## Install the first package
 
-Download and extract [16 examples](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.88/extension-examples.zip). Start with `org.example.operator-notes-1.0.0.rzx`, a dashboard-only reminder.
+Download and extract [16 examples](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.89/extension-examples.zip). Start with `org.example.operator-notes-1.0.0.rzx`, a dashboard-only reminder.
 
 1. Click **Install from file** and choose one `.rzx` up to 18 KiB. Extract the package before uploading. The installer cannot read a source directory or the ZIP containing all examples.
-2. Click **Review extension**. Verify the ID, publisher, version, permissions, both messages and [checksum](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.88/SHA256SUMS.txt). Repeat the review after ten minutes or if the file changes.
+2. Click **Review extension**. Verify the ID, publisher, version, permissions, both messages and [checksum](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.89/SHA256SUMS.txt). Repeat the review after ten minutes or if the file changes.
 3. Choose **Install disabled**. Open **Settings**, edit both translations and click **Save draft**.
 4. Click **Grant and enable**. Check the requested permissions and confirm. Look for the reminder on the dashboard. It should stay out of Reiwa.
 
@@ -51,7 +51,7 @@ Set **Data per hour, MB** to 1000, save the draft and repeat. Expect 60 GB. Appr
 
 ## Apply a temporary fix
 
-Each example at version `1.0.2` targets Rezeis **0.9.7.88**. Install and approve each separately. For a search fix try `https://t.me/Example/` in **Test search input**. Expect the username `Example`. Preview uses no account records.
+Each example at version `1.0.3` targets Rezeis **0.9.7.89**. Install and approve each separately. For a search fix try `https://t.me/Example/` in **Test search input**. Expect the username `Example`. Preview uses no account records.
 
 | Package | Where to check |
 |---|---|
@@ -71,7 +71,7 @@ One fix can apply to each function. Changing the panel version restores built-in
 
 ## Build your own package
 
-Choose a template under **Developers**. Download and unpack the [Extension Kit](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.88/extension-kit.zip). With Node.js 26 in the kit directory run
+Choose a template under **Developers**. Download and unpack the [Extension Kit](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.89/extension-kit.zip). With Node.js 26 in the kit directory run
 
 ```bash
 npm ci --ignore-scripts
@@ -82,4 +82,4 @@ node src/cli.mjs simulate my-tool 60,30,2
 node src/cli.mjs build my-tool
 ```
 
-Set your own ID, publisher and copy before building your first custom version. Find the result in `my-tool/dist`. The [author guide](https://github.com/dizzzable/rezeis/blob/v0.9.7.88/extension-kit/README.en.md) covers controls, grants and the `logic.wat` format. WebAssembly runs in a separate process with numeric arguments and no access to panel files, the database or the network.
+Set your own ID, publisher and copy before building your first custom version. Find the result in `my-tool/dist`. The [author guide](https://github.com/dizzzable/rezeis/blob/v0.9.7.89/extension-kit/README.en.md) covers controls, grants and the `logic.wat` format. WebAssembly runs in a separate process with numeric arguments and no access to panel files, the database or the network.
