@@ -41,9 +41,23 @@ In a draw draft, enable **Tickets for amount paid**. Choose which purchases coun
 | #11 | 200 RUB | 3,000 RUB earns 20 |
 | #21 | 500 RUB | 5,000 RUB earns 24 |
 
-The optional entry ticket and direct referral bonus count towards the same cap without advancing the price tier. The default cap is 10,000 tickets per person. Referral bonuses require a qualifying payment during the contest. Even a partial refund of that payment removes the bonus from the referrer.
+The optional entry ticket and direct referral bonus count towards the same cap without advancing the price tier. Leave the cap blank for unlimited tickets or set 1 to 10,000 per person. Check saved limits when copying a contest. The entry limit applies separately to the number of people. Referral bonuses require a qualifying payment during the contest. Even a partial refund of that payment removes the bonus from the referrer.
 
 Reiwa previews the balance before entry. Once participants enter, they can see their tickets, the amount needed for the next one and their last 30 eligible payments. Ticket numbers in the history are personal to each participant’s payments and change after refunds. An entry with zero tickets stays registered and is excluded from the draw. Each participant can win one prize.
+
+### Multipliers
+
+Each selected purchase type has a multiplier from 0.01 to 100, defaulting to 1. Uncheck a type to exclude it. Rezeis deducts refunds, converts the net payment to the base currency and applies the multiplier. It rounds down to the smallest currency unit at both steps for each payment. Tiers and the cap apply to the resulting credit.
+
+With a flat price of 100 RUB per ticket, a 100 RUB renewal at ×2 earns two tickets. A 100 RUB add-on at ×0.5 adds 50 RUB of credit. Across the contest, this remainder carries over.
+
+## Running the draw
+
+1. Choose **Wheel** or **Drum** in the draft. Enable **Manual start** to run the draw yourself. The default is automatic. You can also show entrants the total ticket count and their first-place chance. Live figures are estimates.
+2. Only purchases fulfilled strictly before the deadline count. A manual draw keeps the contest closed to new entries and payments while Reiwa shows a waiting message. Refunds of earlier payments still affect eligibility until the results are finalized.
+3. Select **Open draw**. Choose a duration or instant results. Broadcast mode hides the side panel. Names are masked. **Start draw** immediately records all places and issues prizes according to the contest settings. Participants may see the results before the animation finishes.
+4. Reveal the places in order. Each winner leaves with all their tickets and the remaining chances are recalculated. The wheel groups entrants beyond the first 11 into one sector. The drum shows a sample of the reel and stops at the winning ticket. Its serial is unique within the draw and separate from personal payment history numbers.
+5. **Replay draw** shows the recorded results. Changing the view or replaying never issues another prize. Older draws may lack a winning ticket serial.
 
 ## Refunds and prize delivery
 
