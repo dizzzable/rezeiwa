@@ -80,6 +80,14 @@ A partial refund reduces the amount that counts. With the tiers above, payments 
 Enabling this mode selects review before delivery by default. Draw results remain on record. If a winner has fewer tickets at delivery time, the panel blocks delivery and shows a warning. Check payments before handing over a prize manually. Late refunds do not automatically revoke delivered prizes.
 </Callout>
 
+## What the panel checks
+
+- If channel membership is required, the bot verifies it at entry. When Telegram cannot respond, no slot is reserved. The person can retry before the deadline. Make sure the bot is a channel administrator.
+- A flat payment bonus requires a fulfilled purchase without a refund. A partial refund removes this bonus. Amount-based tickets and payment leaderboards count the remaining net amount. Partner balance payments and operator grants are excluded.
+- Referral bonuses and rankings require a direct invitee with a verified payment during the contest. The panel checks the payer and excludes disputed and refunded receipts.
+- Blocked accounts are excluded from the draw. Before releasing a held prize, the panel checks account status and the winning ticket balance or qualifying payments and referrals again. New payment rankings record the amounts in each original currency so an exchange rate change alone cannot block a prize.
+- Traffic rankings use the first successful final reading after closing. If the provider is unavailable, the precision of the cutoff depends on when that reading arrives.
+
 ## Example
 
 With 32 of 50 spots taken, 18 remain. If all spots fill before Friday, another person cannot enter even though the draw is still in the future.
