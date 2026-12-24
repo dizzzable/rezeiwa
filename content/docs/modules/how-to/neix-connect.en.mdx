@@ -1,0 +1,83 @@
+---
+title: "NEIX Connect"
+description: "Link selected subscriptions from NEIX, sync expiry reminders, enable one-time renewals and revoke device access."
+moduleGroup: system
+---
+
+**Pilot for Rezeis 0.9.7.90 and Reiwa 0.9.7.72.** Subscribers start in NEIX, sign in through a browser and select active subscriptions. Each visit from NEIX opens one subscription for up to five minutes. No plugin is required.
+
+<Callout type="warn">
+The switch applies to the whole project. There is no built-in participant list. Start on an isolated installation with two test accounts and a simulated gateway. Enabling renewals does not put the payment provider in sandbox mode.
+</Callout>
+
+## Prepare both applications
+
+1. [Update the panel and worker](/docs/getting-started/updating), then the cabinet and bot. Leave `NEIX_CONNECT_ENABLED=false`. Check regular browser sign-in. A Mini App session alone cannot confirm a binding.
+2. Confirm active Premium and pilot eligibility for your NEIX project. Verify and assign the **Reiwa cabinet domain** to that project. Each Rezeis installation supports one project.
+3. Check both server clocks and NEIX API availability. Verify all internal Rezeis clients sign requests before enforcing signatures.
+
+## Register the cabinet in NEIX
+
+In the project integrations, open **NEIX Connect** and select the verified domain. Replace the illustrative `https://portal.example.test` with your own origin.
+
+| Field | Value |
+| --- | --- |
+| Confirmation and landing page | `/connect` |
+| Single-use login | `POST /connect/v1/session` |
+| Webhook delivery | `POST /connect/v1/webhook` |
+| Desktop callback | `/connect/return` on 127.0.0.1 with a dynamic port |
+
+Enter paths without the HTTP method. Recheck all three addresses after a domain change. If the webhook path changes, store the new secret in Rezeis.
+
+Forward the original uncompressed JSON body up to 16 KiB, plus `webhook-id`, `webhook-timestamp` and `webhook-signature`. Reiwa relays them to `/api/neix-connect/webhook` on Rezeis. The panel verifies and stores the event before acknowledging with 204. Exclude bodies, binding parameters and the Location header from logs and caches.
+
+## Configure access
+
+Create a project Connect key with the following permissions in addition to basic access.
+
+| Purpose | Permissions |
+| --- | --- |
+| Inspect, confirm and revoke | `bindings:attempts:read`, `bindings:read`, `bindings:write` |
+| Single-use login | `sso:consume` |
+| Reminders and read status | `events:write`, `receipts:read`, `receipts:write` |
+| Recover missed changes | `changes:read` |
+
+- **Rezeis API and worker.** Follow the [panel example](https://github.com/dizzzable/rezeis/blob/v0.9.7.90/docs/reiwa/neix-connect-rezeis.example). Set matching `NEIX_CONNECT_PROJECT`, `NEIX_CONNECT_ISSUER`, `NEIX_CONNECT_PROJECT_KEY` and `NEIX_CONNECT_WEBHOOK_SECRET`. Keep the last two exclusively on Rezeis. Keep the project identifier stable across key rotations.
+- **Reiwa.** Verify `REIWA_DOMAIN` and the same `NEIX_CONNECT_ISSUER` in the [cabinet example](https://github.com/dizzzable/reiwa/blob/v0.9.7.72/neix-connect-reiwa.example). The issuer is the NEIX HTTPS origin. For HTTPS returns, use matching comma-separated exact addresses in `NEIX_CONNECT_REDIRECTS` on both sides.
+- **Signatures.** Set matching `REZEIS_INTERNAL_SHARED_SECRET` values of at least 32 characters and set `REZEIS_INTERNAL_SIGNATURE_MODE=require` in Rezeis. The separate NEIX webhook secret starts with `whsec_`.
+
+Set `NEIX_CONNECT_ENABLED=true` on both sides and recreate affected containers to apply the updated environment.
+
+## Verify sync
+
+![NEIX Connect settings in Rezeis](/modules/en-neix-connect.png)
+
+*Demo · Two bindings, no pending revocations. Reminders are on and renewal checkout is still off.*
+
+In **WEB Reiwa → NEIX Connect**, choose **Enable NEIX Connect**, then **Save NEIX settings**. Changes require `settings:edit`. Wait for two successful cycles. The worker or all role runs scheduled sync. The API handles HTTP requests.
+
+| Setting | Range | Default |
+| --- | --- | --- |
+| Reminder lead time in hours | 1–168 | 72 |
+| Sync interval in seconds | 15–3600 | 60 |
+| History retention in days | 30–365 | 30 |
+
+1. Start a binding in NEIX. Compare the six-digit codes in the app and browser. If they differ, close the page. Otherwise select subscriptions and confirm.
+2. Repeat for a second account in a separate browser profile. Each account should see only its own subscriptions. Permission changes require a fresh login. A login code cannot be redeemed twice.
+3. Enable **Subscription expiry reminders**. Compare read status in both directions. Opening alone does not mark a message as read. Allow the next sync to recover missed webhooks.
+4. With a simulated gateway, enable **One-time renewal payments**. Choose a term, select **Review price**, check the amount and confirm. A repeated callback for the same payment must not extend the subscription twice. Cancel the second invoice and verify the second subscription keeps its original deadline and reminder.
+
+An optional public HTTPS support link is available. The limited session excludes ticket history, full account access, wallet payments, recurring payments and plan changes.
+
+## Stop the pilot and troubleshoot
+
+**End session** closes the current session. **Disconnect device** revokes all subscriptions in this binding. When NEIX is unavailable, Rezeis closes local sessions immediately and retries revocation. Check **Pending revocation**.
+
+| Symptom | Check |
+| --- | --- |
+| Last sync stays unchanged | Worker project and settings, process role, signing mode and API access |
+| Sync fails | Key permissions for this project, Premium status, issuer and clocks |
+| Webhooks are not acknowledged | Domain, path, secret, three headers and original body. During rotation set `NEIX_CONNECT_PREVIOUS_SECRET` and `NEIX_CONNECT_PREVIOUS_UNTIL` together with an ISO 8601 expiry including a time zone |
+| Only the subscription overview appears | Use the renewal action in NEIX. Verify the active subscription, available term, web gateway and one-time renewal switch |
+
+For a planned stop, revoke test bindings and wait for pending revocations to reach zero. Disable sync in the panel, then the application flags, cabinet registration and NEIX keys. An emergency pause ends sessions but preserves bindings. Review pending revocations on recovery. Leave the database tables in place during rollback.

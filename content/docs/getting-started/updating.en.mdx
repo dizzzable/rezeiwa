@@ -10,9 +10,14 @@ Read the [Rezeis](https://github.com/dizzzable/rezeis/releases) and [Reiwa](http
 
 ## Update Rezeis first
 
-For [Rezeis v0.9.7.89](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.89) and [Reiwa v0.9.7.71](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.71), update **the panel and worker** together. Verify the three new PostgreSQL migrations for ticket rules, the draw and replays. Then update the cabinet and bot. Enable the [new contest features](/docs/modules/how-to/contests) only after both sides have been updated.
+For [Rezeis v0.9.7.90](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.90) and [Reiwa v0.9.7.72](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.72), update **the panel and worker** together. Disable any [temporary fixes](/docs/modules/how-to/extensions) first. After the upgrade, check whether you still need them. The four existing examples now use version 1.0.4. The new transaction search example uses 1.0.1.
 
-If you use [temporary fixes](/docs/modules/how-to/extensions), disable the previous packages before upgrading. Check whether each fix is still needed. The four examples for v0.9.7.89 are at version 1.0.3.
+When upgrading from Rezeis 0.9.7.89, verify six new migrations. They apply even if the features stay off.
+
+| Feature | Migrations |
+|---|---|
+| NEIX Connect | `20261224010000_neix_connect_consent`, `20261224020000_neix_sessions_events`, `20261224030000_neix_operator_runtime`, `20261224200000_neix_session_scope` |
+| Plugin SDK 2.0 | `20261224180000_extension_progress`, `20261224190000_extension_studio` |
 
 On the panel host use the application directory, not the proxy directory. The container applies migrations on startup.
 
@@ -28,6 +33,10 @@ Confirm that the migration applied, the panel opens and both `rezeis` and `rezei
 Stop if you see `P3009`. Do not edit migrations or blindly switch to an older image: it may be incompatible with the new schema. Consult the recovery instructions in the [Rezeis README](https://github.com/dizzzable/rezeis#readme).
 </Callout>
 
+## Queues and automation
+
+Rezeis moves from BullMQ 5 to 6. Keep the panel and worker on the same image. Leave Valkey data in place. Built-in automation rules use UTC. Check a test rule and Redis health after the upgrade. If a custom integration creates legacy repeatable BullMQ jobs in these queues, [migrate them to Job Schedulers](https://docs.bullmq.io/guide/migrations/migrate-from-v5-to-v6) before upgrading.
+
 ## Then update Reiwa
 
 Wait for the panel to be ready and check sign-in. On the cabinet host:
@@ -38,7 +47,7 @@ docker compose ps
 docker compose logs --tail=60 reiwa reiwa-bot
 ```
 
-In the panel, open a draw draft and check the ticket and replay options. In Reiwa, open **Contests** and verify the configured rules with a test account.
+Check sign-in and subscription actions before turning on either feature. Close and reopen installed PWA windows. Verify both a new browser session and an existing account.
 
 Even on one VPS these are separate directories. These commands do not update the reverse proxy.
 
@@ -53,7 +62,7 @@ Even on one VPS these are separate directories. These commands do not update the
 
 ## Verification after an update
 
-[Extensions](/docs/modules/how-to/extensions) are disabled by default. For profile tabs, upgrade all Reiwa API instances and enable the preview on the panel. A dashboard-only package requires no cabinet changes.
+[Extensions](/docs/modules/how-to/extensions) and the [NEIX Connect pilot](/docs/modules/how-to/neix-connect) are disabled by default. Update all Reiwa API instances before enabling cabinet plugins. For NEIX, configure the same project in the panel API and worker. Use an isolated test project first. Neither switch enables a payment sandbox.
 
 - panel and cabinet login;
 - nodes and squads are visible;

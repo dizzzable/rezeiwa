@@ -1,10 +1,10 @@
 ---
 title: "Extensions and plugins"
-description: "How do I install a .rzx package, add a game or calculator to Reiwa and restore built-in search?"
+description: "Set up Plugin SDK 2.0, change sign-in, publish a private test tab and restore a previous version."
 moduleGroup: system
 ---
 
-**Rezeis → System → Extensions** (`/extensions`) manages packages for the dashboard and the [Reiwa profile](/docs/modules/how-to/profile). Configure the package in the panel. Subscribers just open their profile, with nothing to install on their phones.
+**Rezeis → System → Extensions** (`/extensions`) manages layouts, interactive tabs and temporary fixes for Rezeis and Reiwa. Subscribers open their cabinet as usual.
 
 <Callout type="warn">
 This is a preview. Start on a test instance and choose a trusted source. SHA-256 helps compare files but cannot verify the publisher. Everyone signed in can see profile copy, images and codes. Keep internal instructions and secrets out of public content.
@@ -12,18 +12,56 @@ This is a preview. Start on a test instance and choose a trusted source. SHA-256
 
 ## Enable on a test instance
 
-1. Save a PostgreSQL backup off the host. [Upgrade](/docs/getting-started/updating) Rezeis and its worker to **v0.9.7.89**. Confirm that migration `20261214010000_extension_registry` applied. For profile features update every Reiwa instance to **v0.9.7.71**.
+1. Save a PostgreSQL backup off the host. [Upgrade](/docs/getting-started/updating) Rezeis and its worker to **v0.9.7.90**. Confirm that migrations `20261214010000_extension_registry` and both `20261224180000_extension_progress` and `20261224190000_extension_studio` applied. Upgrade all Reiwa instances to **v0.9.7.72**.
 2. Set `REZEIS_EXTENSIONS_PREVIEW=true` in the Rezeis API environment. The standard deployment uses the panel's `.env` file. In the panel directory run `docker compose up -d --force-recreate rezeis`. Apply this setting to every panel API instance.
 3. Sign in as an active **DEV** with `settings:edit`, complete any required password change and reload. If the section is missing, verify that the container was recreated with the new variable.
 
 ## Install the first package
 
-Download and extract [16 examples](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.89/extension-examples.zip). Start with `org.example.operator-notes-1.0.0.rzx`, a dashboard-only reminder.
+Download and extract [26 examples](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.90/extension-examples.zip). Start with `org.example.operator-notes-1.0.0.rzx`, a dashboard-only reminder.
 
 1. Click **Install from file** and choose one `.rzx` up to 18 KiB. Extract the package before uploading. The installer cannot read a source directory or the ZIP containing all examples.
-2. Click **Review extension**. Verify the ID, publisher, version, permissions, both messages and [checksum](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.89/SHA256SUMS.txt). Repeat the review after ten minutes or if the file changes.
+2. Click **Review extension**. Verify the ID, publisher, version, permissions, both messages and [checksum](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.90/SHA256SUMS.txt). Repeat the review after ten minutes or if the file changes.
 3. Choose **Install disabled**. Open **Settings**, edit both translations and click **Save draft**.
 4. Click **Grant and enable**. Check the requested permissions and confirm. Look for the reminder on the dashboard. It should stay out of Reiwa.
+
+## Two screens in one package
+
+Extract the examples and install `org.example.studio-club-1.0.0.rzx`. Limit the Reiwa tab to one test account. Review the permissions and enable the package.
+
+| Where | Try this | Expected result |
+| --- | --- | --- |
+| Panel | Open Work shift and select Mark one done | The counter increases and a new shift becomes available |
+| Reiwa | Catch one to three stars | The game updates without changing the account balance |
+| My account dialog | Review subscriptions, device limit and points | The dialog uses only permitted data for the signed-in user |
+| Separate browser profile | Sign in with an account outside the test group | The game tab is absent |
+
+Audience filters apply only to `cabinet.tabs`. Choose users, plans or people with active subscriptions. **Sign-in styling and ordinary section blocks appear for everyone visiting that screen.** Try these on a separate installation first.
+
+## Build a tab
+
+1. Open **Extensions → Builder → Interactive SDK 2.0 views**. Enter a bilingual title and description. Choose the panel, cabinet or both.
+2. Switch applications above the JSON editor. Paste a single screen object. For example, copy just `studio.cabinet` from `examples/studio-club/ui.json` in the kit. Use `studio.admin` on the panel side.
+3. Choose the background, type, corner radius and animation. You can show a button when a condition is met. Test the initial view, tap, navigation and return. The preview uses sample data.
+4. Enable saving if people need to resume later. Review the permissions. Select **Download .rzx** or review the package for installation.
+
+Each side supports up to eight pages including dialogs, with up to 16 elements per page. Narrow containers switch from two columns to one. Animations respect reduced motion. Packages using `1-preview.1` retain their existing contract.
+
+## Sign-in, dashboards and sections
+
+Start from the [SDK 2.0 guide](https://github.com/dizzzable/rezeis/blob/v0.9.7.90/extension-kit/SDK-2.en.md) to edit and build examples locally. Run `node src/cli.mjs slots` to see all 49 placements. Use up to five per package.
+
+| Example | What to try |
+| --- | --- |
+| `studio-entry` | Show available sign-in options first and expand the password form on demand. Customize registration. Plugins cannot read credentials or enable new identity providers |
+| `studio-home` | Replace dashboard shortcuts in the panel. Add device and support links beside native subscription actions in Reiwa |
+| `studio-calculator` | Add a calculator after the plans list in both apps. The panel determines the actual checkout price |
+
+Disable `home-layout` before trying `studio-home`. Only one package may control each dashboard layout. Disable conflicting sign-in packages before switching. Reopen the sign-in page in a separate browser to check it.
+
+## Progress across updates
+
+State is separate for each person, installation and plugin version. Application upgrades preserve it. A new plugin version starts with initial values. Rolling back restores the previous version’s state. Disabling a package stops writes. Merging accounts does not transfer private answers from the removed account.
 
 ## Add a calculator to the profile
 
@@ -51,7 +89,7 @@ Set **Data per hour, MB** to 1000, save the draft and repeat. Expect 60 GB. Appr
 
 ## Apply a temporary fix
 
-Each example at version `1.0.3` targets Rezeis **0.9.7.89**. Install and approve each separately. For a search fix try `https://t.me/Example/` in **Test search input**. Expect the username `Example`. Preview uses no account records.
+Use `transaction-links` 1.0.1 and version 1.0.4 of the other four fixes for Rezeis **0.9.7.90**. Install and approve each separately. For a search fix try `https://t.me/Example/` in **Test search input**. Expect the username `Example`. Preview uses no account records.
 
 | Package | Where to check |
 |---|---|
@@ -59,6 +97,7 @@ Each example at version `1.0.3` targets Rezeis **0.9.7.89**. Install and approve
 | `partner-links` | Search partners with the existing activity filter |
 | `withdrawal-links` | Search withdrawal requests without changing status or amounts |
 | `csv-header` | User CSV starts with column names, omitting the Excel hint |
+| `transaction-links` | Enter `tx:Example` to match transaction ID `Example` in the list and export |
 
 One fix can apply to each function. Changing the panel version restores built-in behavior. Disable obsolete fixes to avoid reactivation after a downgrade.
 
@@ -71,7 +110,7 @@ One fix can apply to each function. Changing the panel version restores built-in
 
 ## Build your own package
 
-Choose a template under **Developers**. Download and unpack the [Extension Kit](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.89/extension-kit.zip). With Node.js 26 in the kit directory run
+Choose a template under **Developers**. Download and unpack the [Extension Kit](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.90/extension-kit.zip). With Node.js 26 in the kit directory run
 
 ```bash
 npm ci --ignore-scripts
@@ -82,4 +121,4 @@ node src/cli.mjs simulate my-tool 60,30,2
 node src/cli.mjs build my-tool
 ```
 
-Set your own ID, publisher and copy before building your first custom version. Find the result in `my-tool/dist`. The [author guide](https://github.com/dizzzable/rezeis/blob/v0.9.7.89/extension-kit/README.en.md) covers controls, grants and the `logic.wat` format. WebAssembly runs in a separate process with numeric arguments and no access to panel files, the database or the network.
+Set your own ID, publisher and copy before building your first custom version. Find the result in `my-tool/dist`. The [author guide](https://github.com/dizzzable/rezeis/blob/v0.9.7.90/extension-kit/README.en.md) covers controls, grants and the `logic.wat` format. WebAssembly runs in a separate process with numeric arguments and no access to panel files, the database or the network.
