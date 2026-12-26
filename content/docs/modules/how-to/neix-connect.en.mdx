@@ -16,6 +16,28 @@ moduleGroup: system
 Public Rezeis 0.9.7.91 and Reiwa 0.9.7.73 images omit the adapter. Use the separate operator distribution for setup. While the pilot is active, NEIX may refuse a project even with an active Premium plan. Use test subscriptions for sign-in and renewal checks.
 </Callout>
 
+## What the Install button does
+
+On a compatible build, open **Extensions → Official extensions → NEIX Premium**. The catalog already includes the signed `.rzx` file. Rezeis verifies its Ed25519 signature against the embedded publisher public key. An altered package or a signature from a different key fails verification.
+
+| Requirement | Purpose |
+| --- | --- |
+| Compatible Rezeis and Reiwa builds | Both include the code that talks to NEIX. A Docker image packages the panel or cabinet itself. Operators do not need a separate NEIX server. |
+| Official SDK 3.2 package | Defines available sections, actions and requested permissions for the owner to approve in the panel. |
+| Project authorization in NEIX | Determines whether a specific cabinet can use Connect. A valid signature and an active plan alone cannot enroll a project. |
+
+Operators already running the compatible distribution can install or update a profile without replacing images each time. On standard GitHub builds, uploading a single file through Sandboxed plugins cannot add the missing integration. The pilot requires both compatible builds and project access.
+
+Publisher public key fingerprint (SHA-256, Ed25519 SPKI DER)
+
+`7b6a118ea65924e45b7992fc503701c09bbc2c47d9040249cb11f3395e377cc0`
+
+## Why Connect is still in a pilot
+
+[NEIX 0.9.2](https://github.com/dizzzable/neix/releases/tag/v0.9.2) is available to everyone. Connect sign-in and personal notifications are enabled for one pilot project. Premium alone does not enroll a new project. Regular Reiwa sign-in and SDK 3.1 calculators work independently of Connect.
+
+Local tests covered subscription selection, account isolation, duplicate events, revocation and renewal with a simulated payment. Before expanding the pilot, we still need to verify sign-in on a physical ARM Android phone, delivery through external push services and a real payment.
+
 ## Operator distribution with Plugin SDK 3.2
 
 Upgrade the Rezeis API and worker, Reiwa and its bot to compatible images once. Back up the database, encryption key, current images and deployment settings. Reiwa needs a public HTTPS domain on the standard port and signed internal requests to Rezeis. Installing a compatible profile needs no changes to NEIX environment variables, rebuild or restart.
