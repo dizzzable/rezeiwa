@@ -8,12 +8,12 @@ moduleGroup: system
 
 | What you see in Rezeis | Instructions |
 | --- | --- |
-| **Extensions → Official extensions → NEIX Premium** | Follow the operator setup below. |
+| **Extensions → Official extensions → NEIX Premium** | Install the signed plugin here. Skip the image setup if the matching Reiwa version is already running. |
 | **WEB Reiwa → NEIX Connect** in 0.9.7.90 with 0.9.7.72 | Follow the built-in pilot instructions at the end of this page. |
-| Neither section appears | Check the owner's permissions and installed images. The new base build has no NEIX adapter. |
+| Neither section appears | Check DEV permissions, the release notes and the server catalog policy. Source-only builds do not include the adapter. |
 
 <Callout type="warn">
-Public Rezeis 0.9.7.91 and Reiwa 0.9.7.73 images omit the adapter. Use the separate operator distribution for setup. While the pilot is active, NEIX may refuse a project even with an active Premium plan. Use test subscriptions for sign-in and renewal checks.
+The published 0.9.7.91 and 0.9.7.73 images predate the integrated catalog. Wait for a release that explicitly includes it, then update both services normally. Approval for the Connect pilot is separate.
 </Callout>
 
 ## What the Install button does
@@ -26,7 +26,7 @@ On a compatible build, open **Extensions → Official extensions → NEIX Premiu
 | Official SDK 3.2 package | Defines available sections, actions and requested permissions for the owner to approve in the panel. |
 | Project authorization in NEIX | Determines whether a specific cabinet can use Connect. A valid signature and an active plan alone cannot enroll a project. |
 
-Operators already running the compatible distribution can install or update a profile without replacing images each time. On standard GitHub builds, uploading a single file through Sandboxed plugins cannot add the missing integration. The pilot requires both compatible builds and project access.
+In a compatible official release, use the existing Rezeis and Reiwa services. Installation, disabling, profile updates and rollback do not require replacing images, a restart or third-party preview. The catalog checks the publisher and package before requesting owner confirmation. New server capabilities may require a future platform update.
 
 Publisher public key fingerprint (SHA-256, Ed25519 SPKI DER)
 
@@ -38,9 +38,9 @@ Publisher public key fingerprint (SHA-256, Ed25519 SPKI DER)
 
 Local tests covered subscription selection, account isolation, duplicate events, revocation and renewal with a simulated payment. Before expanding the pilot, we still need to verify sign-in on a physical ARM Android phone, delivery through external push services and a real payment.
 
-## Operator distribution with Plugin SDK 3.2
+## Install from the official catalog
 
-Upgrade the Rezeis API and worker, Reiwa and its bot to compatible images once. Back up the database, encryption key, current images and deployment settings. Reiwa needs a public HTTPS domain on the standard port and signed internal requests to Rezeis. Installing a compatible profile needs no changes to NEIX environment variables, rebuild or restart.
+Use the DEV owner account with permission to edit settings. For Connect, verify the cabinet HTTPS domain, signed internal requests and the project approval. NEIX keys do not belong in environment files. Installing the plugin alone does not subscribe you to Premium, send messages or enable sign-in.
 
 1. Sign in as the active DEV owner with permission to edit settings. In **Extensions**, choose **NEIX Premium → Install**. Review the publisher, version and permissions. Confirm using your password or second factor.
 2. Choose **Connect account**. Copy the challenge into **NEIX keys → Connect panel** and grant Connect permission. Enter the provider ID and one-time code in Rezeis. Keep this code out of support tickets.

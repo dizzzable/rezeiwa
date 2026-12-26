@@ -7,7 +7,7 @@ import { preview } from 'vite';
 const cases = [
   ['docs/modules/how-to/neix-connect/index.html', 'en/docs/modules/how-to/neix-connect/index.html', 'Какая у вас сборка', 'Identify your installation', 'Продолжить подключение', 'Resume setup'],
   ['docs/modules/how-to/extensions/index.html', 'en/docs/modules/how-to/extensions/index.html', 'Как выбрать формат', 'Choose the package format', 'Изолированные плагины', 'Sandboxed plugins'],
-  ['docs/getting-started/updating/index.html', 'en/docs/getting-started/updating/index.html', 'Комплект оператора с NEIX', 'NEIX operator distribution', '20261226050000_extension_source_envelope', '20261226050000_extension_source_envelope'],
+  ['docs/getting-started/updating/index.html', 'en/docs/getting-started/updating/index.html', 'NEIX и официальный каталог', 'NEIX and the official catalog', '20261226050000_extension_source_envelope', '20261226050000_extension_source_envelope'],
   ['docs/getting-started/installation/index.html', 'en/docs/getting-started/installation/index.html', 'Установка', 'Installation', 'Где установить панель и кабинет?', 'Where will the panel and cabinet run?'],
   ['docs/panel/payments/index.html', 'en/docs/panel/payments/index.html', 'Платежи и шлюзы', 'Payments and gateways', 'Telegram Stars', 'Telegram Stars'],
   ['docs/bot/bot-map/index.html', 'en/docs/bot/bot-map/index.html', 'Карта бота', 'Bot map', 'Четыре типа узлов', 'Node kinds'],

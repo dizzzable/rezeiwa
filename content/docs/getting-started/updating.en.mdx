@@ -8,9 +8,11 @@ icon: RefreshCw
 
 Read the [Rezeis](https://github.com/dizzzable/rezeis/releases) and [Reiwa](https://github.com/dizzzable/reiwa/releases) release notes. Check for new variables and pinned image tags: `pull` fetches the configured tag. Create a full panel backup and store it off the VPS.
 
-## NEIX operator distribution
+## NEIX and the official catalog
 
-These steps cover the private distribution with the official catalog. Check the images selected by Compose. Keep the panel and cabinet override files supplied with the private distribution and use them on every start. The public image commands below can replace an adapter-enabled build.
+If your release includes the official catalog, update Rezeis and Reiwa normally. Install **NEIX Premium** in Extensions without replacing images, rebuilding or restarting. The public releases 0.9.7.91 and 0.9.7.73 predate this feature.
+
+**Existing private pilot installations.** Check the images selected by Compose. Keep the panel and cabinet override files supplied with the private distribution and use them on every start. The public image commands below can replace an adapter-enabled build.
 
 1. Verify the database backup, encryption key and previous images. Finish pairing and pause old jobs.
 2. The operator distribution adds seven migrations after 0.9.7.90. Update the API and worker together. Check that `20261226050000_extension_source_envelope` has applied and no migrations remain pending.
