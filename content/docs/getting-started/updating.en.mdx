@@ -8,6 +8,16 @@ icon: RefreshCw
 
 Read the [Rezeis](https://github.com/dizzzable/rezeis/releases) and [Reiwa](https://github.com/dizzzable/reiwa/releases) release notes. Check for new variables and pinned image tags: `pull` fetches the configured tag. Create a full panel backup and store it off the VPS.
 
+## NEIX operator distribution
+
+These steps cover the release candidate with the official catalog. Check the images selected by Compose. Keep the panel and cabinet override files supplied with the private distribution and use them on every start. The public image commands below can replace an adapter-enabled build.
+
+1. Verify the database backup, encryption key and previous images. Finish pairing and pause old jobs.
+2. The candidate adds seven migrations after 0.9.7.90. Update the API and worker together. Check that `20261226050000_extension_source_envelope` has applied and no migrations remain pending.
+3. Upgrade Reiwa and its bot from the same distribution. Verify [Connect sign-in](/docs/modules/how-to/neix-connect), subscriptions and revocation. Approve permissions again after changing the profile version. Cancelled sends will not resume automatically.
+
+Roll back using compatible images for both applications. Disabling the extension retains PostgreSQL data. Reconcile any subsequent payments before restoring an earlier database snapshot.
+
 ## Update Rezeis first
 
 For [Rezeis v0.9.7.90](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.90) and [Reiwa v0.9.7.72](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.72), update **the panel and worker** together. Disable any [temporary fixes](/docs/modules/how-to/extensions) first. After the upgrade, check whether you still need them. The four existing examples now use version 1.0.4. The new transaction search example uses 1.0.1.

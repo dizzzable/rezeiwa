@@ -1,16 +1,36 @@
 ---
 title: "Extensions and plugins"
-description: "Set up Plugin SDK 2.0, change sign-in, publish a private test tab and restore a previous version."
+description: "Choose an SDK format, verify a signature, install an extension and roll back."
 moduleGroup: system
 ---
 
 **Rezeis → System → Extensions** (`/extensions`) manages layouts, interactive tabs and temporary fixes for Rezeis and Reiwa. Subscribers open their cabinet as usual.
 
+## Choose the package format
+
+| Format | Use it for | Installation |
+| --- | --- | --- |
+| SDK 2.0 | Tabs, sign-in layouts, workflows and temporary fixes | Use the standard registry on a compatible panel. |
+| SDK 3.0 | New server handlers and integrations | Use a reviewed platform build. The running panel cannot install a source package. |
+| SDK 3.1 | Isolated numeric calculations in cards | Review a signed package from a trusted publisher under **Sandboxed plugins**. |
+| SDK 3.2 | Features of an installed adapter | Use a signed profile in the compatible build's official catalog. |
+
+The 3.x formats describe the next release. Check which features your build supports. **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)** require the operator distribution with the adapter included. The official catalog works independently of the third-party extension preview.
+
+## Sandboxed plugins
+
+1. Enable `REZEIS_EXTENSIONS_PREVIEW` and configure `REZEIS_HOT_PUBLISHERS` on each API instance. The server administrator obtains a public key through a trusted channel and binds it to a publisher, extension ID and permitted operations. See `extension-kit/SDK-3.1.md` in the development kit for the schema.
+2. Sign in as a DEV administrator with permission to edit settings. Choose **Sandboxed plugins → Review .rzx**. Packages are limited to 18 KiB. Check the publisher, version, digest and requested permissions. Confirm installation with your password or second factor.
+3. A newly installed package is disabled. Approve permissions separately to activate it. The dashboard and subscriber profile each have four places shared by ordinary and sandboxed cards. Disable a card before adding a fifth.
+4. Approve permissions again after updating or rolling back. Restoring a removed package with retained data requires the same signed file.
+
+The isolated process receives numbers. It has no access to account credentials, databases, network or server files. A trusted panel component displays approved aggregate metrics to the operator.
+
 <Callout type="warn">
-This is a preview. Start on a test instance and choose a trusted source. SHA-256 helps compare files but cannot verify the publisher. Everyone signed in can see profile copy, images and codes. Keep internal instructions and secrets out of public content.
+This section covers SDK 2.0. Start on a test instance and choose a trusted source. SHA-256 helps compare files but cannot verify the publisher. Everyone signed in can see profile copy, images and codes. Keep internal instructions and secrets out of public content.
 </Callout>
 
-## Enable on a test instance
+## SDK 2.0 on a test instance
 
 1. Save a PostgreSQL backup off the host. [Upgrade](/docs/getting-started/updating) Rezeis and its worker to **v0.9.7.90**. Confirm that migrations `20261214010000_extension_registry` and both `20261224180000_extension_progress` and `20261224190000_extension_studio` applied. Upgrade all Reiwa instances to **v0.9.7.72**.
 2. Set `REZEIS_EXTENSIONS_PREVIEW=true` in the Rezeis API environment. The standard deployment uses the panel's `.env` file. In the panel directory run `docker compose up -d --force-recreate rezeis`. Apply this setting to every panel API instance.
