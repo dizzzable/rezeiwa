@@ -24,7 +24,15 @@ Under **File**, export or select JSON up to 10 MB. Files include cabinet appeara
 
 ## Continuous card background
 
-Go to **WEB Reiwa → Subscription card → Animated Card Background**. Select an effect, adjust opacity and check the subscription number, expiry and usage for readability. An individual slot override takes priority. Choose inheritance for that slot to use the global background. Save and open an existing subscription in the cabinet.
+Open **WEB Reiwa → Subscription card → Reiwa Shader Studio**. Search all 106 backgrounds by English or Russian name or ID. The heart saves favorites in this browser. Use **Preview** to hide the text or play a slideshow of the filtered collection. **Choose** adds the preview to the draft. **Compare** pins the first sample while you adjust the second one.
+
+1. Under **Subscription background after purchase**, choose the default or a plan. Select **Customize plan** to create an override.
+2. Choose an effect and opacity. The 40 new shaders offer speed, direction, scale, brightness, pointer response and three colors. **Soft highlights behind text** limits reflections near the labels. Disable it for the original material. **Theme colors** follows the active primary color. For **Brand** effects, use a transparent PNG as the card or project logo. Unreadable images fall back to the Reiwa mark.
+3. Check the subscription number, expiry and usage in both light and dark themes. **Save**, then open an existing subscription.
+
+**Priority** runs from plan to position to global default. The plan ID follows the subscription when it moves. Positional gradients stay in place. Choosing no effect stops animation on that plan. **Inherit again** removes the override.
+
+Tariff cards control the store before purchase. **Copy from store** and **Copy to store** transfer the effect settings once. The two designs remain independent afterwards. A store texture image takes priority over its animation. Update both applications before configuring new effects.
 
 The selected background plays while the card is visible. You can check it without placing an order. After a temporary graphics context loss, the cabinet tries to restore the effect. A device without the required WebGL version gets a lighter background using the selected palette. This fallback stays still when reduced motion is enabled. Check a device by switching away and back, rotating the screen and changing subscriptions.
 
