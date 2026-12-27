@@ -12,6 +12,22 @@ moduleGroup: cabinet
 
 A new cabinet with no saved branding starts with **Reiwa · Default** and dynamic navigation. Upgrading does not replace existing branding. Choose Reiwa in **WEB Reiwa → Brand → Theme presets**, review the preview and only save after comparing. Check navigation mode and whether users can change the colour mode separately.
 
+## Versions & compare
+
+Use the arrows beside **Versions & compare** to undo and redo edits before saving. Applying a preset counts as one step. To resume later, open **Drafts**, enter a name and save a copy. Each administrator can keep up to six drafts in this browser. Clearing site data removes them.
+
+1. In **Compare**, review the saved appearance beside your changes. Choose phone, tablet or desktop and an available light or dark mode. The preview uses demo content. Aim for 4.5∶1 contrast for ordinary text. Check animated backgrounds separately.
+2. To restore a version, open **History**, choose the snapshot before the relevant save and click **Compare → Load into editor**. Review the sections and click **Save**. You need permission to edit settings. The panel retains up to 12 previous versions starting with this update, with a combined budget of 24 MB. Old images still need their original files.
+3. If another administrator has changed the appearance, click **Refresh and keep edits**, compare both versions and check overlapping changes before saving again.
+
+Under **File**, export or select JSON up to 10 MB. Files include cabinet appearance, navigation and Motion Studio settings. Admin panel settings stay private. Uploaded images and videos are saved as links. When moving a theme to another panel, check asset addresses, QR logos and plan IDs. Allow external images only from trusted domains. Importing or restoring changes the form only until you click **Save**.
+
+## Continuous card background
+
+Go to **WEB Reiwa → Subscription card → Animated Card Background**. Select an effect, adjust opacity and check the subscription number, expiry and usage for readability. An individual slot override takes priority. Choose inheritance for that slot to use the global background. Save and open an existing subscription in the cabinet.
+
+The selected background plays while the card is visible. You can check it without placing an order. After a temporary graphics context loss, the cabinet tries to restore the effect. A device without the required WebGL version gets a lighter background using the selected palette. This fallback stays still when reduced motion is enabled. Check a device by switching away and back, rotating the screen and changing subscriptions.
+
 ## Subscription animations
 
 Open **WEB Reiwa → Motion Studio**. Configure **Creation** and **Deletion** separately. Each has 20 effects and **No animation**. The existing Classic behavior remains the default. Returning customers see existing subscriptions immediately.
@@ -27,6 +43,10 @@ For example, choose Iris for trials, Constellation for VIP plans and a random ch
 **Automatic** reduces load when rendering slows down. **Economy** caps resolution and frame rate, while **High** favors more detail. The device’s reduced-motion preference takes priority. Turning it on stops complex effects in the open dashboard or preview without a page reload. Optional haptics work on supported devices after successful completion. The animation never confirms creation or removal. Failed removal restores the card.
 
 The preview uses demo content. The animation uses the colors and stops of the theme’s linear and radial gradients. The temporary layer can simplify blur, video and dynamic backgrounds. If the creation effect loads too late, the new card fades in without restarting the animation. The normal themed card returns after the effect. Update both applications to manage effects. Older cabinet versions keep their previous animations.
+
+### Cabinet interface motion
+
+In **Cabinet interface**, choose the behavior of buttons, page transitions, standard dialogs and sheets, navigation, balance and statistics, and payment confirmation. Each setting supports Theme default, Gentle, Expressive and No animation. Existing subscriptions remain immediately available on entry and return. Theme default keeps the original behavior. Balances switch to their new values without showing intermediate amounts. Payment confirmation follows a successful server response. These options do not control custom plugin animations.
 
 ## Profile pictures
 

@@ -17,6 +17,30 @@ moduleGroup: system
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
 
+## Check before updating
+
+Open **Diagnostics** in the standard registry. Enter the target Rezeis version as four numbers separated by dots. Leave the field blank to check the running version. Hotfixes require an exact panel version. Other packages are checked against the installed SDK, saved settings and current capabilities of the connected Reiwa. Test the actual pair on a staging system before updating.
+
+When uploading a package, review new permissions and try different preview widths and themes. Preview changes are private. Standard and sandbox cards share four positions per slot. Sign-in screens, layouts and hotfix targets have separate restrictions. A new package can be stored disabled until space becomes available. The server checks grants and capacity again at activation.
+
+**Diagnostics** shows the total size of stored archives and version count. Calls, failures and elapsed time include wait time and cover only the current revision on the current API process. They do not measure CPU or RAM usage. Counters start over on restart, update or permission changes. For your own sandbox cards open **Package history** under **Sandboxed plugins**. Their counters include permitted broker operations.
+
+### Restore a specific version
+
+Save edits and disable the standard package. Open **Versions → Package history**, verify the upload date, version and SHA-256, then select **Restore** and confirm. The server rechecks the archive and validates the current settings. A failed check leaves the installation unchanged. Previous permissions stay revoked. Review the settings and approve permissions before enabling the plugin.
+
+SDK 3.1 history is restricted to the installation owner. Restoring a version requires identity confirmation. The server checks the signature and the publisher’s current permissions. Reopen the card if the installation changed elsewhere.
+
+### Safe startup
+
+If an extension disrupts the interface, set `REZEIS_EXTENSIONS_SAFE_MODE=1` in the environment of every Rezeis API and worker instance. Recreate these containers with the new environment. Keep `REZEIS_EXTENSIONS_PREVIEW` enabled for management access.
+
+1. Confirm the safe mode message in **Extensions → Diagnostics**. Standard and sandbox packages are paused, including installation and activation. Stored grants, settings and progress remain intact.
+2. Disable only the affected plugin. This revokes its grants. You can disable a standard package from Diagnostics even if its contents are damaged. Sandbox plugins must be disabled by their owner.
+3. Remove the flag from every instance, recreate the containers and reload open pages. Other enabled plugins will resume.
+
+Safe mode does not turn off official SDK 3.2 adapters. Their owner manages them in the separate catalog.
+
 ## Sandboxed plugins
 
 Try the [device quote example](https://github.com/dizzzable/rezeis/blob/v0.9.7.91/extension-kit/recipes/device-quote.mjs) included in Extension Kit. Run `npm ci` and `node --test test/hot.test.mjs` in the extracted kit. The test signs the card with a temporary key. Three devices at 75 RUB give a 225 RUB quote. The price is fixed at build time. To install your own version, choose your identifiers and sign it with your publisher key offline.

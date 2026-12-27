@@ -15,13 +15,26 @@ moduleGroup: sales
 | Field | What it changes |
 |---|---|
 | **Currency** | the selected term needs a matching price. |
-| **Minimum and markup** | transaction threshold and possible adjustment to the total. |
+| **Amount per payment** | inclusive minimum and maximum totals in the gateway currency. |
 
 ## Steps
 
 1. Open Configuration → Payment gateways. Select a provider and open its settings using the gear icon.
 2. Review required provider fields, currency, minimum and method against the gateway catalogue. Leave incomplete methods disabled.
 3. In Reiwa inspect a term and payment methods without paying. Check available options and total.
+
+## Amount after discounts
+
+Enter the limits agreed for this terminal. For example, if it accepts 100 to 19,000 RUB, set the minimum to 100 and the maximum to 19000. At 25 RUB the cabinet suggests a different payment method. At 100 RUB the amount is valid. Leave either field empty to remove that bound. Re-enter the limits after changing currency.
+
+Limits apply to new subscriptions, upgrades, add-ons and renewals. For combined renewals they apply to the invoice total. The panel checks the final quote before creating a new invoice. Free purchases bypass the provider. Existing invoices and active provider subscriptions retain their terms.
+
+## Connection and callbacks
+
+1. Save your changes and check API access. For YooKassa the panel reads the shop information. For Platega it reads the status of an earlier completed payment with an available transaction ID. Antilopay has a separate key check. These checks do not create a payment. Other gateways may require verification with the provider.
+2. Compare the public HTTPS callback URL with the URL registered in the provider dashboard. Check the confirmation box and save. When the address changes the panel prompts you to update it and check again. You still need to update the provider dashboard yourself.
+3. With webhook read permission, check the last successfully processed incoming notification and any later failure or pending event. Tracking covers new payment callbacks accepted through the public route since the update. Status polling, historical rows without an origin and separate provider subscription notifications are excluded.
+4. Open an operation in Payments. In Payment history, compare invoice creation, logged events, the current status and the fulfillment stamp. Viewing events requires webhook read permission. Successful callback processing alone does not establish a successful payment.
 
 ## Example
 
