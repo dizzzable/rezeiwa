@@ -19,7 +19,7 @@ run on separate machines.
 ## Software
 
 - Docker Engine 24+ and Docker Compose v2 (`docker compose`, not `docker-compose`).
-- PostgreSQL — containerised or external.
+- PostgreSQL 18 in the new Compose template, or an external server. Existing 17 volumes require a separate transfer before switching major versions.
 - Valkey or Redis — queues and cache.
 - A reverse proxy with TLS: Nginx, Caddy, Angie or Traefik. [Choose a layout and start installation](/en/docs/getting-started/installation).
 

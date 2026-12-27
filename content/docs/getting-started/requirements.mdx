@@ -19,7 +19,7 @@ icon: ListChecks
 ## Программное обеспечение
 
 - Docker Engine 24+ и Docker Compose v2 (`docker compose`, не `docker-compose`).
-- PostgreSQL — в контейнере или внешний.
+- В новом шаблоне Compose используется PostgreSQL 18. Можно подключить внешний сервер. Для существующего тома PostgreSQL 17 нужен отдельный перенос до смены основной версии.
 - Valkey или Redis — очереди и кэш.
 - Обратный прокси с TLS: Nginx, Caddy, Angie или Traefik. [Выбрать схему и начать установку](/docs/getting-started/installation).
 

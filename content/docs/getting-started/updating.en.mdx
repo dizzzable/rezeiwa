@@ -8,6 +8,12 @@ icon: RefreshCw
 
 Read the [Rezeis](https://github.com/dizzzable/rezeis/releases) and [Reiwa](https://github.com/dizzzable/reiwa/releases) release notes. Check for new variables and pinned image tags: `pull` fetches the configured tag. Create a full panel backup and store it off the VPS.
 
+## Moving from PostgreSQL 17 to 18
+
+Check the installed Compose file first. The new template mounts the parent directory at `/var/lib/postgresql`. Never reuse the 17 data directory as an 18 cluster. Keep a verified off-host backup, stop writers, transfer into a new volume and check the restore before switching the panel and worker. The transfer helper leaves the previous volume offline and unchanged. Preserve the Compose override when updating. For external PostgreSQL, use the database provider's upgrade process.
+
+[Transfer checklist and rollback](https://github.com/dizzzable/rezeis/blob/main/docs/install/postgresql-18.md#english)
+
 ## NEIX and the official catalog
 
 If your release includes the official catalog, update Rezeis and Reiwa normally. Install **NEIX Premium** in Extensions without replacing images, rebuilding or restarting. The public releases 0.9.7.91 and 0.9.7.73 predate this feature.
