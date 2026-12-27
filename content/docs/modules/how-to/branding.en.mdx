@@ -12,6 +12,22 @@ moduleGroup: cabinet
 
 A new cabinet with no saved branding starts with **Reiwa · Default** and dynamic navigation. Upgrading does not replace existing branding. Choose Reiwa in **WEB Reiwa → Brand → Theme presets**, review the preview and only save after comparing. Check navigation mode and whether users can change the colour mode separately.
 
+## Subscription animations
+
+Open **WEB Reiwa → Motion Studio**. Configure **Creation** and **Deletion** separately. Each has 20 effects and **No animation**. The existing Classic behavior remains the default. Returning customers see existing subscriptions immediately.
+
+1. Click a name to select a single effect. Use **+** to add effects to a random pool. The check mark removes an effect while at least one choice remains. Favorites stay in the operator’s browser.
+2. Play, scrub or loop the preview. Use **Compare** to view two effects and **Use B** to apply the alternative. Preview speed affects only the editor. Set the actual duration separately, from 0.4 to 6 seconds.
+3. Adjust duration, color, intensity, particle count and glow for the pool. Available controls vary by effect. **Use theme color** follows the current primary color. For multiple card designs, select the position to preview.
+4. Use **Add rule** to target a plan, subscription type or device. Place specific rules above broad ones. Arrows change priority within the current event. A plan rule requires a known plan ID. The mobile device group includes screens up to 767 pixels wide or devices with a coarse primary pointer.
+5. Click **Save** at the top. Changes stay in the editor until saved.
+
+For example, choose Iris for trials, Constellation for VIP plans and a random choice between Particles and Origami for other purchases. The first matching rule wins. Additional purchases have a separate creation condition. Deletion distinguishes trials from paid subscriptions. Renewals and plan changes do not trigger creation.
+
+**Automatic** reduces load when rendering slows down. **Economy** caps resolution and frame rate, while **High** favors more detail. The device’s reduced-motion preference takes priority. Optional haptics work on supported devices after successful completion. The animation never confirms creation or removal. Failed removal restores the card.
+
+The preview uses demo content. The transient animation layer can simplify complex gradients, blur, video and dynamic backgrounds. The normal themed card returns after the effect. Update both applications to manage effects. Older cabinet versions keep their previous animations.
+
 ## Profile pictures
 
 In **WEB Reiwa → Navigation → Profile pictures**, choose where profile images can come from. Save the settings and check the [subscriber profile](/docs/modules/how-to/profile).
