@@ -16,21 +16,23 @@ Check the installed Compose file first. The new template mounts the parent direc
 
 ## NEIX and the official catalog
 
-If your release includes the official catalog, update Rezeis and Reiwa normally. Install **NEIX Premium** in Extensions without replacing images, rebuilding or restarting. The public releases 0.9.7.91 and 0.9.7.73 predate this feature.
+The official [Rezeis 0.9.7.92](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.92) + [Reiwa 0.9.7.74](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.74) images include the NEIX adapter. Upgrade both applications once. Install the profile under **Extensions → Official extensions** without restarting the services. A source build does not contain the private adapter.
 
-**Existing private pilot installations.** Check the images selected by Compose. Keep the panel and cabinet override files supplied with the private distribution and use them on every start. The public image commands below can replace an adapter-enabled build.
+**Upgrading a private installation.** Check your Compose overrides. An override may keep an older image even after you upgrade the base file. Preserve the previous configuration, image digests, database and encryption key for rollback.
 
 1. Verify the database backup, encryption key and previous images. Finish pairing and pause old jobs.
-2. The operator distribution adds seven migrations after 0.9.7.90. Update the API and worker together. Check that `20261226050000_extension_source_envelope` has applied and no migrations remain pending.
+2. Update the API and worker together. Verify migrations through `20261227020000_branding_revisions`.
 3. Upgrade Reiwa and its bot from the same distribution. Verify [Connect sign-in](/docs/modules/how-to/neix-connect), subscriptions and revocation. Approve permissions again after changing the profile version. Cancelled sends will not resume automatically.
 
 Roll back using compatible images for both applications. Disabling the extension retains PostgreSQL data. Reconcile any subsequent payments before restoring an earlier database snapshot.
 
 ## Update Rezeis first
 
-**Public images disable the built-in NEIX pilot.** For [Rezeis v0.9.7.91](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.91) and [Reiwa v0.9.7.73](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.73), update **the panel and worker** together. Disable any [temporary fixes](/docs/modules/how-to/extensions) first. After the upgrade, check whether you still need them. The four existing examples now use version 1.0.5. The transaction search example uses 1.0.2.
+Before installing [Rezeis 0.9.7.92](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.92) + [Reiwa 0.9.7.74](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.74), disable temporary fixes for the previous release. Check [plugin compatibility](/docs/modules/how-to/extensions) and enable only the fixes you still need.
 
-Upgrading from 0.9.7.90 applies seven migrations through `20261226050000_extension_source_envelope`. They preserve data for optional adapters and extend the package registry. The migrations grant no access.
+Since 0.9.7.91 three migrations add indexes for notifications and transactions and store branding revisions. The last is `20261227020000_branding_revisions`.
+
+The previous update from 0.9.7.90 to 0.9.7.91 includes seven migrations through `20261226050000_extension_source_envelope`. They preserve data for optional adapters and extend the package registry. The migrations grant no access.
 
 When upgrading from Rezeis 0.9.7.89, verify the six earlier migrations. They apply even if the features stay off.
 

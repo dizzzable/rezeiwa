@@ -1,6 +1,6 @@
 ---
 title: "NEIX Connect"
-description: "Connect Reiwa through the official catalog, choose access levels and keep an existing pilot installation."
+description: "Install NEIX Premium and connect Reiwa with explicit account and device approval."
 moduleGroup: system
 ---
 
@@ -13,7 +13,7 @@ moduleGroup: system
 | Neither section appears | Check DEV permissions, the release notes and the server catalog policy. Source-only builds do not include the adapter. |
 
 <Callout type="warn">
-The published 0.9.7.91 and 0.9.7.73 images predate the integrated catalog. Wait for a release that explicitly includes it, then update both services normally. Approval for the Connect pilot is separate.
+Update to [Rezeis 0.9.7.92](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.92) + [Reiwa 0.9.7.74](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.74) or later using the official Docker images. The 0.9.7.91 and 0.9.7.73 pair did not contain the adapter. A profile file alone cannot add it.
 </Callout>
 
 ## What the Install button does
@@ -32,11 +32,11 @@ Publisher public key fingerprint (SHA-256, Ed25519 SPKI DER)
 
 `7b6a118ea65924e45b7992fc503701c09bbc2c47d9040249cb11f3395e377cc0`
 
-## Why Connect is still in a pilot
+## Access and the signed profile
 
-[NEIX 0.9.2](https://github.com/dizzzable/neix/releases/tag/v0.9.2) is available to everyone. Connect sign-in and personal notifications are enabled for one pilot project. Premium alone does not enroll a new project. Regular Reiwa sign-in and SDK 3.1 calculators work independently of Connect.
+For NEIX 0.9.3, Connect is available to Premium providers after explicit authorization of a project and its verified domain. Ensure the provider has enabled Connect and approved this key. Each subscriber chooses their own access.
 
-Local tests covered subscription selection, account isolation, duplicate events, revocation and renewal with a simulated payment. Before expanding the pilot, we still need to verify sign-in on a physical ARM Android phone, delivery through external push services and a real payment.
+First installation uses **Install 2.2.0** in the catalog. For an older profile, disable it, use the [signed update](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.92/neix-full-2.2.0.rzx) in the official catalog, review the permissions and confirm. Do not upload it as a third-party widget. Check the restored connection, then explicitly enable sign-in.
 
 ## Install from the official catalog
 
@@ -54,7 +54,13 @@ Use the DEV owner account with permission to edit settings. For Connect, verify 
 
 After a connection failure, check the status in **Extensions** and choose **Resume setup** for the same project. A lost credential response can be replayed for five minutes. Once keys have been saved, Rezeis resumes profile verification. After expiry, revoke unused access in NEIX before clearing the request in Rezeis. Clearing a request only removes the local pending state.
 
-## Subscriber access
+## Premium workspace
+
+Use the setup wizard to check permissions, the portal address, sign-in and notification delivery. The local sample does not send anything. Assign verified domains to projects before selecting recipients. Preview the audience, check media and schedule delivery in the right time zone. Review pending schedules after a permission change.
+
+Enable renewal reminders separately. A fulfilled renewal stops its pending reminders. Traffic warnings require subscriber consent in Reiwa. An unlimited subscription does not trigger a low-traffic warning.
+
+## How subscribers choose access
 
 Start linking in NEIX, sign in through the browser, compare codes and select the subscriptions to link. Cancel if the codes differ. Selecting a channel in Reiwa and granting notification permission on the phone are separate decisions.
 
@@ -84,7 +90,7 @@ The switch applies to the whole project. There is no built-in participant list. 
 ### Prepare both applications
 
 1. [Update the panel and worker](/docs/getting-started/updating), then the cabinet and bot. Leave `NEIX_CONNECT_ENABLED=false`. Check regular browser sign-in. A Mini App session alone cannot confirm a binding.
-2. Confirm active Premium and pilot eligibility for your NEIX project. Verify and assign the **Reiwa cabinet domain** to that project. Each Rezeis installation supports one project.
+2. Confirm active Premium and explicit authorization for your NEIX project. Verify and assign the **Reiwa cabinet domain** to that project. Each Rezeis installation supports one project.
 3. Check both server clocks and NEIX API availability. Verify all internal Rezeis clients sign requests before enforcing signatures.
 
 ### Register the cabinet in NEIX
