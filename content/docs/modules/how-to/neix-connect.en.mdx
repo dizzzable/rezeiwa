@@ -13,7 +13,7 @@ moduleGroup: system
 | Neither section appears | Check DEV permissions, the release notes and the server catalog policy. Source-only builds do not include the adapter. |
 
 <Callout type="warn">
-Update to [Rezeis 0.9.7.92](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.92) + [Reiwa 0.9.7.74](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.74) or later using the official Docker images. The 0.9.7.91 and 0.9.7.73 pair did not contain the adapter. A profile file alone cannot add it.
+Update to [Rezeis 0.9.7.93](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.93) + [Reiwa 0.9.7.75](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.75) or later using the official Docker images. The 0.9.7.91 and 0.9.7.73 pair did not contain the adapter. A profile file alone cannot add it.
 </Callout>
 
 ## What the Install button does
@@ -34,9 +34,9 @@ Publisher public key fingerprint (SHA-256, Ed25519 SPKI DER)
 
 ## Access and the signed profile
 
-For NEIX 0.9.3, Connect is available to Premium providers after explicit authorization of a project and its verified domain. Ensure the provider has enabled Connect and approved this key. Each subscriber chooses their own access.
+For NEIX 0.9.4, Connect is available to Premium providers after explicit authorization of a project and its verified domain. Ensure the provider has enabled Connect and approved this key. Each subscriber chooses their own access.
 
-First installation uses **Install 2.2.0** in the catalog. For an older profile, disable it, use the [signed update](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.92/neix-full-2.2.0.rzx) in the official catalog, review the permissions and confirm. Do not upload it as a third-party widget. Check the restored connection, then explicitly enable sign-in.
+First installation uses **Install 2.2.0** in the catalog. For an older profile, disable it, use the [signed update](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.93/neix-full-2.2.0.rzx) in the official catalog, review the permissions and confirm. Do not upload it as a third-party widget. Check the restored connection, then explicitly enable sign-in.
 
 ## Install from the official catalog
 
@@ -59,6 +59,19 @@ After a connection failure, check the status in **Extensions** and choose **Resu
 Use the setup wizard to check permissions, the portal address, sign-in and notification delivery. The local sample does not send anything. Assign verified domains to projects before selecting recipients. Preview the audience, check media and schedule delivery in the right time zone. Review pending schedules after a permission change.
 
 Enable renewal reminders separately. A fulfilled renewal stops its pending reminders. Traffic warnings require subscriber consent in Reiwa. An unlimited subscription does not trigger a low-traffic warning.
+
+## Campaign sequences and renewals
+
+Open **NEIX Premium → Campaigns** and select **Delivery → Sequence**. This requires active Premium, the `campaigns` permission and an updated host. Keep your existing 2.2.0 profile.
+
+1. Set a start time and write two to five messages. The first step uses your filters. Later steps can select devices again, target the previous audience or reach people who opened a push or followed its link.
+2. Set each delay from the previous run. A 6-hour cooldown and a 24-hour lifetime allow a dependent step after 6 to 23 hours. Check quiet hours. The UTC offset stays fixed at the first run date.
+3. Preview the audience and estimated times. Counts are upper bounds. Preview again after editing. Switching to iOS requires a fresh push selection.
+4. Confirm and open **Schedule** to monitor or stop future steps. If the connection drops, check the list before creating another sequence.
+
+For personal renewal reminders choose A, B or a 50/50 comparison in Connect rules. Subscribers stay in their assigned group. In **Analytics → From reminder to renewal**, compare sign-ins, quotes, orders, payments and applied renewals. Attribution requires a confirmed source and the same subscription. Refunds leave the success counts.
+
+If the portal cannot load after exchanging the one-time code, retry while the session is valid. If retry is unavailable, open the regular portal. Check worker status, pending events and pending reads in diagnostics.
 
 ## How subscribers choose access
 
