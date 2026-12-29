@@ -10,6 +10,12 @@ moduleGroup: sales
 
 *Demo · Rezeis — Filter by reference and status to separate attempts by the same customer.*
 
+## When a payment stays pending
+
+Open the payment, check its history and request a status update from the gateway. If the answer is uncertain, wait for reconciliation. Late payments are marked separately. Check fulfillment before granting access manually.
+
+For a verified YooKassa hold in `waiting_for_capture`, **Release hold at YooKassa** requires refund permission. Check the order reference, amount and currency before confirming. Recheck the status if the outcome is uncertain. This action is unavailable for ordinary `pending` payments.
+
 ## Fields and controls
 
 | Field | What it changes |
