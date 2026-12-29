@@ -12,6 +12,7 @@ moduleGroup: system
 
 | Format | Use it for | Installation |
 | --- | --- | --- |
+| SDK 3.5 | Games, events and operator-approved rewards | An ordinary `.rzx` on a compatible Rezeis and Reiwa pair. |
 | SDK 3.4 | WebAssembly calculations in the dashboard and profile | A standard `.rzx` for a compatible host. |
 | SDK 3.3 | Multi-file pages, themes, games, modules and temporary fixes | Install a single `.rzx` in the standard registry on updated Rezeis and Reiwa builds. |
 | SDK 2.0 | Tabs, sign-in layouts, workflows and temporary fixes | Use the standard registry on a compatible panel. |
@@ -20,6 +21,38 @@ moduleGroup: system
 | SDK 3.2 | Features of an installed adapter | Use a signed profile in the compatible build's official catalog. |
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
+
+## Games and rewards in SDK 3.5
+
+Games appear in the Reiwa **Profile**. Players explicitly join and select a subscription when required. In Treasure Island the first move gives a key and a chance to win three days. The second trades the key for ten points. Once enabled this example can grant real rewards. Start in Plugin Playground.
+
+### Prepare the installation
+
+1. Back up the database and preserve the index authentication key. Update Rezeis API, worker and Reiwa to compatible builds. Check migration `20261230030000_extension_business`. The standard registry requires the extension preview switch and an active DEV administrator with settings edit access.
+2. In Extension Kit with Node 26 run `node src/cli.mjs simulate examples/treasure-island 1 77`. Test roll 77 wins. Run `node src/cli.mjs build examples/treasure-island` and locate the package under `examples/treasure-island/dist`.
+3. Install disabled. These packages have no publisher signature. Check the source, checksum, descriptions, move costs, reward list and events. Review the code or have a developer review it. The game author supplies any advertised odds.
+4. In **Plugin Playground**, set the virtual account age, plan, balance, payment status, attempts, event or move, counters and roll. Run a step and continue with its result. The preview leaves subscriptions and balances untouched. The live server handles cumulative spending and reversals separately.
+
+### Choose permissions and limits
+
+In **Permissions and economy**, explicitly select each requested grant. Choose eligible plans, minimum account age, paid subscription requirement and daily turns. An empty plan list allows all eligible plans. The paid requirement needs a confirmed purchase, renewal or upgrade for the selected subscription. An add-on purchase alone is insufficient.
+
+For each operation set limits per action, per player per day and month, and per game per month. Point debits have an independent budget. Calendar limits use UTC. Leaving, disabling, refunding or updating does not replenish these budgets. An over-budget move consumes an attempt without debiting points.
+
+Save the rules and confirm activation in **Settings**. Partial grants cannot enable a game. If it asks for unnecessary rights, keep it disabled and request a more limited package. Compatible limits remain as an unapproved draft after disablement. Grant permissions again before reactivating.
+
+### Player experience
+
+- Games can award points, days, gigabytes, device slots, discounts, a personal duration code or an inbox message. Codes are single-use, bound to the owner and valid for 30 days.
+- Spending points requires separate confirmation. The quote is valid for two minutes and bound to the player, subscription, move, price and game revision.
+- Rankings show position and score without names. Games see only approved numbers. To switch subscriptions, leave and rejoin. Progress persists under the same state schema.
+- The server stores three public counters and 64 additional private integers per player and state schema. Packages receive no keys, passwords, direct network or database access. Limited and trusted Connect sessions cannot play.
+
+### Events and reversals
+
+The worker checks in batches every minute. Delays are possible. Events include registration after activation, first purchase, renewal, add-on purchase, qualified referral, daily game profile visit, birthday based on an operator-entered day and month, refund, chargeback, expiry and a 1–720 hour schedule. Schedules use UTC intervals and do not replay all missed intervals. Each move and event has a unique key.
+
+A full refund of a linked payment triggers compensation even after disablement. Partial or contested refunds, spent points, redeemed codes, dependent moves or unverifiable use of extra traffic and device slots pause grants for review. Open **Game log**, disable the game, reconcile the operation and payment, then confirm review. This confirmation itself moves no funds. A change to the refund amount or status reopens the case. The log shows up to 50 entries, prioritizing pending reviews.
 
 ## WASM calculations in SDK 3.4
 
@@ -107,7 +140,7 @@ This section covers SDK 2.0. Start on a test instance and choose a trusted sourc
 
 Download and extract [26 examples](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.93/extension-examples.zip). Start with `org.example.operator-notes-1.0.0.rzx`, a dashboard-only reminder.
 
-1. Click **Install from file** and choose a single `.rzx`. Formats 1-preview.1 and 2.0 allow up to 18 KiB. For 3.3 and 3.4 check the limit for your package type under **Resources**. If you downloaded a ZIP of examples, extract the desired `.rzx` from that ZIP first.
+1. Click **Install from file** and choose a single `.rzx`. Formats 1-preview.1 and 2.0 allow up to 18 KiB. For 3.3–3.5 check the limit for your package type under **Resources**. If you downloaded a ZIP of examples, extract the desired `.rzx` from that ZIP first.
 2. Click **Review extension**. Verify the ID, publisher, version, permissions, both messages and [checksum](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.93/SHA256SUMS.txt). Repeat the review after ten minutes or if the file changes.
 3. Choose **Install disabled**. Open **Settings**, edit both translations and click **Save draft**.
 4. Click **Grant and enable**. Check the requested permissions and confirm. Look for the reminder on the dashboard. It should stay out of Reiwa.
