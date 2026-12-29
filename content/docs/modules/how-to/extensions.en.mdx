@@ -12,6 +12,7 @@ moduleGroup: system
 
 | Format | Use it for | Installation |
 | --- | --- | --- |
+| SDK 3.4 | WebAssembly calculations in the dashboard and profile | A standard `.rzx` for a compatible host. |
 | SDK 3.3 | Multi-file pages, themes, games, modules and temporary fixes | Install a single `.rzx` in the standard registry on updated Rezeis and Reiwa builds. |
 | SDK 2.0 | Tabs, sign-in layouts, workflows and temporary fixes | Use the standard registry on a compatible panel. |
 | SDK 3.0 | New server handlers and integrations | Use a reviewed platform build. The running panel cannot install a source package. |
@@ -19,6 +20,19 @@ moduleGroup: system
 | SDK 3.2 | Features of an installed adapter | Use a signed profile in the compatible build's official catalog. |
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
+
+## WASM calculations in SDK 3.4
+
+Back up the database and preserve the index authentication key. Update Rezeis, the worker and Reiwa to builds supporting 3.4. Verify migration `20261230020000_extension_wasm_policy`.
+
+1. In Extension Kit with Node 26, run `node src/cli.mjs simulate examples/compute-chain 5`. The first stage converts five weeks to 35 days. The second adds two bonus days. Expect 37.
+2. Run `node src/cli.mjs build examples/compute-chain` and choose the file in `examples/compute-chain/dist/` in the standard registry. The package is unsigned. Check its source, checksum and requested permissions.
+3. Check execution order in `compute.modules`. File order in the archive may differ. The first stage takes the user inputs and the next stages take the preceding outputs. Operator parameters remain available throughout.
+4. Install disabled, preview and grant the requested permissions. Users can open the calculator in Profile. Modules have no access to devices, payments or account data.
+
+**Extensions → Resources** allows up to 16 modules of 10 MiB each within a 50 MiB total archive limit. Configure combined linear memory from 16 to 128 MiB, total execution time from 100 to 5000 ms, and one to three concurrent calls per plugin per API process. Defaults are 32 MiB, 1500 ms and one call. Node and compiler overhead are separate. New WASM policies also apply to installed 3.4 revisions. Earlier `compute-v1` modules keep their 4 KiB limit.
+
+By default, three violations within the last ten minutes disable the plugin. Choose a threshold from 2 to 20. Busy workers, previews of disabled versions and infrastructure failures do not count. Open **Resources**, check the reason, roll back if necessary, test and explicitly grant permissions again. The example only calculates days and leaves the subscription unchanged.
 
 ## SDK 3.3 packages
 
@@ -93,7 +107,7 @@ This section covers SDK 2.0. Start on a test instance and choose a trusted sourc
 
 Download and extract [26 examples](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.93/extension-examples.zip). Start with `org.example.operator-notes-1.0.0.rzx`, a dashboard-only reminder.
 
-1. Click **Install from file** and choose a single `.rzx`. Formats 1-preview.1 and 2.0 allow up to 18 KiB. For 3.3 check the limit for your package type under **Resources**. If you downloaded a ZIP of examples, extract the desired `.rzx` from that ZIP first.
+1. Click **Install from file** and choose a single `.rzx`. Formats 1-preview.1 and 2.0 allow up to 18 KiB. For 3.3 and 3.4 check the limit for your package type under **Resources**. If you downloaded a ZIP of examples, extract the desired `.rzx` from that ZIP first.
 2. Click **Review extension**. Verify the ID, publisher, version, permissions, both messages and [checksum](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.93/SHA256SUMS.txt). Repeat the review after ten minutes or if the file changes.
 3. Choose **Install disabled**. Open **Settings**, edit both translations and click **Save draft**.
 4. Click **Grant and enable**. Check the requested permissions and confirm. Look for the reminder on the dashboard. It should stay out of Reiwa.
