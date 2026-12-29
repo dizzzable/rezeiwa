@@ -105,7 +105,13 @@ Start from the [SDK 2.0 guide](https://github.com/dizzzable/rezeis/blob/v0.9.7.9
 | `studio-home` | Replace dashboard shortcuts in the panel. Add device and support links beside native subscription actions in Reiwa |
 | `studio-calculator` | Add a calculator after the plans list in both apps. The panel determines the actual checkout price |
 
-Disable `home-layout` before trying `studio-home`. Only one package may control each dashboard layout. Disable conflicting sign-in packages before switching. Reopen the sign-in page in a separate browser to check it.
+Disable `home-layout` before trying `studio-home`. Only one package may control each dashboard layout. Disable conflicting sign-in packages before switching. Check placement, revision and permissions in the package details. A shared `cabinet.auth` layout occupies both screens. You can also use separate packages for `cabinet.login` and `cabinet.register`.
+
+### Customize the sign-in screen
+
+Choose sign-in and registration in the builder. Set the provider order, button style and corners, card width and separate registration text in both languages. On desktop choose two panes, a form position and a built-in visual. Below 1024 px only the form appears. Leave overrides unset to inherit the operator's theme. To try the developer example in Extension Kit, run `node src/cli.mjs create my-entry split-entry`.
+
+Open sign-in in a private window and toggle the extension in the panel. Approve permissions again when you reactivate it. An open page checks for updates every 30 seconds and when you return to the tab. While someone is typing, the form keeps its current layout. Checks pause in background tabs and offline. No container restart is required. On older cabinets reopen the page. If the layout does not return, check Reiwa availability, conflicts and grants in the plugin details.
 
 ## Progress across updates
 
