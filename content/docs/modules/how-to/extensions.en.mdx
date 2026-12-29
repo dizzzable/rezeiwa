@@ -12,12 +12,37 @@ moduleGroup: system
 
 | Format | Use it for | Installation |
 | --- | --- | --- |
+| SDK 3.3 | Multi-file pages, themes, games, modules and temporary fixes | Install a single `.rzx` in the standard registry on updated Rezeis and Reiwa builds. |
 | SDK 2.0 | Tabs, sign-in layouts, workflows and temporary fixes | Use the standard registry on a compatible panel. |
 | SDK 3.0 | New server handlers and integrations | Use a reviewed platform build. The running panel cannot install a source package. |
 | SDK 3.1 | Isolated numeric calculations in cards | Review a signed package from a trusted publisher under **Sandboxed plugins**. |
 | SDK 3.2 | Features of an installed adapter | Use a signed profile in the compatible build's official catalog. |
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
+
+## SDK 3.3 packages
+
+Update the panel, worker and cabinet. Verify migration `20261230010000_extension_package_parts`. Preserve the existing `REZEIS_CRYPT_KEY` separately from backups. Stored package indexes need it for integrity checks. Allow enough space at the proxy for the archive and multipart fields.
+
+In **Extensions → Resources**, a DEV owner with settings edit access can lower each upload limit to as little as 1 KiB. These are the maximum values.
+
+| Type | Limit | Example |
+| --- | ---: | --- |
+| Fix | 256 KiB | Version-specific search rule |
+| Theme | 10 MiB | Sign-in layout with a banner |
+| Page | 20 MiB | Gallery tab |
+| Game | 50 MiB | Stateful interactive flow |
+| Module | 50 MiB | Studio application or bounded calculation |
+
+Limits apply during review and confirmation. Existing installations and rollback remain available. Disk figures count archives across versions and exclude database overhead. Memory metrics describe the API process. Upload sizes and samples taken during validation help assess load.
+
+1. Open **Extensions → Builder → Interactive Studio views**, select **SDK version → 3.3** and a package type. SDK 2.0 remains available for older installations.
+2. Choose placements, add bilingual text and attach images and fonts. Reference the displayed paths in Studio. Use `iconAsset` on a button, `asset` on an image, and `theme.backgroundAsset` or `theme.fontAsset` for the application. Extension Kit also accepts `skin.bannerAsset` on sign-in. Credentials and authentication destinations stay under cabinet control.
+3. Preview and download the file, then review the file list, grants, version and SHA-256. Install and enable separately. Recheck permissions on update. Disabling invalidates previous resource URLs.
+
+Extension Kit supports local `$ref` references under `pages/` and `components/`. Try the `entry-theme` sign-in layout, `studio-gallery`, the three-turn game `trail-game` and the `compute-example` calculator in `extension-kit/examples`. Each package allows up to 256 files, up to 16 pages of 32 items per surface, PNG, JPG or WebP images up to 8 MiB each and WOFF2 fonts up to 1 MiB each. JSON sources total at most 1 MiB, expanded UI at most 512 KiB. See `extension-kit/SDK-3.3.en.md`.
+
+SDK 3.3 packages are unsigned. Use trusted sources. Studio events, approved navigation and isolated compute-v1 modules up to 4096 bytes of WASM remain bounded. Arbitrary JavaScript, HTML and remote assets are unsupported. Older formats retain their previous limits and signature rules.
 
 ## Check before updating
 
@@ -68,7 +93,7 @@ This section covers SDK 2.0. Start on a test instance and choose a trusted sourc
 
 Download and extract [26 examples](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.93/extension-examples.zip). Start with `org.example.operator-notes-1.0.0.rzx`, a dashboard-only reminder.
 
-1. Click **Install from file** and choose one `.rzx` up to 18 KiB. Extract the package before uploading. The installer cannot read a source directory or the ZIP containing all examples.
+1. Click **Install from file** and choose a single `.rzx`. Formats 1-preview.1 and 2.0 allow up to 18 KiB. For 3.3 check the limit for your package type under **Resources**. If you downloaded a ZIP of examples, extract the desired `.rzx` from that ZIP first.
 2. Click **Review extension**. Verify the ID, publisher, version, permissions, both messages and [checksum](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.93/SHA256SUMS.txt). Repeat the review after ten minutes or if the file changes.
 3. Choose **Install disabled**. Open **Settings**, edit both translations and click **Save draft**.
 4. Click **Grant and enable**. Check the requested permissions and confirm. Look for the reminder on the dashboard. It should stay out of Reiwa.
@@ -88,7 +113,7 @@ Audience filters apply only to `cabinet.tabs`. Choose users, plans or people wit
 
 ## Build a tab
 
-1. Open **Extensions → Builder → Interactive SDK 2.0 views**. Enter a bilingual title and description. Choose the panel, cabinet or both.
+1. Open **Extensions → Builder → Interactive Studio views**. Enter a bilingual title and description. Choose the panel, cabinet or both.
 2. Switch applications above the JSON editor. Paste a single screen object. For example, copy just `studio.cabinet` from `examples/studio-club/ui.json` in the kit. Use `studio.admin` on the panel side.
 3. Choose the background, type, corner radius and animation. You can show a button when a condition is met. Test the initial view, tap, navigation and return. The preview uses sample data.
 4. Enable saving if people need to resume later. Review the permissions. Select **Download .rzx** or review the package for installation.
