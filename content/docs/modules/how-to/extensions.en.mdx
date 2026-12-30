@@ -41,6 +41,17 @@ For each operation set limits per action, per player per day and month, and per 
 
 Save the rules and confirm activation in **Settings**. Partial grants cannot enable a game. If it asks for unnecessary rights, keep it disabled and request a more limited package. Compatible limits remain as an unapproved draft after disablement. Grant permissions again before reactivating.
 
+### Timed canvas games
+
+Update the panel and cabinet together. The cabinet must advertise `web.extension-canvas-v1`. The Extension Kit includes `snow-delivery` with 20 shots in 30 seconds and personal codes for the top three places, and `tap-star` with 200 taps in 90 seconds and a game-only score.
+
+1. Install the package and inspect its grants. The board requires `game.canvas`. Rewards require separate grants.
+2. Set daily turns to **3** for three rounds a day. Choose plans, age and payment requirements and budgets. The first template needs a per-code limit covering seven days. Try a hit count in the simulator.
+3. Approve permissions, enable the game and add it to Rewards under navigation settings. Players opt in themselves. Subscription rewards require selecting an active subscription owned by the player.
+4. Starting consumes one attempt. Incomplete rounds score nothing. Daily places use total hits from completed rounds in UTC. Players can claim yesterday’s prize during the following day. The cumulative WASM leaderboard is separate.
+
+The server checks sequence, timing, coordinates and budgets. Automated input remains possible. Limit budgets and eligibility for valuable prizes. Arbitrary scripts and page markup cannot run in the cabinet.
+
 ### Player experience
 
 - Games can award points, days, gigabytes, device slots, discounts, a personal duration code or an inbox message. Codes are single-use, bound to the owner and valid for 30 days.
