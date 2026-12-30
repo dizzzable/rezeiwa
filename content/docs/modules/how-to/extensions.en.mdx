@@ -52,6 +52,12 @@ Update the panel and cabinet together. The cabinet must advertise `web.extension
 
 The server checks sequence, timing, coordinates and budgets. Automated input remains possible. Limit budgets and eligibility for valuable prizes. Arbitrary scripts and page markup cannot run in the cabinet.
 
+### Boards for existing turn-based games
+
+Authors can add `business.board` and the `game.canvas` grant to games using existing WASM actions and schedules. Buttons still invoke the original moves. Authors choose icons, progress meters and conditions that lock controls. The panel verifies these conditions again before a move.
+
+The operator can approve up to 1,500 board actions per UTC day. Count all inputs, including taps on progress meters. For example, 1,000 taps plus three rounds of 20 throws require 1,060 turns. Older games without a board retain their 1,000 limit. Midnight UTC and the game schedule are independent.
+
 ### Player experience
 
 - Games can award points, days, gigabytes, device slots, discounts, a personal duration code or an inbox message. Codes are single-use, bound to the owner and valid for 30 days.
