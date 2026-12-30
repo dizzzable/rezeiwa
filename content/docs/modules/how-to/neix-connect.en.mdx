@@ -13,7 +13,7 @@ moduleGroup: system
 | Neither section appears | Check DEV permissions, the release notes and the server catalog policy. Source-only builds do not include the adapter. |
 
 <Callout type="warn">
-Update to [Rezeis 0.9.7.93](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.93) + [Reiwa 0.9.7.75](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.75) or later using the official Docker images. The 0.9.7.91 and 0.9.7.73 pair did not contain the adapter. A profile file alone cannot add it.
+Update to [Rezeis 0.9.7.94](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.94) + [Reiwa 0.9.7.76](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.76) or later using the official Docker images. The 0.9.7.91 and 0.9.7.73 pair did not contain the adapter. A profile file alone cannot add it.
 </Callout>
 
 ## What the Install button does
@@ -34,16 +34,16 @@ Publisher public key fingerprint (SHA-256, Ed25519 SPKI DER)
 
 ## Access and the signed profile
 
-For NEIX 0.9.4, Connect is available to Premium providers after explicit authorization of a project and its verified domain. Ensure the provider has enabled Connect and approved this key. Each subscriber chooses their own access.
+For NEIX 0.9.5, Connect is available to Premium providers after explicit authorization of a project and its verified domain. Ensure the provider has enabled Connect and approved this key. Each subscriber chooses their own access.
 
-First installation uses **Install 2.2.0** in the catalog. For an older profile, disable it, use the [signed update](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.93/neix-full-2.2.0.rzx) in the official catalog, review the permissions and confirm. Do not upload it as a third-party widget. Check the restored connection, then explicitly enable sign-in.
+First installation uses **Install 2.2.0** in the catalog. For an older profile, disable it, use the [signed update](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.94/neix-full-2.2.0.rzx) in the official catalog, review the permissions and confirm. Do not upload it as a third-party widget. Check the restored connection, then explicitly enable sign-in.
 
 ## Install from the official catalog
 
 Use the DEV owner account with permission to edit settings. For Connect, verify the cabinet HTTPS domain, signed internal requests and the project approval. NEIX keys do not belong in environment files. Installing the plugin alone does not subscribe you to Premium, send messages or enable sign-in.
 
-1. Sign in as the active DEV owner with permission to edit settings. In **Extensions**, choose **NEIX Premium → Install**. Review the publisher, version and permissions. Confirm using your password or second factor.
-2. Choose **Connect account**. Copy the challenge into **NEIX keys → Connect panel** and grant Connect permission. Enter the provider ID and one-time code in Rezeis. Keep this code out of support tickets.
+1. Sign in as the active DEV owner with permission to edit settings. In **Extensions**, choose **NEIX Premium → Install**. Review the publisher, version and permissions. Confirm using your password or second factor. To use the wizard choose **Set up NEIX Connect** and see the quick setup section below. Steps 2–5 cover the manual route.
+2. For manual setup, choose **Connect account**. Copy the challenge into **NEIX keys → Connect panel** and grant Connect permission. Enter the provider ID and one-time code in Rezeis. Keep this code out of support tickets.
 3. Choose **Connect cabinet**. Verify the Reiwa address and select a project. If the list is empty, open Premium management, create a project, verify the cabinet domain through DNS and assign it to the project. Return and choose **Check again**.
 4. In NEIX, approve the selected key, project and domain with your second factor. Return to Rezeis within 15 minutes and confirm setup. The servers exchange the project key and webhook secret directly.
 5. Expand **NEIX Connect**, turn on **Enable NEIX Connect** and save. Reminders and one-time renewal are separate switches. Selecting other domains or projects for campaigns does not grant them cabinet access.
@@ -72,6 +72,24 @@ Open **NEIX Premium → Campaigns** and select **Delivery → Sequence**. This r
 For personal renewal reminders choose A, B or a 50/50 comparison in Connect rules. Subscribers stay in their assigned group. In **Analytics → From reminder to renewal**, compare sign-ins, quotes, orders, payments and applied renewals. Attribution requires a confirmed source and the same subscription. Refunds leave the success counts.
 
 If the portal cannot load after exchanging the one-time code, retry while the session is valid. If retry is unavailable, open the regular portal. Check worker status, pending events and pending reads in diagnostics.
+
+## Quick setup and subscription consent
+
+The installation owner opens the setup wizard in Rezeis and confirms the action. Review the provider, project and domain in the NEIX Premium window, then return to the same panel window. The wizard pairs the service without manual key transfer. Use one project per service. The subscription and cabinet domains may differ. Quick setup grants Connect access only. Enable provider reminders and renewals separately.
+
+Subscribers can sign in with any available method in their branded cabinet and resume the same request. Review subscriptions and channels before consenting, customize them or skip pairing. Maintenance, news and offers have separate controls. Check the installation code when prompted. Choosing a primary device requires explicit consent after a fresh sign-in. Replacing an existing one requires another confirmation.
+
+## Connection and Auto by plan
+
+On the official Rezeis 0.9.7.94 and Reiwa 0.9.7.76 images open **NEIX Premium → Connection & Auto**. Active Premium, a verified subscription domain and a paired key with `domains` and `profiles` are required. HWID lists require `devices`. Hidden targeting rules block replacement.
+
+1. Create up to 16 profiles. Reuse an earlier disabled template with no conditions or parent. Set probe timeout, switch gain, confirmations and fallback DNS within granted limits. Primary and fallback DNS need client consent and distinct HTTPS paths on the selected domain.
+2. Create up to 32 Auto groups. Each supports 100 exact server names and 32 plan labels. Choose fastest or listed order. Personal choices take priority over suggestions.
+3. Preview locally. A Plus group with Oslo and Paris matches only Paris in a Plus subscription containing Paris and Rome. The client matches labels locally. Groups never grant access to new servers.
+4. Enable **X-Neix-Plan** separately for all merged Reiwa links. The public label defaults to off and contains no subscriber ID. Direct Remnawave links bypass Reiwa. Set the response header at the subscription source. Without a label only general groups apply. Older clients retain existing behavior.
+5. Review the domain and confirm both lists together. Reset the draft after version conflicts. Changing domain or section discards unsaved edits.
+
+Check consent again after a generation or pairing change. Remote Premium revocation blocks management. A local public label may remain until disabled in Rezeis. To stop it immediately switch off the label before revoking access or disable the extension.
 
 ## How subscribers choose access
 
