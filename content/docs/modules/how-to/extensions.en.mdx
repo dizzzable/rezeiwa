@@ -30,6 +30,8 @@ Sandboxed SDK 3.1 cards and the official catalog are independent. If your releas
 
 In **System → Extensions → Developers**, choose a test package. For local development run `node src/cli.mjs dev examples/fullstack-guide` in Extension Kit. In browsers that support watching files, select the generated `preview.rzx`. Each changed build is sent to your server for inspection. In other browsers, select the package manually. Preview uses synthetic data. Installation always needs separate confirmation.
 
+Before installing, run `node src/cli.mjs doctor examples/fullstack-guide "@examples/fullstack-guide/scenario.json"` in the Extension Kit directory. The report lists required host capabilities, limits and scenario coverage. A failed check returns a nonzero exit code. This check does not run guest JavaScript. Test the app on a compatible host pair as well.
+
 ### Configure an app
 
 1. Review the permission changes and checksum. Verify the source separately. Demo packages are unsigned.
@@ -39,6 +41,15 @@ In **System → Extensions → Developers**, choose a test package. For local de
 5. For profile apps, a DEV administrator can select the app in the **Mini App** picker in the bot map and builder. The link opens the cabinet profile. Old buttons cannot automatically start a different generation.
 
 Apps run with a virtual DOM, an isolated Worker, Canvas and supported local media. Members can opt into content replacement in ten locations including home, subscriptions, plans, support and notifications. With multiple competing apps the original section remains. Users can restore it at any time. Authentication, payments and rewards remain host-controlled.
+
+### Where to show the app
+
+Open **Data and API → Cabinet placement** and choose **Above content**, **Below content** or **Hidden** for each declared section. Smaller numbers come first within a group. For example, put a guide above plans with order 5, keep it below the home screen and hide it in support. The same package works for all three choices.
+
+- Hiding a button leaves APIs, events and slot reservations intact. Disable unused methods separately.
+- If the package requests `fullstack.replace`, enable the option separately for each desired section. Members decide whether to switch. With competing candidates the original section remains available.
+- Profile, bonuses and admin preview are separate. Keep at least one button when members have no other entry.
+- Disable the app before changing settings and approve the new revision. If a separate server is connected, stop it first.
 
 ### Pricing rules
 
