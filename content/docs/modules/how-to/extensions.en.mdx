@@ -12,6 +12,7 @@ moduleGroup: system
 
 | Format | Use it for | Installation |
 | --- | --- | --- |
+| SDK 5.0 | Apps with private PostgreSQL storage, API methods, live snapshots and event handlers | A standard `.rzx` on hosts supporting `web.extension-platform-v50`. |
 | SDK 4.0 | Custom Canvas apps, server rules, inventory, rooms or dashboard controls | A standard `.rzx` for compatible Rezeis and Reiwa builds. |
 | SDK 3.7 | Gesture games, physics and seasonal competitions in Game Studio | A standard `.rzx` for a pair supporting Game Studio. |
 | SDK 3.5 | Games, events and operator-approved rewards | An ordinary `.rzx` on a compatible Rezeis and Reiwa pair. |
@@ -23,6 +24,22 @@ moduleGroup: system
 | SDK 3.2 | Features of an installed adapter | Use a signed profile in the compatible build's official catalog. |
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
+
+## Apps and storage in SDK 5.0
+
+Start with `platform-tasks` for a private checklist. In `platform-diary`, each bookmark stays private while the score from an accepted move enters a shared table. Installing a package on compatible hosts does not restart containers. Older packages keep their original permission model.
+
+1. Upload the package in a test environment and review the publisher, grants and rewards. Save the limits under Permissions and economy.
+2. Under **Data & API**, review the tables, columns, indexes and handlers. Uncheck unnecessary methods. Choose a limit between 1 and 120 calls per minute per member. Reward budgets are separate from storage controls.
+3. Leave the destinations blank to test without sending anything. To connect a server, set its exact public HTTPS endpoint and a dedicated signing secret. Saving again replaces all destinations. The package never receives this secret. Deduplicate deliveries by event ID.
+4. Confirm changes and save access. Test the interface and enable the app after review. Members opt in separately.
+5. Disable the extension to revoke access and cancel pending deliveries. Previously sent requests cannot be recalled. Review both the economy and the methods before reactivation.
+
+**Data access.** The server checks membership and installation generation. Subscription changes, promo codes and point debits require approved Rezeis actions. The worker emits `beforePurchase` and `beforeRenewal` when it observes a pending order. A quick payment can finish between checks. Only use confirmed events to grant rewards.
+
+**Updates and rollback.** Disable the app and download a backup. Keep it private. The backup is authenticated but unencrypted. Restoring requires the same installation and server key. Rolling back preserves newer columns. To clear data before uninstalling, select **Erase data** and confirm. The reward ledger is retained.
+
+[SDK 5.0 guide](https://github.com/dizzzable/rezeis/blob/main/extension-kit/SDK-5.0.en.md) · [Optional operator server](https://github.com/dizzzable/rezeis/tree/main/extension-kit/sidecar50)
 
 ## Custom games and interfaces in SDK 4.0
 
