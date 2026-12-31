@@ -12,6 +12,7 @@ moduleGroup: system
 
 | Format | Use it for | Installation |
 | --- | --- | --- |
+| SDK 8.0 | Requests, API declarations, test scenarios and update rehearsals | Compatible panel, worker and cabinet. Forms require `panel.extension-forms-v80` and `web.extension-forms-v80`. |
 | SDK 7.0 | Apps without WASM, games, external APIs, events and schedules | Compatible Rezeis and Reiwa builds with `web.extension-catalog-v70`. |
 | SDK 6.0 | Apps with navigation, local media, scoped tables and checkout rules | A host pair with `web.extension-fullstack-v60`. An application server is optional. |
 | SDK 5.0 | Apps with private PostgreSQL storage, API methods, live snapshots and event handlers | A standard `.rzx` on hosts supporting `web.extension-platform-v50`. |
@@ -27,6 +28,33 @@ moduleGroup: system
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
 
+## SDK 8.0 apps
+
+Enable preview on a test system. Update the panel, apply migrations and start a compatible worker before upgrading the cabinet. Earlier formats remain supported. Only packages declaring new permissions require those permissions.
+
+### Before installing
+
+1. Run `node src/cli.mjs types examples/app-support` in Extension Kit. Repeat after changing the manifest. Add `--check` in CI to catch stale declarations. Only read methods support `watch`.
+2. Open **Developers → Test scenarios**, load a package and start recording. Switch the test participant and try consent, sign-in, a bot link, expiry, revocation, timeout and a lost reply. Replay with another build of the same ID. The JSON file contains up to 64 synthetic commands. It excludes user input, files and touch coordinates.
+3. Save a backup before updating. Finish reviewing requests and check outstanding jobs first. Disabling the extension withdraws pending requests and stops jobs for that revision.
+4. Disable the extension, select an update file or an archived version and choose **Test on a copy**. Compare permissions, placements, methods, tables, indexes and quotas. The panel checks schema migration and return on a temporary copy without running plugin code. Check domains and confirm installation and permissions separately.
+
+### Cabinet requests
+
+`app-support` collects support requests with a local image. `app-tournament` sends registration fields to an HTTPS destination approved by the operator. Review the labels and purpose before granting `fullstack.forms` and, for external requests, `fullstack.integrations`. The guest cannot invoke the form route. Each app supports up to four forms with eight fields each. Never ask for passwords, keys or login credentials.
+
+Participants open **Requests and status** to review fields and the destination domain before sending. PNG files are local only. The cabinet resizes the image and removes metadata. Check that the screenshot contains no secrets.
+
+A DEV administrator can accept or decline a request under **Data & API → View requests**. A decision sets the status and erases the contents. It does not award prizes. Participants can withdraw pending requests. Copies already received by an external service remain with the recipient. Check delivery with the recipient if a response was lost. The panel does not automatically retry submission.
+
+A participant may have one pending request per form and submit up to 12 requests per installation in 24 hours. Records are kept for up to 30 days with an active worker. The app table backup excludes requests.
+
+### Catalog and delivery
+
+Search by title or add favorites from the profile. Bookmarks belong to the account and installation generation. Reopen the app and confirm access after changing versions. A bookmark does not grant access.
+
+Check queue age, daily results and recovered records in **Events and schedules**. The local receiver tests signature checks and duplicate handling with synthetic data. It does not check the availability of your server. Background queues share two concurrent deliveries and 30 admissions per minute per hostname. Recovery requires durable evidence of the original event, consent at that time and current access. The receiver must still deduplicate by ID.
+
 ## SDK 7.0 apps and integrations
 
 Use **app** for help pages, requests and personal settings. Try `app-guide` without installing a WASM compiler. For games that grant rewards, use **game** with server verification. See `game-diary` for an example.
@@ -39,11 +67,11 @@ Use **app** for help pages, requests and personal settings. Try `app-guide` with
 
 Events include confirmed purchases, plan changes, support replies and payment reversals. Deduplicate deliveries by event ID. A reversal references the original event and describes the type of reversal. Messages omit ticket text, payment amounts and member tokens. Calendar jobs have no member identity.
 
-The catalog supports 24 active SDK 7.0 apps with four cards per page. A browser tab can run two isolated apps and three live streams at once. Existing formats keep their previous limits.
+The catalog supports 24 active SDK 7.0 and 8.0 apps combined with four cards per page. A browser tab can run two isolated apps and three live streams at once. Existing formats keep their previous limits.
 
 ### Moving app data
 
-Disable the app, then choose **Data & API → Download encrypted backup**. A `.rzx70` archive of up to 300 MiB requires the same installation and panel key. Allow space for a temporary file and a second PostgreSQL schema. Route all upload chunks to the same API process. Restart the upload after an interruption.
+Disable the app, then choose **Data & API → Download encrypted backup**. A `.rzx70` archive of up to 300 MiB requires the same installation and panel key. Allow space for a temporary file and a second PostgreSQL schema. Panels with SDK 8.0 share encrypted chunks between API processes via PostgreSQL. If downloading is interrupted, click Download again in the same tab within 10 minutes. Closing the tab resets download progress. To resume an upload, select the same backup within 10 minutes with the same admin account and installation generation. Restart after a database crash or expiry. At 100% confirm verification and application. Only a successful verification permits the transaction to replace the data. On older panels route all chunks to one process and restart interrupted uploads.
 
 The panel verifies chunk order, integrity, schema compatibility and references before replacing any tables. The archive excludes the reward ledger and external service data. Keep separate PostgreSQL and configuration backups for the entire service.
 
