@@ -12,6 +12,7 @@ moduleGroup: system
 
 | Format | Use it for | Installation |
 | --- | --- | --- |
+| SDK 3.7 | Gesture games, physics and seasonal competitions in Game Studio | A standard `.rzx` for a pair supporting Game Studio. |
 | SDK 3.5 | Games, events and operator-approved rewards | An ordinary `.rzx` on a compatible Rezeis and Reiwa pair. |
 | SDK 3.4 | WebAssembly calculations in the dashboard and profile | A standard `.rzx` for a compatible host. |
 | SDK 3.3 | Multi-file pages, themes, games, modules and temporary fixes | Install a single `.rzx` in the standard registry on updated Rezeis and Reiwa builds. |
@@ -21,6 +22,20 @@ moduleGroup: system
 | SDK 3.2 | Features of an installed adapter | Use a signed profile in the compatible build's official catalog. |
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
+
+## Game Studio in SDK 3.7
+
+On a compatible pair, open **System → Extensions → Game Studio** with the DEV role and preview enabled. Update Reiwa first if the cabinet lacks `web.extension-game-studio-v37`. Existing games do not need repackaging.
+
+1. Add a scene and place targets, hazards, walls and decorations. Import an image in the sprite editor or draw frames. Pick motion and visibility times.
+2. Choose a gesture. For example, set a 30-second round with 20 launches and a one-second interval. Test wind, gravity and bounce in **Playtest**. Starting one live round consumes one daily attempt even if the player leaves the cabinet.
+3. For tournaments, select a start date, season length, ranked scenes and either best or total score. Unranked scenes still spend an attempt and can grant a regular win reward.
+4. Under **Build**, set the ID, publisher, version and both RU and EN names. Enter points per win or leave zero. Pick reward numbers for the podium and set extension days for each code. Save `studio.json` for editing and download `.rzx` for installation. Leaving the page clears the draft.
+5. Upload the package in Extensions. Configure eligible plans, attempts and action budgets before activation. Test with a simulated player. Review the exact permissions requested. The editor exports an unsigned package.
+
+Players join in their profile. You can also add a game to Bonuses in navigation settings. Winners claim personal codes in the game before the following season ends. Codes remain in cabinet notifications and are valid for 30 days after issue. Let players claim prizes before updating or disabling. Active rounds and standings do not carry over to another generation.
+
+The server replays the trajectory and verifies the score. Reloading does not stop the clock. Check the game journal after refunds, especially for redeemed prizes. For custom logic and events, see the [four-scene WASM example](https://github.com/dizzzable/rezeis/blob/main/extension-kit/SDK-3.7.en.md).
 
 ## Games and rewards in SDK 3.5
 
