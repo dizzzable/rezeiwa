@@ -12,6 +12,7 @@ moduleGroup: system
 
 | Format | Use it for | Installation |
 | --- | --- | --- |
+| SDK 4.0 | Custom Canvas apps, server rules, inventory, rooms or dashboard controls | A standard `.rzx` for compatible Rezeis and Reiwa builds. |
 | SDK 3.7 | Gesture games, physics and seasonal competitions in Game Studio | A standard `.rzx` for a pair supporting Game Studio. |
 | SDK 3.5 | Games, events and operator-approved rewards | An ordinary `.rzx` on a compatible Rezeis and Reiwa pair. |
 | SDK 3.4 | WebAssembly calculations in the dashboard and profile | A standard `.rzx` for a compatible host. |
@@ -22,6 +23,31 @@ moduleGroup: system
 | SDK 3.2 | Features of an installed adapter | Use a signed profile in the compatible build's official catalog. |
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
+
+## Custom games and interfaces in SDK 4.0
+
+Choose a template under **Extensions**.
+
+- **Orbit Pulse** (`runtime-pulse`) accepts a coordinate within 30 seconds. The server chooses a sector and measures time. Starting and throwing take two turns. A hit adds a team point and requests one account point.
+- **Orbit Cup** (`runtime-cup`) ranks individual players by weekly score gains on server-accepted turns. During the next season the top three can claim personal promo codes for 7, 3 and 1 day respectively. The scoring counter cannot decrease. Shared rooms and personal events are disabled in this mode.
+- **Friend constellation** (`runtime-referral`) requests a three-day promo code after a direct referral makes a qualifying payment. Opening a page, clicking or following an invitation alone cannot earn a reward.
+- **Service desk** (`runtime-portal`) replaces quick actions on both Rezeis and Reiwa dashboards. Each side requires separate permission. Studio defines the pages, animations, buttons and navigation. Disabling restores standard actions.
+
+### Check a package
+
+1. Update the API, worker and cabinet to compatible builds. Apply panel migrations, including the game room table, and enable extension preview on a test setup. Sample archives are unsigned.
+2. Upload the file under **Extensions** and review requested permissions, placements and interface code. Configure turns, plans, reward limits and debit limits for games. Serve `/runtime40.html` from the same origin and preserve its security headers through your proxy.
+3. Open **Plugin Playground**. An interactive preview is available with `runtime.admin`. Test individual inputs, elapsed time and room state in the move simulator. Test users and rewards are virtual.
+4. Approve only the reviewed permissions. To add a game to Rewards, select it separately in the section settings. Players opt in and confirm paid moves outside the game.
+5. Once enabled, a game can award real benefits. Changing the installation generation reloads code and resets shared rooms. Review permissions and budgets again after an update or rollback. Check the journal before resuming when a refund affects a redeemed reward or another player’s result.
+
+### Access boundaries
+
+The interface runs in an isolated Web Worker with a limited command set, safe markup and theme colors. Devices without OffscreenCanvas support a subset of Canvas 2D commands. WebGL 2 requires browser support. Never enter passwords, login codes or payment information in games.
+
+Server-side WebAssembly receives up to eight integers per turn. Players can reproduce these values without playing. Validate wins in the module and set a budget. Game Studio 3.7 includes host-side trajectory replay. Rooms exchange shared integers in turns and cannot access personal events or subscription details.
+
+[SDK 4.0 developer guide and examples](https://github.com/dizzzable/rezeis/blob/main/extension-kit/SDK-4.0.en.md)
 
 ## Game Studio in SDK 3.7
 
