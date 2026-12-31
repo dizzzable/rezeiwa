@@ -12,6 +12,7 @@ moduleGroup: system
 
 | Format | Use it for | Installation |
 | --- | --- | --- |
+| SDK 6.0 | Apps with navigation, local media, scoped tables and checkout rules | A host pair with `web.extension-fullstack-v60`. An application server is optional. |
 | SDK 5.0 | Apps with private PostgreSQL storage, API methods, live snapshots and event handlers | A standard `.rzx` on hosts supporting `web.extension-platform-v50`. |
 | SDK 4.0 | Custom Canvas apps, server rules, inventory, rooms or dashboard controls | A standard `.rzx` for compatible Rezeis and Reiwa builds. |
 | SDK 3.7 | Gesture games, physics and seasonal competitions in Game Studio | A standard `.rzx` for a pair supporting Game Studio. |
@@ -24,6 +25,30 @@ moduleGroup: system
 | SDK 3.2 | Features of an installed adapter | Use a signed profile in the compatible build's official catalog. |
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
+
+## FullStack Platform in SDK 6.0
+
+In **System → Extensions → Developers**, choose a test package. For local development run `node src/cli.mjs dev examples/fullstack-guide` in Extension Kit. In browsers that support watching files, select the generated `preview.rzx`. Each changed build is sent to your server for inspection. In other browsers, select the package manually. Preview uses synthetic data. Installation always needs separate confirmation.
+
+### Configure an app
+
+1. Review the permission changes and checksum. Verify the source separately. Demo packages are unsigned.
+2. Keep the installation disabled while you review reward limits, then open **Data and API**. Select methods and storage limits. The app can only use its declared methods and scoped tables. Larger schemas require a new approval.
+3. Check the requested access level. Extended apps can request discounts. Server apps can additionally use a separate service. Trusted apps can also offer to replace content in specific sections. The level alone never starts a service or authorizes a discount.
+4. Save the settings and enable the package. Update and rollback require fresh approvals. Disabled revisions lose access to operations.
+5. For profile apps, a DEV administrator can select the app in the **Mini App** picker in the bot map and builder. The link opens the cabinet profile. Old buttons cannot automatically start a different generation.
+
+Apps run with a virtual DOM, an isolated Worker, Canvas and supported local media. Members can opt into content replacement in ten locations including home, subscriptions, plans, support and notifications. With multiple competing apps the original section remains. Users can restore it at any time. Authentication, payments and rewards remain host-controlled.
+
+### Pricing rules
+
+Approve individual rules and test them against a plan and amount. Eligible one-time web purchases and renewals use the highest matching discount up to 50% without stacking. Savings are rounded down to whole roubles or US cents. For example, 12.5% off RUB 1,001 saves RUB 125, leaving RUB 876. Scheduled renewals and partner balance payments follow normal rules. Use a one-time checkout without card storage to redeem an offer. Existing invoices retain their price.
+
+### Optional application server
+
+The operator installs `sidecar60` separately on a dedicated host. Allowlist the image by SHA-256, installation ID, generation, app ID and version. Enter the HTTPS endpoint ending in `/v1/control` with a dedicated signing secret. Use another secret for events. Leave these fields empty for standalone packages. Stop the app before disabling and back up its data separately. Disabling blocks new commands. An already running container continues until its lease expires while the supervisor is running.
+
+Panel exports are capped at 16 MiB. Arrange PostgreSQL backups for larger stores. Custom SQL migrations run in the separate app database. The package has no direct access to the main database, Docker or panel credentials.
 
 ## Apps and storage in SDK 5.0
 
