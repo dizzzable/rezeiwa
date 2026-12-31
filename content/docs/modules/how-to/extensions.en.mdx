@@ -12,6 +12,7 @@ moduleGroup: system
 
 | Format | Use it for | Installation |
 | --- | --- | --- |
+| SDK 7.0 | Apps without WASM, games, external APIs, events and schedules | Compatible Rezeis and Reiwa builds with `web.extension-catalog-v70`. |
 | SDK 6.0 | Apps with navigation, local media, scoped tables and checkout rules | A host pair with `web.extension-fullstack-v60`. An application server is optional. |
 | SDK 5.0 | Apps with private PostgreSQL storage, API methods, live snapshots and event handlers | A standard `.rzx` on hosts supporting `web.extension-platform-v50`. |
 | SDK 4.0 | Custom Canvas apps, server rules, inventory, rooms or dashboard controls | A standard `.rzx` for compatible Rezeis and Reiwa builds. |
@@ -25,6 +26,26 @@ moduleGroup: system
 | SDK 3.2 | Features of an installed adapter | Use a signed profile in the compatible build's official catalog. |
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
+
+## SDK 7.0 apps and integrations
+
+Use **app** for help pages, requests and personal settings. Try `app-guide` without installing a WASM compiler. For games that grant rewards, use **game** with server verification. See `game-diary` for an example.
+
+1. Upload a package under **Extensions → Developers**. Choose a test member, subscription status and screen. Compare phone and desktop layouts, simulate API failure and revoke access. Preview responses are simulated. No payments or rewards are issued.
+2. Install the package. For regular apps, review each requested permission and audience rule under **Access** and save your selection.
+3. Open **Data & API**. Set storage limits, methods and placements. An external method stays unavailable until you configure its HTTPS endpoint and a separate signing secret. Review the request and response fields. The package cannot read the secret or choose an arbitrary endpoint.
+4. Activate the app. Members see a description before opting in. Disabling the app or changing its version requires fresh consent.
+5. For `app-service`, open **Data & API → Events and schedules** after activation. Select the events and jobs to deliver to your server, then supply a destination and secret. Check the time zone, days and deadline. Disabling delivery cancels queued work for that decision.
+
+Events include confirmed purchases, plan changes, support replies and payment reversals. Deduplicate deliveries by event ID. A reversal references the original event and describes the type of reversal. Messages omit ticket text, payment amounts and member tokens. Calendar jobs have no member identity.
+
+The catalog supports 24 active SDK 7.0 apps with four cards per page. A browser tab can run two isolated apps and three live streams at once. Existing formats keep their previous limits.
+
+### Moving app data
+
+Disable the app, then choose **Data & API → Download encrypted backup**. A `.rzx70` archive of up to 300 MiB requires the same installation and panel key. Allow space for a temporary file and a second PostgreSQL schema. Route all upload chunks to the same API process. Restart the upload after an interruption.
+
+The panel verifies chunk order, integrity, schema compatibility and references before replacing any tables. The archive excludes the reward ledger and external service data. Keep separate PostgreSQL and configuration backups for the entire service.
 
 ## FullStack Platform in SDK 6.0
 
@@ -59,7 +80,7 @@ Approve individual rules and test them against a plan and amount. Eligible one-t
 
 The operator installs `sidecar60` separately on a dedicated host. Allowlist the image by SHA-256, installation ID, generation, app ID and version. Enter the HTTPS endpoint ending in `/v1/control` with a dedicated signing secret. Use another secret for events. Leave these fields empty for standalone packages. Stop the app before disabling and back up its data separately. Disabling blocks new commands. An already running container continues until its lease expires while the supervisor is running.
 
-Panel exports are capped at 16 MiB. Arrange PostgreSQL backups for larger stores. Custom SQL migrations run in the separate app database. The package has no direct access to the main database, Docker or panel credentials.
+Legacy unencrypted `.rzxdata` exports are capped at 16 MiB. Arrange PostgreSQL backups for larger stores. Custom SQL migrations run in the separate app database. The package has no direct access to the main database, Docker or panel credentials.
 
 ## Apps and storage in SDK 5.0
 
