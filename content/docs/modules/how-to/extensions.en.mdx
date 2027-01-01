@@ -12,6 +12,7 @@ moduleGroup: system
 
 | Format | Use it for | Installation |
 | --- | --- | --- |
+| SDK 9.0 | Request reviews, leagues, event diagnostics, app builder and queries | Compatible panel, worker and cabinet with `web.extension-sdk-v90`. Forms also require SDK 8 support. |
 | SDK 8.0 | Requests, API declarations, test scenarios and update rehearsals | Compatible panel, worker and cabinet. Forms require `panel.extension-forms-v80` and `web.extension-forms-v80`. |
 | SDK 7.0 | Apps without WASM, games, external APIs, events and schedules | Compatible Rezeis and Reiwa builds with `web.extension-catalog-v70`. |
 | SDK 6.0 | Apps with navigation, local media, scoped tables and checkout rules | A host pair with `web.extension-fullstack-v60`. An application server is optional. |
@@ -27,6 +28,30 @@ moduleGroup: system
 | SDK 3.2 | Features of an installed adapter | Use a signed profile in the compatible build's official catalog. |
 
 Sandboxed SDK 3.1 cards and the official catalog are independent. If your release includes **[NEIX Premium and Connect](/docs/modules/how-to/neix-connect)**, use **Official extensions**. No preview switch or manual file upload is required.
+
+## SDK 9.0 apps
+
+**Before installation.** Download `hosts.json` in Extensions → Developer workspace. Use Data and API for the report on an active installation. That report also includes approved permissions, hidden placements and disabled routes. Neither report contains endpoints, credentials or subscriber data. If the cabinet is offline, retry when it reconnects.
+
+From the Extension Kit directory, check the sample below. The `client` command generates JavaScript argument checks. Supply the path to your export after `@`.
+
+```sh
+node src/cli.mjs create my-app app-workflow
+node src/cli.mjs client my-app --check
+node src/cli.mjs doctor my-app --hosts @hosts.json
+```
+
+**Registration.** In `app-workflow`, the cabinet checks the receipt by request ID after a lost response. Filter by form, status, reviewer or time to deletion, assign a request to yourself and ask for clarification on a specific field. The member completes a new form. Saving it withdraws the old request. An external recipient may retain a prior copy. With `fullstack.receipts`, members can choose to share only the form type and outcome with the running app. IDs, fields and attachments stay outside the app.
+
+**Prizes.** The server scores `game-league`. For promo code tournaments, enable managed settlement and set stock, budget in days and minimum score. Review the standings and reserve a prize before issuance. If the standings change, release reservations and recalculate. Approval of a request, browser scores and synthetic scenarios award nothing. Review compensation manually for redeemed codes.
+
+**Interface and scenarios.** Assemble a screen from blocks, enter both languages and choose ordering, placements, preview theme and motion. Download the project or package, inspect it and approve permissions separately. Compare two builds through theme changes, disconnection, a test form, an image, clicks and a paused timer. Test steps use synthetic fixtures and predefined coordinates. Subscribers’ real input and gestures are never recorded.
+
+**Delivery.** Check the path and delay of an event by ID. Group approved destinations under one budget. If the receiver supports receipt verification, enable protected delivery and reconcile the response before retrying. Receivers must deduplicate by UUID and handle reversals even when they arrive before payment.
+
+**Data.** The `app-data` example fetches pages, aggregates and a revision. On a conflict, read again and reconcile before writing. Run a sample rehearsal followed by a full trial. A sample cannot establish compatibility for every row. External data sources require the operator to set a separate HTTPS destination, secret and lifetime in minutes. Expiration requires new approval. Packages cannot issue SQL against subscriber data.
+
+**Upgrade.** Back up first. Check panel, worker and cabinet support. Recheck permissions, expiry and recipients before enabling the new build. After rollback, approve the previous version and have users rejoin. Existing SDK 8 and earlier packages can keep their format.
 
 ## SDK 8.0 apps
 
