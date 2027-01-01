@@ -6,43 +6,44 @@ moduleGroup: system
 
 ## Identify your installation
 
-| What you see in Rezeis | Instructions |
+| What the panel shows | Next step |
 | --- | --- |
-| **Extensions → Official extensions → NEIX Premium** | Install the signed plugin here. Skip the image setup if the matching Reiwa version is already running. |
-| **WEB Reiwa → NEIX Connect** in 0.9.7.90 with 0.9.7.72 | Follow the built-in pilot instructions at the end of this page. |
-| Neither section appears | Check DEV permissions, the release notes and the server catalog policy. Source-only builds do not include the adapter. |
+| Profile 2.2.0 installed | Prepare a backup and maintenance window. Upload 2.3.1 after updating both hosts. |
+| Plugin 2.3.0 installed | On compatible hosts check pending tasks, disable the module and upload 2.3.1. |
+| Install from .rzx | Download the signed file below and check both signatures. |
+| No official catalog | Check DEV permissions and official images. A source-only build does not include the private adapter. |
 
-<Callout type="warn">
-Update to [Rezeis 0.9.7.94](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.94) + [Reiwa 0.9.7.76](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.76) or later using the official Docker images. The 0.9.7.91 and 0.9.7.73 pair did not contain the adapter. A profile file alone cannot add it.
-</Callout>
+## NEIX Premium and Connect 2.3.1
 
-## What the Install button does
+[Download the signed plugin](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.95/cc.neix.premium-2.3.1.rzx) and [checksums](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.95/SHA256SUMS.txt). Use the official Rezeis 0.9.7.95 and Reiwa 0.9.7.77 images or compatible later builds. The package contains compiled modules for the API, background jobs, cabinet and both interfaces. This pair adds the loader once.
 
-On a compatible build, open **Extensions → Official extensions → NEIX Premium**. The catalog already includes the signed `.rzx` file. Rezeis verifies its Ed25519 signature against the embedded publisher public key. An altered package or a signature from a different key fails verification.
+**Plan for a Connect pause when upgrading from 2.2.0.** Test ordinary sign-in first. Back up PostgreSQL, the encryption key, Compose settings and both image versions. Finish pending operations and check sessions and jobs. Disabling may interrupt sessions and cancel pending deliveries. Canceled jobs do not resume automatically.
 
-| Requirement | Purpose |
-| --- | --- |
-| Compatible Rezeis and Reiwa builds | Both include the code that talks to NEIX. A Docker image packages the panel or cabinet itself. Operators do not need a separate NEIX server. |
-| Official SDK 3.2 package | Defines available sections, actions and requested permissions for the owner to approve in the panel. |
-| Project authorization in NEIX | Determines whether a specific cabinet can use Connect. A valid signature and an active plan alone cannot enroll a project. |
+1. Upgrade the Rezeis API and worker together. Verify migrations through `20270101070000_extension_revisions90`. Then upgrade Reiwa and its bot.
+2. As the DEV owner with permission to edit settings, open **Extensions → Official extensions → NEIX Premium**. Disable an existing profile and retain its data. Do not remove the installation or clear its keys.
+3. Choose **Install from .rzx** or **Upload update**. Select the downloaded file, verify both signatures, version and permissions, then confirm. NEIX works with third-party preview disabled.
+4. On upgrade, approve resumption of the saved connection. Check project, domain, sign-in and permissions. First-time setup requires active Premium and owner approval. A signature alone grants no paid access.
+5. To return to a previously installed 2.3.0, disable 2.3.1, select the saved version, approve permissions and resume. The loader cannot roll back to 2.2.0. Restore the matching host pair and backup for that version.
 
-In a compatible official release, use the existing Rezeis and Reiwa services. Installation, disabling, profile updates and rollback do not require replacing images, a restart or third-party preview. The catalog checks the publisher and package before requesting owner confirmation. New server capabilities may require a future platform update.
+### App routing
 
-Publisher public key fingerprint (SHA-256, Ed25519 SPKI DER)
+In **Connection and Auto**, select the verified domain, platform and plans. Subscribers can override all recommended rules. Mixed locks only the rules you pin. Fixed locks all listed rules. New sets default to mixed. The subscriber chooses and can disable a set. Direct routing requires consent. A direct default requires at least one app routed through the VPN. NEIX components and Android Auto are reserved. Editing unrelated settings preserves old presets.
 
-`7b6a118ea65924e45b7992fc503701c09bbc2c47d9040249cb11f3395e377cc0`
+### Check the signatures
 
-## Access and the signed profile
+SHA-256 · Ed25519 SPKI DER
+
+- Publisher `cedb946b842bcf282dfacebb3b0555e3a314bea9e7bc6d2d85fde7770e894965`
+- Reviewer `988da73e7b6e046155cdccf76fba53fd12b224b16ae1b0a7312c0bbca72e1478`
+- .rzx `52e1614c9529a6ea7de0921614b467ec2100e83726bacf8725a7f8fbf5f4c9f9`
 
 For NEIX 0.9.5, Connect is available to Premium providers after explicit authorization of a project and its verified domain. Ensure the provider has enabled Connect and approved this key. Each subscriber chooses their own access.
-
-First installation uses **Install 2.2.0** in the catalog. For an older profile, disable it, use the [signed update](https://github.com/dizzzable/rezeis/releases/download/v0.9.7.94/neix-full-2.2.0.rzx) in the official catalog, review the permissions and confirm. Do not upload it as a third-party widget. Check the restored connection, then explicitly enable sign-in.
 
 ## Install from the official catalog
 
 Use the DEV owner account with permission to edit settings. For Connect, verify the cabinet HTTPS domain, signed internal requests and the project approval. NEIX keys do not belong in environment files. Installing the plugin alone does not subscribe you to Premium, send messages or enable sign-in.
 
-1. Sign in as the active DEV owner with permission to edit settings. In **Extensions**, choose **NEIX Premium → Install**. Review the publisher, version and permissions. Confirm using your password or second factor. To use the wizard choose **Set up NEIX Connect** and see the quick setup section below. Steps 2–5 cover the manual route.
+1. Sign in as the active DEV owner with permission to edit settings. In **Extensions**, choose **NEIX Premium → Install from .rzx**. Review the publisher, version and permissions. Confirm using your password or second factor. To use the wizard choose **Set up NEIX Connect** and see the quick setup section below. Steps 2–5 cover the manual route.
 2. For manual setup, choose **Connect account**. Copy the challenge into **NEIX keys → Connect panel** and grant Connect permission. Enter the provider ID and one-time code in Rezeis. Keep this code out of support tickets.
 3. Choose **Connect cabinet**. Verify the Reiwa address and select a project. If the list is empty, open Premium management, create a project, verify the cabinet domain through DNS and assign it to the project. Return and choose **Check again**.
 4. In NEIX, approve the selected key, project and domain with your second factor. Return to Rezeis within 15 minutes and confirm setup. The servers exchange the project key and webhook secret directly.
@@ -62,7 +63,7 @@ Enable renewal reminders separately. A fulfilled renewal stops its pending remin
 
 ## Campaign sequences and renewals
 
-Open **NEIX Premium → Campaigns** and select **Delivery → Sequence**. This requires active Premium, the `campaigns` permission and an updated host. Keep your existing 2.2.0 profile.
+Open **NEIX Premium → Campaigns** and select **Delivery → Sequence**. This requires active Premium, the `campaigns` permission and an updated host.
 
 1. Set a start time and write two to five messages. The first step uses your filters. Later steps can select devices again, target the previous audience or reach people who opened a push or followed its link.
 2. Set each delay from the previous run. A 6-hour cooldown and a 24-hour lifetime allow a dependent step after 6 to 23 hours. Check quiet hours. The UTC offset stays fixed at the first run date.
@@ -81,7 +82,7 @@ Subscribers can sign in with any available method in their branded cabinet and r
 
 ## Connection and Auto by plan
 
-On the official Rezeis 0.9.7.94 and Reiwa 0.9.7.76 images open **NEIX Premium → Connection & Auto**. Active Premium, a verified subscription domain and a paired key with `domains` and `profiles` are required. HWID lists require `devices`. Hidden targeting rules block replacement.
+On the official Rezeis 0.9.7.95 and Reiwa 0.9.7.77 images open **NEIX Premium → Connection & Auto**. Active Premium, a verified subscription domain and a paired key with `domains` and `profiles` are required. HWID lists require `devices`. Hidden targeting rules block replacement.
 
 1. Create up to 16 profiles. Reuse an earlier disabled template with no conditions or parent. Set probe timeout, switch gain, confirmations and fallback DNS within granted limits. Primary and fallback DNS need client consent and distinct HTTPS paths on the selected domain.
 2. Create up to 32 Auto groups. Each supports 100 exact server names and 32 plan labels. Choose fastest or listed order. Personal choices take priority over suggestions.

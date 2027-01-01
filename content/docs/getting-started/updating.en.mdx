@@ -16,21 +16,21 @@ Check the installed Compose file first. The new template mounts the parent direc
 
 ## NEIX and the official catalog
 
-The official [Rezeis 0.9.7.94](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.94) + [Reiwa 0.9.7.76](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.76) images include the NEIX adapter. Upgrade both applications once. Install the profile under **Extensions → Official extensions** without restarting the services. A source build does not contain the private adapter.
+**NEIX 2.2.0 requires a manual transition.** [Download 2.3.1 and plan a short Connect interruption](/docs/modules/how-to/neix-connect). Keep the previous installation and keys. Resume it with explicit approval after loading the signed package.
 
 **Upgrading a private installation.** Check your Compose overrides. An override may keep an older image even after you upgrade the base file. Preserve the previous configuration, image digests, database and encryption key for rollback.
 
 1. Verify the database backup, encryption key and previous images. Finish pairing and pause old jobs.
-2. Update the API and worker together. Verify migrations through `20261227020000_branding_revisions`.
+2. Update the API and worker together. Verify migrations through `20270101070000_extension_revisions90`.
 3. Upgrade Reiwa and its bot from the same distribution. Verify [Connect sign-in](/docs/modules/how-to/neix-connect), subscriptions and revocation. Approve permissions again after changing the profile version. Cancelled sends will not resume automatically.
 
 Roll back using compatible images for both applications. Disabling the extension retains PostgreSQL data. Reconcile any subsequent payments before restoring an earlier database snapshot.
 
 ## Update Rezeis first
 
-Before installing [Rezeis 0.9.7.94](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.94) + [Reiwa 0.9.7.76](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.76), disable temporary fixes for the previous release. Check [plugin compatibility](/docs/modules/how-to/extensions) and enable only the fixes you still need.
+Before installing [Rezeis 0.9.7.95](https://github.com/dizzzable/rezeis/releases/tag/v0.9.7.95) + [Reiwa 0.9.7.77](https://github.com/dizzzable/reiwa/releases/tag/v0.9.7.77), disable temporary fixes for the previous release. Check [plugin compatibility](/docs/modules/how-to/extensions) and enable only the fixes you still need.
 
-Since 0.9.7.91 three migrations add indexes for notifications and transactions and store branding revisions. The last is `20261227020000_branding_revisions`.
+After 0.9.7.94 there are 11 new migrations through `20270101070000_extension_revisions90`. They add plugin storage, games, job delivery and requests. Older hosts also need all earlier migrations.
 
 The previous update from 0.9.7.90 to 0.9.7.91 includes seven migrations through `20261226050000_extension_source_envelope`. They preserve data for optional adapters and extend the package registry. The migrations grant no access.
 
